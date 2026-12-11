@@ -1,4 +1,5 @@
-"""APRA-instrumented projections for the three instrument sets in Online Appendix S5.
+"""APRA-instrumented projections for the three instrument sets in Online Appendix S5,
+plus the exploratory exposure pairings cited in S5's instrument description.
 Writes results/instrument_search/ext_lpiv.csv; also prints the first stage for investor commitments."""
 import numpy as np, pandas as pd
 from paths import OUT_SEARCH as OUT
@@ -10,7 +11,12 @@ d=load()
 #   exposure: 2014 investor share x interest-only cap (Table S5.2, Panel B).
 specs=[('Three APRA measures',['lim','ioc','buf'],False),
        ('National timing',['nat'],False),
-       ('Exposure x interest-only cap',['zexp'],True)]
+       ('Exposure x interest-only cap',['zexp'],True),
+# Exploratory exposure pairings, not tabulated; S5 cites their first-stage F and
+# price responses when it explains why exposure is paired with the cap:
+       ('Exposure x all three measures, summed',['x_stance'],True),
+       ('Exposure x three measures, separate',['x_lim','x_ioc','x_buf'],True),
+       ('Exposure x 2015-18 measures, summed',['x_stance_inv'],True)]
 rows=[]
 for lab,zs,tw in specs:
     for name,yv,own,cs in cfg:

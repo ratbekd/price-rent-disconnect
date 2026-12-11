@@ -126,7 +126,7 @@ panel from `output/panel_combined.csv`, `raw/ABS_LEND_HOUSING*.csv` and
 | `lpiv.py` | `results/apra/lpiv_results.csv` | A port of `03f_missing_figures.R` that reproduces `output/lpiv_apra.csv` exactly and adds new-lease rents (Table S5.2) |
 | `common.py` | `results/apra/common_results.csv` | Instrumented four-city common-control responses and gaps (Online Appendix S5) |
 | `event.py` | `results/apra/event_results.csv` | Exposure event study around 2014Q4 and 2017Q1; strong pre-trends |
-| `ext.py` | `results/instrument_search/ext_lpiv.csv` | The three reported instrument sets: the investor benchmark, interest-only cap and 2021 buffer as three instruments (Table S5.1), national timing (Table S5.2, Panel A) and exposure × interest-only cap (Panel B) |
+| `ext.py` | `results/instrument_search/ext_lpiv.csv` | The three reported instrument sets: the investor benchmark, interest-only cap and 2021 buffer as three instruments (Table S5.1), national timing (Table S5.2, Panel A) and exposure × interest-only cap (Panel B); also the exploratory exposure pairings cited in S5 |
 | `ext2.py` | `results/instrument_search/ext_variants.csv` | Checks of the three-measure set: without the 2021 buffer, without Sydney, the buffer alone |
 | `common3.py` | `results/instrument_search/common3.csv` | Specification C in the four-city common-control design, with Hansen's J |
 | `placebo.py` | printed | Do changes in the measures predict lending and price growth over the previous year? |
@@ -137,11 +137,18 @@ The exception is 12 to 18 of the 399 bootstrap refits in
 `benchmark_bootstrap*.csv`, which stop at different points on the κ–η ridge;
 the percentiles do not change.
 
-The instrument search behind Online Appendix S5 also tried four other
-instrument sets (a summed stance index, exposure interacted with the stance
-index, with the three measures, and with the 2015–18 measures), a stacked
-signed event study and a Sydney postcode design. The paper does not report
-them, so they are not in the repository.
+`ext.py` also runs three exploratory exposure pairings: the 2014 investor share
+interacted with the summed index of all three measures, with the three measures
+as separate instruments, and with the summed 2015–18 measures (benchmark plus
+interest-only cap). No table reports them. Online Appendix S5 cites their
+first-stage F and price responses when it explains why exposure is paired with
+the interest-only cap. For prices, F is 1.8–7.6 at h0 and h4 (19.8 for the
+separate measures at h4) and 11.7–20.8 at h12, against 11.6–50.5 with the cap.
+The price IVs are 0.32–0.72 at h4–h12, against OLS of 0.17–0.25.
+
+The instrument search also tried a stacked signed event study and a Sydney
+postcode design. The paper does not report them, so they are not in the
+repository.
 
 ## Terminal-date check (Sections 6.2 and 6.4)
 

@@ -145,6 +145,7 @@ holds the files the paper uses.
 | Table S4.1 and the tests in Online Appendix S4 | `output/est_price_divergence*.txt`, `output/est_rent_divergence*.txt`; stacked test in `output/sa2_S1_stacked.txt`; predictive tests in `output/sa_D_channel.txt` |
 | Table S5.1, three APRA measures as instruments | `results/instrument_search/ext_lpiv.csv` (`Three APRA measures`) |
 | Table S5.2, single instruments and the correlation-restriction test | `output/lpiv_apra.csv`, `output/cr_valid_ranges.csv`, `output/cr_mcub_endpoints.csv`; new-lease rows in `results/apra/lpiv_results.csv` |
+| Online Appendix S5, exposure paired with the other measures | `results/instrument_search/ext_lpiv.csv` (specs starting `Exposure x`, except the interest-only cap) |
 | Online Appendix S5, instrumented gap, checks, event study | `results/instrument_search/common3.csv`, `results/instrument_search/ext_variants.csv`, `results/apra/event_results.csv`; the pre-trend placebo is printed by `analysis/apra/placebo.py` |
 | Sections 6.2 and 6.4, terminal-date check | `results/terminal_date_check.csv`, `results/terminal_date_intervals.csv` |
 | Online Appendix S6 | `output/sa2_S4`–`sa2_S7`, `output/sa_F_oo.txt`, `output/sa_H_presplice.txt`, `output/robust_*.txt`, `output/alt_price_spline.txt`, `output/mech_*.txt`, `output/nlin_*.txt` |
