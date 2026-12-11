@@ -9,6 +9,14 @@
 # Sydney), weighted by each cell's share of new bonds over the whole sample.
 # Fixed weights keep shifts in the mix of dwellings let from moving the index.
 #
+# Seasonal adjustment: each quarterly change minus the mean change for its
+# quarter of the year, plus the mean change over all quarters. For Sydney the
+# means are taken separately before and after the switch to DCJ's rent tables
+# (September 2017 with the time series), because the rent tables show a much
+# stronger seasonal pattern than the earlier source. Version 6 used one set of
+# means for 1990-2025, which left a sawtooth in Sydney's adjusted series from
+# 2017 (version 7).
+#
 # Inputs, from the repository folder (in file names, spaces, hyphens and
 # underscores are interchangeable, and case does not matter):
 #   raw_rev/vic/Quarterly median rents by Local Government Area*.xlsx
@@ -42,12 +50,6 @@
 #                                  (2011-12 = 100), weight coverage
 #   clean_rev/new_lease_checks.txt coverage, weights, seasonality and checks
 #
-# Seasonal adjustment: each change less its city's mean change for that
-# quarter of the year, plus the city's mean change. DCJ's rent tables, which
-# give Sydney's changes from September 2017, are far more seasonal than its
-# earlier time series, so for Sydney both means are taken separately over
-# the changes to June 2017 and those from September 2017 (version 7).
-#
 # Sydney: four cells, Greater Sydney new bonds for all dwellings with one,
 # two, three, and four or more bedrooms.
 #   To June 2017: DCJ's time series of median rents, March 1990 to June
@@ -73,6 +75,14 @@
 #   Weights: new bonds by bedrooms in the rent tables, September 2017 on.
 #     The time series and the PDFs have no bond counts by bedrooms.
 #
+# Without the bond reports: the reports above are not in the repository. If
+# none of them is found in raw_rev/, the script rebuilds the seasonal
+# adjustment and the indices from the quarterly changes in the committed
+# clean_rev/new_lease_rents.csv. Those changes depend only on the reports, so
+# the result equals a full run on the reports that built the committed file;
+# Sydney's seasonal factors are then split at 2017Q3, the first quarter from
+# DCJ's rent tables in that file. Running it twice gives the same file.
+#
 # Run from the repository folder: Rscript 01b_new_lease_rents.R
 
 suppressPackageStartupMessages({
@@ -89,15 +99,13 @@ summarise <- dplyr::summarise; summarize <- dplyr::summarize
 arrange   <- dplyr::arrange;   count     <- dplyr::count
 lag       <- dplyr::lag
 
-SCRIPT_VERSION <- "version 7, 10 December 2026"   # written at the top of the checks file
+SCRIPT_VERSION <- "version 7, 8 December 2026"   # written at the top of the checks file
 
 RAW_REV   <- "raw_rev"
 CLEAN_REV <- "clean_rev"
 dir.create(CLEAN_REV, showWarnings = FALSE)
 
 MIN_COVER <- 0.5   # a quarter's change needs cells holding half the weight
-SYD_SEASON_SPLIT <- 2017L * 4L + 2L   # 2017Q3: Sydney's seasonal means are taken
-                                      # separately before and from this quarter
 MONTHS    <- c("Mar", "Jun", "Sep", "Dec")
 
 # Sydney before June 2017: "series" (DCJ's 1990-2017 time series) or "pdf"
@@ -570,13 +578,16 @@ weights_from_bonds <- function(cells) {
     mutate(w = w / sum(w))
 }
 
-finish_index <- function(idx) {
+# breaks: named quarter numbers, e.g. c(Sydney = qn_of(2017, 3)); a city named
+# there gets separate seasonal factors before and from that quarter.
+finish_index <- function(idx, breaks = integer(0)) {
   idx |> arrange(city, qn) |>
     mutate(qtr = qn %% 4L + 1L,
-           season = city == "Sydney" & qn >= SYD_SEASON_SPLIT) |>
-    group_by(city, season) |>
+           sa_per = !is.na(breaks[city]) & qn >= breaks[city]) |>
+    group_by(city, sa_per) |>
     mutate(dlog_sa = dlog - ave(dlog, qtr, FUN = function(v) mean(v, na.rm = TRUE)) +
              mean(dlog, na.rm = TRUE)) |>
+    ungroup() |> select(-sa_per) |>
     group_by(city) |>
     group_modify(function(g, key) {
       # level from the quarter before the first change; base 2011-12 = 100
@@ -597,6 +608,7 @@ finish_index <- function(idx) {
 # ---- Run ------------------------------------------------------------------------
 
 cells_out <- list(); idx_out <- list()
+sa_break <- integer(0)   # cities whose seasonal factors change at a known quarter (finish_index)
 
 vic_file <- latest_file(file.path(RAW_REV, "vic"), "^quarterly_median_rents_by_local_government_area.*\\.xlsx$")
 if (length(vic_file)) {
@@ -674,6 +686,9 @@ if (nrow(tabs)) {
     pre <- NULL
     first_tab <- min(tabs$qn)
   }
+  # Separate seasonal factors from the first quarter chained from the rent
+  # tables whenever an earlier source comes before them (finish_index()).
+  if (!is.null(pre)) sa_break["Sydney"] <- first_tab
   syd <- syd |>
     mutate(city = "Sydney",
            source = ifelse(how != "bridged", source,
@@ -740,15 +755,36 @@ if (nrow(tabs)) {
 } else note("Sydney: no DCJ rent tables found (", folder_note(file.path(nsw_dir, "dcj_xlsx")),
             "); the index needs their bond counts for its weights; skipped")
 
-cells <- bind_rows(lapply(cells_out, function(d) {
-  d |> mutate(quarter = q_label(qn)) |>
-    select(any_of(c("city", "quarter", "qn", "cell", "median", "bonds", "w", "dl", "how", "source")))
-}))
-write.csv(cells, file.path(CLEAN_REV, "new_lease_cells.csv"), row.names = FALSE)
+if (length(cells_out)) {
+  cells <- bind_rows(lapply(cells_out, function(d) {
+    d |> mutate(quarter = q_label(qn)) |>
+      select(any_of(c("city", "quarter", "qn", "cell", "median", "bonds", "w", "dl", "how", "source")))
+  }))
+  write.csv(cells, file.path(CLEAN_REV, "new_lease_cells.csv"), row.names = FALSE)
+}
 
-if (!length(idx_out)) stop("No city has an index; the notes above say which inputs are missing")
-idx <- finish_index(bind_rows(idx_out))
-write.csv(idx, file.path(CLEAN_REV, "new_lease_rents.csv"), row.names = FALSE)
+committed <- file.path(CLEAN_REV, "new_lease_rents.csv")
+if (length(idx_out)) {
+  idx_in <- bind_rows(idx_out)
+} else if (file.exists(committed)) {
+  # No reports found: rebuild from the quarterly changes in the committed series.
+  # finish_index() adds one row per city before its first change (no change,
+  # no coverage); drop it to recover the input.
+  idx_in <- read.csv(committed) |>
+    mutate(qn = qn_of(year, qtr)) |>
+    group_by(city) |> arrange(qn, .by_group = TRUE) |>
+    filter(!(row_number() == 1 & is.na(cover))) |> ungroup() |>
+    select(city, qn, dlog, cover, n_cells)
+  if ("Sydney" %in% idx_in$city && min(idx_in$qn[idx_in$city == "Sydney"]) < qn_of(2017, 3))
+    sa_break["Sydney"] <- qn_of(2017, 3)
+  note("No bond reports found in ", RAW_REV, "/: rebuilt the seasonal adjustment and indices from the ",
+       nrow(idx_in), " quarterly changes in the committed ", committed, " (",
+       paste(unique(idx_in$city), collapse = ", "), "); new_lease_cells.csv left as it was")
+} else {
+  stop("No city has an index; the notes above say which inputs are missing")
+}
+idx <- finish_index(idx_in, sa_break)
+write.csv(idx, committed, row.names = FALSE)
 
 # ---- Checks -------------------------------------------------------------------------
 
@@ -758,14 +794,14 @@ for (cty in unique(idx$city)) {
   note(sprintf("%s: %d quarterly changes, %s to %s; lowest weight coverage %.2f; mean change by quarter of year %s",
                cty, sum(!is.na(g$dlog)), g$quarter[which(!is.na(g$dlog))[1]], tail(g$quarter, 1),
                min(g$cover, na.rm = TRUE), paste(sprintf("Q%d %+.4f", 1:4, sm), collapse = " ")))
-  if (cty == "Sydney") {
-    late <- g$year * 4L + g$qtr - 1L >= SYD_SEASON_SPLIT
-    s1 <- tapply(g$dlog[!late], g$qtr[!late], mean, na.rm = TRUE)
-    s2 <- tapply(g$dlog[late], g$qtr[late], mean, na.rm = TRUE)
-    note(sprintf("Sydney: mean change by quarter of year to %s, %s; from %s, %s (each period's means set its seasonal adjustment)",
-                 q_label(SYD_SEASON_SPLIT - 1L), paste(sprintf("Q%d %+.4f", 1:4, s1), collapse = " "),
-                 q_label(SYD_SEASON_SPLIT), paste(sprintf("Q%d %+.4f", 1:4, s2), collapse = " ")))
-  }
+}
+for (cty in intersect(names(sa_break), unique(idx$city))) {
+  g <- idx |> filter(city == cty) |> mutate(after = year * 4L + qtr - 1L >= sa_break[[cty]])
+  qm <- function(v, keep) sprintf("Q%d %+.4f", 1:4, tapply(v[keep], g$qtr[keep], mean, na.rm = TRUE))
+  note(sprintf("%s: seasonal factors estimated separately before and from %s (change of source). Mean change by quarter of year before: %s; from %s: %s. Seasonally adjusted, from %s: %s",
+               cty, q_label(sa_break[[cty]]), paste(qm(g$dlog, !g$after), collapse = " "),
+               q_label(sa_break[[cty]]), paste(qm(g$dlog, g$after), collapse = " "),
+               q_label(sa_break[[cty]]), paste(qm(g$dlog_sa, g$after), collapse = " ")))
 }
 
 mri_file <- latest_file(file.path(RAW_REV, "vic"), "^tables_from_rental_report.*\\.xlsx$")
@@ -804,4 +840,5 @@ if (file.exists(cpi_file)) {
 
 writeLines(c(paste0("01b_new_lease_rents.R (", SCRIPT_VERSION, "), run ", format(Sys.time(), "%Y-%m-%d %H:%M")), "", checks),
            file.path(CLEAN_REV, "new_lease_checks.txt"))
-message("Wrote ", file.path(CLEAN_REV, "new_lease_rents.csv"), ", new_lease_cells.csv and new_lease_checks.txt")
+message("Wrote ", file.path(CLEAN_REV, "new_lease_rents.csv"), if (length(cells_out)) ", new_lease_cells.csv" else "",
+        " and new_lease_checks.txt")

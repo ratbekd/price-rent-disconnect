@@ -19,6 +19,8 @@ logs/
 
 # --- Python cache --------------------------------------------------------------
 __pycache__/
+*.pyc
+.venv/
 
 # --- R session cruft ---------------------------------------------------------
 .Rhistory
@@ -59,3 +61,4 @@ raw/560114.xlsx
 raw_rev/
 
 # If you add a source whose terms forbid redistribution, ignore that file here too.
+

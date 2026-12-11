@@ -1,9 +1,12 @@
-# Investor Lending, New Leases, and the Price–Rent Disconnect in Australia
+# Who Pays First? Tenure Choice, Lease Repricing, and the Price–Rent Disconnect in Australia
 
-Replication package for the paper *Investor Lending, New Leases, and the
-Price–Rent Disconnect in Australia* (December 2026 version). The November 2026
-version had the title *Credit, Fundamentals, and the Price–Rent Disconnect in
-Australian Housing Markets: Evidence from Five Capital Cities, 2006–2025*.
+Replication package for the paper *Who Pays First? Tenure Choice, Lease
+Repricing, and the Price–Rent Disconnect in Australia* (December 2026 version,
+v47). Earlier drafts had the titles *Investor Lending, New Leases, and the
+Price–Rent Disconnect in Australia* and, in November 2026, *Credit,
+Fundamentals, and the Price–Rent Disconnect in Australian Housing Markets:
+Evidence from Five Capital Cities, 2006–2025*. The LaTeX source of the current
+version is in `manuscript/`.
 
 The paper asks where the gap between dwelling prices and CPI rents opens after
 investor loan commitments grow faster than controls predict. It builds indices
@@ -22,14 +25,15 @@ From the repository root:
 ```sh
 Rscript run_all.R               # every R stage except the bootstrap (about 20 minutes)
 Rscript run_all.R --bootstrap   # also the bootstrap and the Monte Carlo (about an hour)
-OPENBLAS_NUM_THREADS=1 python analysis/run_sensitivity.py . results
-OPENBLAS_NUM_THREADS=1 python analysis/run_matched_validation.py . results --draws 399 --workers 7
+pip install -r analysis/requirements.txt
+sh analysis/run_all.sh          # every Python script (about five minutes on four cores)
 ```
 
-The R stages produce the five-city results and Online Appendix S2. The Python
-scripts in `analysis/` produce the four-city results of Section 5, Section 6.4
-and Online Appendix S3; they read the outputs of the R stages, so run them
-afterwards. [`analysis/README.md`](analysis/README.md) describes them.
+The R stages produce the five-city results and most of Online Appendix S2. The
+Python scripts in `analysis/` produce the four-city results of Section 5,
+Section 6.4 and Online Appendices S2, S3 and S5, the APRA instruments, and the
+growth figures in the Introduction; they read the outputs of the R stages, so
+run them afterwards. [`analysis/README.md`](analysis/README.md) describes them.
 
 From the R console, with the repository root as the working directory:
 
@@ -89,6 +93,22 @@ November numbering; the tables here use the December numbering.
 | Python | `analysis/run_matched_validation.py` | Four-city projections in the common-control design (Figure 1, Section 5, Online Appendix S3) and the held-out test (Section 6.4, Table 5) |
 | Python | `analysis/run_sensitivity.py` | Subsets of innovations and controls over the projection window (Tables S3.1–S3.2), Sydney's hedonic index (Table S2.4) |
 | Python | `analysis/plot_matched_validation.py` | Figure 1 |
+| Python | `analysis/run_omega_variants.py`, `analysis/plot_omega_variants.py` | The held-out test with ω estimated or fixed at 0.35 or 0.16: Table S2.1, Figure S2.2, the bootstrap interval for ω in Online Appendix S2 |
+| Python | `analysis/intro_growth_figures.py` | Growth of prices, CPI rents, wages and new-lease rents in the Introduction (printed) |
+| Python | `analysis/apra/` | APRA-instrumented projections with new-lease rents, the three-episode instruments, event studies and placebos: Tables S5.1–S5.2, Online Appendix S5, Section 4.3 |
+
+These R scripts are not in `run_all.R`. Run each from the repository root after
+`run_all.R --bootstrap`, in this order; each header lists what it reads and
+writes.
+
+| Stage | Script | What it produces |
+|---|---|---|
+| 1c | `01c_sydney_bond_index.R` | Mix-adjusted Sydney indices from individual NSW bond records: `clean_rev/new_lease_rents_syd_{strat,hedonic}.csv` and `output/sydney_bond/` (Table S2.4). Needs the records in `raw_rev/nsw/bonds/` |
+| 1d | `01d_sydney_bond_plots.R` | Exploratory figures for the Sydney check (not in the paper) |
+| 2g | `02g_pandemic_window_tests.R` | Rent responses for subsets of lending innovations around the pandemic (Table S3.1) |
+| 2h | `02h_window_tightness.R` | Responses with controls for rental tightness over the projection window, four and five cities (Table S3.2) |
+| 4e | `04e_window_matching.R` | The model estimated on targets with window controls (Table S3.3); `04_model_matching.R` takes `LP_FILE`, `OUT_TAG` and `FIX_CHI` for this |
+| 4e | `04e_chi_check.R` | Refits the window versions with the supply response fixed at zero (Table S3.3) |
 
 Stage 4d re-estimates the model under 13 assumptions about investor purchases,
 which takes about five minutes.
@@ -113,17 +133,22 @@ holds the files the paper uses.
 | Figure 2 | `output/sa_C_lp.csv`, `output/fig_lp_irf_adjusted.png` |
 | Table 4, Figure 3 | `output/model_estimates.csv`, `output/model_fit.csv`, `output/boot_summary.csv`, `output/fig_model_fit.png` |
 | Section 6.4, Table 5 | `results/matched_estimates.csv`, `results/matched_prediction.csv`, `results/benchmark_bootstrap.csv` |
-| Figure A.1 | `output/fig_transmission.pdf` |
+| Introduction, growth figures | printed by `analysis/intro_growth_figures.py` |
+| Section 4.3, instrumented responses | `results/instrument_search/ext_lpiv.csv`, `results/instrument_search/common3.csv`, `results/apra/common_results.csv` |
+| Figure A.1 | TikZ code in `manuscript/Rental_disconnect47.tex` (`03_figures.R` draws an earlier version, `output/fig_transmission.pdf`) |
 | Tables S1.1–S1.2 | `output/sa2_S8_summary.txt` (`table1`, `table2`) |
 | Tables S2.2–S2.3, Figure S2.1 | `output/new_lease_tests.txt`, `output/new_lease_lp.csv`, `output/new_lease_boot.csv`, `output/fig_new_lease_lp.png`; the index itself in `clean_rev/new_lease_rents.csv` |
-| Table S2.1 | `results/matched_prediction.csv` (estimated ω); the rows for ω = 0.35 and 0.16, and Figure S2.2, are not yet in the repository |
-| Table S2.4 | Lower panel: `results/own_hedonic.csv`, `results/common_hedonic.csv`. Upper panel: not yet in the repository |
-| Table S3.1 | `results/outcome_specific_pandemic.csv` |
-| Table S3.2 | Upper panel: `results/own_window.csv`, `results/own_window_changes.csv`. Lower panel: not yet in the repository |
+| Table S2.1, Figure S2.2 | `results/matched_prediction_omega_{est,0.35,0.16}.csv`, `results/fit_four_city_omega_*.csv`; figure drawn by `analysis/plot_omega_variants.py` |
+| ω and its bootstrap interval in Online Appendix S2 | `results/benchmark_bootstrap_omega_est.csv` |
+| Table S2.4 | Upper panel: `output/sydney_bond/sydney_bond_checks.txt`, `sydney_bond_index.csv` (01c). Lower panel: `results/own_hedonic.csv`, `results/common_hedonic.csv` |
+| Table S3.1 | `results/outcome_specific_pandemic.csv`; also `output/pandemic_tests.txt` (02g) |
+| Table S3.2 | Upper panel: `results/own_window.csv`, `results/own_window_changes.csv`. Lower panel: `output/window_tightness_5city.csv` and `window_tightness.txt` (02h) |
 | Online Appendix S3, common-control paragraph | `results/full_block8.csv`, `results/full_block12.csv`, `results/pre2020_block8.csv`, `results/common_window.csv` |
-| Table S3.3 | Not yet in the repository |
+| Table S3.3 | `output/window_matching_summary.txt`, `output/window_matching_comparison.csv`, `output/window_chi_check.csv` (04e) |
 | Table S4.1 and the tests in Online Appendix S4 | `output/est_price_divergence*.txt`, `output/est_rent_divergence*.txt`; stacked test in `output/sa2_S1_stacked.txt`; predictive tests in `output/sa_D_channel.txt` |
-| Table S5.1 | `output/lpiv_apra.csv`, `output/cr_valid_ranges.csv`, `output/cr_mcub_endpoints.csv` |
+| Table S5.1, three APRA measures as instruments | `results/instrument_search/ext_lpiv.csv` (specification C) |
+| Table S5.2, single instruments and the correlation-restriction test | `output/lpiv_apra.csv`, `output/cr_valid_ranges.csv`, `output/cr_mcub_endpoints.csv`; new-lease rows in `results/apra/lpiv_results.csv` |
+| Online Appendix S5, instrumented gaps, event studies, placebos | `results/apra/common_results.csv`, `results/apra/event_results.csv`, `results/instrument_search/` (`common3.csv`, `ext_variants.csv`, `event_signed.csv`, `postcode_event.csv`) |
 | Online Appendix S6 | `output/sa2_S4`–`sa2_S7`, `output/sa_F_oo.txt`, `output/sa_H_presplice.txt`, `output/robust_*.txt`, `output/alt_price_spline.txt`, `output/mech_*.txt`, `output/nlin_*.txt` |
 | Figure S6.1 | `output/sa_C_lp.csv`, `output/fig_lp_postimpact.png` |
 | Table S6.1, and the autocorrelations in Section 4.3 | `output/sa2_S9_unitroot.txt` |
@@ -135,11 +160,16 @@ holds the files the paper uses.
 The files for Figures 2, 3, S6.1 and S7.1 are the versions that
 `06_paper_figures.R` draws last.
 
+Tables S5.1–S5.2 combine R and Python results and are typeset by hand. The
+October 2026 pipeline drew the APRA table with `03e_cr_table_figure.R` (branch
+`revision-pipeline-oct2026`), which this pipeline does not use.
+
 ## Requirements
 
 R (≥ 4.1) with `dplyr`, `tidyr`, `readr`, `readxl`, `zoo`, `purrr`, `plm`,
 `lmtest`, `sandwich`, `car`, `splines`, `ggplot2` and `parallel` (base R).
-Python 3 with NumPy, SciPy, pandas and Matplotlib for `analysis/`.
+Python 3.10 or later with NumPy, SciPy, pandas and Matplotlib for `analysis/`,
+and `pyreadr` for `analysis/apra/pc_event.py` (`analysis/requirements.txt`).
 
 The November 2026 results came from R 4.5.2 on Windows 11. A full run with
 R 4.5.3 on Linux (6 November 2026), bootstrap included, reproduced every table
@@ -152,7 +182,10 @@ lie between 0.02 and 0.68, against 0.03 to 0.66 in Online Appendix S7.3.
 On 10 December 2026, stages 01, 02c, 02f and 04 with R 4.3.3 on Linux, and the
 Python scripts, reproduced Tables S2.2–S2.3 and the four-city results with the
 version 7 index of rents on new leases. `analysis/README.md` lists what that
-check covered.
+check covered. On 11 December 2026, `sh analysis/run_all.sh` with Python 3.13
+reproduced every file in `results/` to rounding error, except that 12 to 18 of
+the 399 bootstrap refits of the model stop at different points on the κ–η
+ridge; the percentiles do not change.
 
 Optional:
 - `ivcrtest` for `03g_cr_endpoints.R`:
@@ -182,12 +215,12 @@ R/functions.R                  stage wrappers for the targets pipeline
 R/fast_solver.R                faster model solver for 04d, checked against 04's
 analysis/                      Python scripts for the four-city results (analysis/README.md)
 results/                       the files those scripts write, as used in the paper
+                               (results/apra/ and results/instrument_search/ for analysis/apra/)
 fetch_rent_reports.R           downloads the SA bond workbooks and NSW report PDFs into raw_rev/
 plot_migration_composition.R   standalone diagnostic (not in the master run)
 check_integration_plots.R      standalone diagnostic (not in the master run)
-manuscript/                    the paper: PDFs of the December 2026 version (main paper and
-                               online appendix); LaTeX source, bibliography and figures of
-                               the June 2026 version
+manuscript/                    LaTeX source of the December 2026 version (v47: main paper and
+                               online appendix), bibliography, cross-reference files and figures
 raw/                           input data; see raw/README.md for sources and licences
 raw_rev/                       state bond reports for 01b (not in the repository; see Data)
 clean_rev/                     rents on new leases from 01b; only new_lease_rents.csv is
@@ -251,8 +284,11 @@ The check of Sydney's index in Online Appendix S2 uses individual rental bond
 lodgement records from NSW Fair Trading. Those from 2021 onward are published
 under a Creative Commons Attribution licence; those for 2016 to 2020 were
 released to the authors under the Government Information (Public Access) Act
-2009. The repository will hold the code and the resulting index, but not the
-records, which are available from NSW Fair Trading.
+2009 (application 26/52455). The repository holds the code
+(`01c_sydney_bond_index.R`) and the resulting hedonic index
+(`clean_rev/new_lease_rents_syd_hedonic.csv`), but not the records, which are
+available from NSW Fair Trading. To rebuild the index, save them in
+`raw_rev/nsw/bonds/` as `RentalBond_Lodgements_Year_YYYY.xlsx`.
 
 ## Citation
 

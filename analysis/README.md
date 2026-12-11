@@ -6,7 +6,12 @@ Table 5, and parts of Online Appendices S2 and S3. They read the analysis
 panel, the index of rents on new leases and outputs of the R stages, so run
 the R pipeline first, at least stages 01, 02c, 02f and 04.
 
-Requirements: Python 3 with NumPy, SciPy, pandas and Matplotlib.
+Requirements: Python 3.10 or later with NumPy, SciPy, pandas and Matplotlib,
+and `pyreadr` for `apra/pc_event.py` (`pip install -r analysis/requirements.txt`).
+
+`sh analysis/run_all.sh` runs every script below in order, in about five
+minutes on four cores. It writes over the files in `results/`, so `git diff`
+shows any change.
 
 From the repository root:
 
@@ -94,3 +99,42 @@ reproduced every file in `results/` to within 1e-15, except three groups:
   Table S2.1, and Figure S2.2).
 - The five-city projections with controls over the window and the model
   re-estimated on them (the lower panel of Table S3.2, and Table S3.3).
+
+## Added for the v47 version (11 December 2026)
+
+`run_omega_variants.py` repeats the held-out test with the repricing rate ω
+estimated (0.63) or fixed at 0.35 or 0.16. It imports
+`run_matched_validation.py` and reuses its bootstrap seed, so the resampled
+quarters match. It writes `fit_four_city_omega_*.csv`,
+`matched_prediction_omega_*.csv` and `benchmark_bootstrap_omega_*.csv`
+(Table S2.1, and the bootstrap interval for ω in Online Appendix S2).
+`plot_omega_variants.py` draws Figure S2.2 from them.
+
+`intro_growth_figures.py` prints the growth of dwelling prices, CPI rents,
+wages and new-lease rents quoted in the Introduction, from
+`output/panel_combined.csv` and `clean_rev/new_lease_rents.csv`.
+
+`apra/` holds the APRA instruments, with city fixed effects, four lags of
+lending growth and of the outcome, lagged tightness and the lagged change in
+the cash rate, and Driscoll–Kraay errors with four lags. `data.py` builds the
+panel from `output/panel_combined.csv`, `raw/ABS_LEND_HOUSING*.csv` and
+`clean_rev/new_lease_rents.csv`; `est.py` and `est2.py` hold the estimators;
+`paths.py` sets the repository root and the output folders.
+
+| Script | Writes | Use in the paper |
+|---|---|---|
+| `lpiv.py` | `results/apra/lpiv_results.csv` | A port of `03f_missing_figures.R` that reproduces `output/lpiv_apra.csv` exactly and adds new-lease rents (Table S5.2) |
+| `common.py` | `results/apra/common_results.csv` | Instrumented four-city common-control responses and gaps (Online Appendix S5) |
+| `event.py` | `results/apra/event_results.csv` | Exposure event study around 2014Q4 and 2017Q1; strong pre-trends |
+| `ext.py` | `results/instrument_search/ext_lpiv.csv` | Specifications A–G; specification C, the investor limit, interest-only cap and 2021 buffer as three instruments, is Table S5.1 |
+| `ext2.py` | `results/instrument_search/ext_variants.csv` | Variants of specification C (without Sydney, without the buffer) and pre-period placebos |
+| `common3.py` | `results/instrument_search/common3.csv` | Specification C in the four-city common-control design, with Hansen's J |
+| `placebo.py` | printed | Do policy switches predict the pre-period change? |
+| `event2.py` | `results/instrument_search/event_signed.csv` | Stacked signed event study over four episodes |
+| `pc_event.py` | `results/instrument_search/postcode_event.csv` | Sydney postcodes by 2016 flat share, a reduced form. Reads `output/sydney_bond/bonds_clean.rds` from `01c_sydney_bond_index.R`, which needs the NSW bond records |
+
+On 11 December 2026 a full run of `run_all.sh` (Python 3.13, NumPy 2.5,
+SciPy 1.18, pandas 3.1) reproduced every file in `results/` to rounding error.
+The exception is 12 to 18 of the 399 bootstrap refits in
+`benchmark_bootstrap*.csv`, which stop at different points on the κ–η ridge;
+the percentiles do not change.
