@@ -11,14 +11,21 @@
 #      twelve-quarter wedge, and the counterfactual tightening.
 #
 # Usage: Rscript 05_bootstrap.R <block> <first draw> <last draw>
-# Writes output/boot_b<block>_<first>_<last>.rds; 05b_bootstrap_summary.R
-# combines the pieces.
+#        writes output/boot_b<block>_<first>_<last>.rds.
+#   or:  source("05_bootstrap.R"), with no arguments, as from RStudio
+#        runs every chunk of 30 draws with blocks of 8 quarters (draws 1 to 399)
+#        that output/ lacks: the same chunks as run_all.R --bootstrap, which
+#        reuses them. Each chunk is saved as it finishes, so a stopped run
+#        resumes where it stopped.
+# 05b_bootstrap_summary.R combines the pieces, and 06_paper_figures.R draws the
+# bands of Figures 7, 9 and 10 once all 399 draws with blocks of 8 exist.
 # =============================================================================
 
-args  <- commandArgs(trailingOnly = TRUE)
-BLOCK <- if (length(args) >= 1) as.integer(args[1]) else 8L
-FIRST <- if (length(args) >= 2) as.integer(args[2]) else 1L
-LAST  <- if (length(args) >= 3) as.integer(args[3]) else 2L
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) %in% 1:2)
+  stop("Give the block and the first and last draw, e.g. Rscript 05_bootstrap.R 8 1 30, ",
+       "or no arguments to run the missing chunks with blocks of 8.", call. = FALSE)
+BLOCK <- if (length(args) == 3) as.integer(args[1]) else 8L
 
 source("00_setup.R")
 suppressPackageStartupMessages({ library(parallel) })
@@ -30,6 +37,32 @@ recode    <- dplyr::recode;    rename    <- dplyr::rename
 summarise <- dplyr::summarise; summarize <- dplyr::summarize
 arrange   <- dplyr::arrange;   count     <- dplyr::count
 lag       <- dplyr::lag
+
+# Draws to run. With arguments, the one range given. Without, every chunk of 30
+# draws with blocks of 8 that output/ lacks, as run_all.R --bootstrap defines
+# them. Any other file of block-8 draws, such as a test chunk, would overlap
+# these chunks, so the run stops until it is moved out of output/.
+if (length(args) == 3) {
+  RANGES <- list(as.integer(args[2:3]))
+} else {
+  std       <- lapply(seq(1L, 399L, by = 30L), function(a) c(a, min(a + 29L, 399L)))
+  std_files <- vapply(std, function(x) sprintf("boot_b8_%d_%d.rds", x[1], x[2]), "")
+  have8     <- list.files(OUTDIR, pattern = "^boot_b8_\\d+_\\d+\\.rds$")
+  odd       <- setdiff(have8, std_files)
+  if (length(odd))
+    stop("Move ", paste(odd, collapse = ", "), " out of ", OUTDIR, "/ first. Without ",
+         "arguments this script writes draws 1 to 399 in chunks of 30 (boot_b8_1_30.rds, ",
+         "boot_b8_31_60.rds, ...), and ", if (length(odd) > 1) "those files" else "that file",
+         " would overlap them.", call. = FALSE)
+  RANGES <- std[!std_files %in% have8]
+  if (length(RANGES)) {
+    cat(sprintf("No arguments, so this run makes %d missing chunk%s of draws with blocks of 8\n",
+                length(RANGES), if (length(RANGES) == 1) "" else "s"),
+        sprintf("(%d draws). Each chunk is saved when it finishes; source the script again to\n",
+                sum(vapply(RANGES, function(x) x[2] - x[1] + 1L, 1L))),
+        "resume after a stop. Started ", format(Sys.time(), "%H:%M"), ".\n", sep = "")
+  } else cat("All 399 draws with blocks of 8 are already in ", OUTDIR, "/; nothing to run.\n", sep = "")
+}
 
 L <- function(x, k = 1) dplyr::lag(x, k)
 H <- 12; TT <- 200; VARPI <- 0.99; DELTA_K <- 0.01; SIGMA <- 0.1006; J0 <- 8
@@ -192,12 +225,15 @@ one_draw <- function(b) {
     setNames(mo$m, paste0("data", seq_along(mo$m))))
 }
 
-t0 <- Sys.time()
 # Windows cannot fork, so the draws run one at a time there. Each draw sets its
-# own seed, so the results do not depend on the number of cores.
-res <- mclapply(FIRST:LAST, function(b) tryCatch(one_draw(b), error = function(e) NULL),
-                mc.cores = if (.Platform$OS.type == "windows") 1L else detectCores())
-res <- do.call(rbind, res[!sapply(res, is.null)])
-saveRDS(res, file.path(OUTDIR, sprintf("boot_b%d_%d_%d.rds", BLOCK, FIRST, LAST)))
-cat(sprintf("block %d, draws %d-%d: %d done in %.1f min\n", BLOCK, FIRST, LAST, nrow(res),
-            as.numeric(difftime(Sys.time(), t0, units = "mins"))))
+# own seed, so the results do not depend on the number of cores or on how the
+# draws are split into chunks.
+for (rg in RANGES) {
+  FIRST <- rg[1]; LAST <- rg[2]; t0 <- Sys.time()
+  res <- mclapply(FIRST:LAST, function(b) tryCatch(one_draw(b), error = function(e) NULL),
+                  mc.cores = if (.Platform$OS.type == "windows") 1L else detectCores())
+  res <- do.call(rbind, res[!sapply(res, is.null)])
+  saveRDS(res, file.path(OUTDIR, sprintf("boot_b%d_%d_%d.rds", BLOCK, FIRST, LAST)))
+  cat(sprintf("block %d, draws %d-%d: %d done in %.1f min\n", BLOCK, FIRST, LAST, nrow(res),
+              as.numeric(difftime(Sys.time(), t0, units = "mins"))))
+}

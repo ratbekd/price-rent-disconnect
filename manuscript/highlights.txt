@@ -1,7 +1,4 @@
-Highlights
-
-Rents track local fundamentals; prices track investor credit across five capitals
-The price-rent link breaks because the two load on different drivers after 2017
-Investor credit comoves far more with prices than rents; the gap widens post-2017
-Local projections: credit hits prices on impact, rents only after a year-plus lag
-The shift is broad-based across capitals, not concentrated in policy-targeted Sydney
+• Dwelling prices lead new-lease rents during the first year.
+• The model underpredicts new-lease rents unless leases reprice slowly.
+• Staggered lease repricing delays the pass-through of new-lease rents to CPI rents.
+• Inferred tenure adjustment is sensitive to the rental-response targets.

@@ -1,9 +1,11 @@
 # Rents on new leases: `new_lease_rents.csv`
 
-This folder holds the indices of rents on new leases that Online Appendix F
-uses. `01b_new_lease_rents.R` builds them from the bond reports of four state
-agencies, and `02f_new_lease_tests.R` reads them. Only `new_lease_rents.csv`
-is in the repository, so Appendix F runs without the reports. The reports
+This folder holds the indices of rents on new leases that Section 5,
+Section 6.4 and Online Appendices S2 and S3 use. `01b_new_lease_rents.R`
+builds them from the bond reports of four state agencies, and
+`02f_new_lease_tests.R` and the scripts in `analysis/` read them. Only
+`new_lease_rents.csv` is in the repository, so those results run without the
+reports. The reports
 themselves (about 180 MB) are not in the repository. The main README.md says
 where to download them; running `01b` on them rebuilds this file, together
 with `new_lease_cells.csv` and `new_lease_checks.txt`.
@@ -18,7 +20,7 @@ no published bond medians.
 |---|---|
 | `city`, `quarter`, `year`, `qtr` | City and quarter |
 | `dlog` | Quarterly change in log rents on new leases: the change in each cell's median rent of new bonds, weighted by the cell's share of new bonds over the whole sample. Missing when the cells with a change hold less than half of the weight. |
-| `dlog_sa` | `dlog` less its mean for that quarter of the year, plus its overall mean |
+| `dlog_sa` | `dlog` less its mean for that quarter of the year, plus its overall mean. For Sydney both means are taken separately over the changes to 2017Q2 and those from 2017Q3, when DCJ's more seasonal rent tables take over (`01b` version 7). |
 | `index`, `index_sa` | Index levels that cumulate `dlog` and `dlog_sa`, 2011–12 = 100 |
 | `cover` | Share of the weight held by the cells with a change in that quarter |
 | `n_cells` | Number of cells with a change in that quarter |

@@ -11,6 +11,16 @@
 # Reads:  output/sa_C_lp.csv (from 02c_sa_additions.R), panel, lending
 # Writes: output/model_*.csv, output/model_*.txt, output/fig_model_fit.png,
 #         output/fig_model_counterfactual.png
+#
+# Other targets: set LP_FILE (a file in the format of sa_C_lp.csv) and OUT_TAG
+# (appended to every output name, e.g. "_window_tight") before sourcing this
+# script; 04e_window_matching.R does so. Without them it runs as before.
+# FIX_CHI (a number) holds the supply response chi at that value and estimates
+# the other six parameters; 04e sets it to 0 for the tightness targets. The
+# default (NA) estimates all seven, as in the paper. Other targets or a fixed
+# chi need an OUT_TAG: the script stops rather than overwrite the paper's
+# untagged outputs. These settings stay in the R session after a run, so
+# restart R (or rm() them) before running the paper's estimates again.
 # =============================================================================
 
 source("00_setup.R")
@@ -26,6 +36,13 @@ summarise <- dplyr::summarise; summarize <- dplyr::summarize
 arrange   <- dplyr::arrange;   count     <- dplyr::count
 lag       <- dplyr::lag
 
+# Inputs from 02c_sa_additions.R (not in the repository: run 02c first)
+if (!exists("LP_FILE")) LP_FILE <- file.path(OUTDIR, "sa_C_lp.csv")
+missing_in <- c(file.path(OUTDIR, "sa_B_omega.csv"), LP_FILE)
+missing_in <- missing_in[!file.exists(missing_in)]
+if (length(missing_in)) stop("Cannot find ", paste(missing_in, collapse = " and "), " in ", getwd(),
+                             ". Run 02c_sa_additions.R first (about 2.5 minutes); it writes both files.", call. = FALSE)
+
 set.seed(20261030)
 H  <- 12
 TT <- 200            # simulation length for the forward-looking price
@@ -35,7 +52,21 @@ DELTA_K <- 0.01      # decay of a deviation in the rental stock, per quarter
 SIGMA  <- 0.1006     # one standard deviation of SA investor-credit growth
 
 # ---- Targets: baseline local projections -----------------------------------
-lp <- read_csv(file.path(OUTDIR, "sa_C_lp.csv"), show_col_types = FALSE)
+if (!exists("OUT_TAG")) OUT_TAG <- ""
+if (!exists("FIX_CHI")) FIX_CHI <- NA_real_
+# The paper's outputs carry no tag. Refuse to write them from other targets or
+# with chi held fixed: an LP_FILE or FIX_CHI left over in the R session would
+# otherwise overwrite them without notice.
+if (!nzchar(OUT_TAG) && (!is.na(FIX_CHI) || normalizePath(LP_FILE, mustWork = FALSE) !=
+                         normalizePath(file.path(OUTDIR, "sa_C_lp.csv"), mustWork = FALSE)))
+  stop("LP_FILE is ", LP_FILE, if (!is.na(FIX_CHI)) paste0(" and FIX_CHI is ", FIX_CHI),
+       ", but OUT_TAG is empty, so this run would overwrite the paper's model outputs. ",
+       "To run the paper's estimates, restart R or rm(LP_FILE, OUT_TAG, FIX_CHI) first; ",
+       "to keep these settings, set OUT_TAG (e.g. \"_window_mig\").", call. = FALSE)
+outf <- function(name) file.path(OUTDIR, sub("(\\.[a-z]+)$", paste0(OUT_TAG, "\\1"), name))
+cat("Targets:", LP_FILE, if (nzchar(OUT_TAG)) paste0("; outputs tagged ", OUT_TAG) else "",
+    if (!is.na(FIX_CHI)) paste0("; chi fixed at ", FIX_CHI) else "", "\n")
+lp <- read_csv(LP_FILE, show_col_types = FALSE)
 tp <- lp |> filter(spec == "Price, baseline") |> arrange(h)
 tr <- lp |> filter(spec == "Rent, baseline")  |> arrange(h)
 tc <- lp |> filter(spec == "Credit, baseline", h >= 1) |> arrange(h)
@@ -101,6 +132,11 @@ model_irf <- function(th, J, omega = OMEGA, chi_override = NULL, theta_override 
 lo <- c(1e-5, 0.0, 0.50, 0.02, 0.02, 0.0, 0.0)
 hi <- c(1.0, 0.95, 0.995, 1.0, 1.0, 1.0, 0.05)
 pn <- c("eps", "rho_g", "rho_d", "theta", "kappa", "eta", "chi")
+# Parameters to estimate: all seven, or the first six with chi held at FIX_CHI.
+if (!is.na(FIX_CHI) && (FIX_CHI < lo[7] || FIX_CHI > hi[7]))
+  stop("FIX_CHI must lie between ", lo[7], " and ", hi[7], call. = FALSE)
+FREE <- if (is.na(FIX_CHI)) 1:7 else 1:6
+fix_starts <- function(starts) if (is.na(FIX_CHI)) starts else lapply(starts, replace, 7, FIX_CHI)
 obj <- function(th, J, omega = OMEGA) {
   m <- model_irf(th, J, omega); sum(W * (c(m$p, m$r, m$c) - m_data)^2)
 }
@@ -147,7 +183,8 @@ basins <- function(th) list(
   c(0.166, 0.38, 0.96, 0.05, 0.2, 0.7, 0), c(0.005, 0.38, 0.96, 0.50, 0.2, 0.7, 0),
   c(0.02, 0.38, 0.96, 0.40, 1, 0.1, 0), c(0.02, 0.38, 0.96, 0.16, 1, 0.13, 0))
 fit_J <- function(J, omega = OMEGA) {
-  fit_best(c(basins(c(0.012, 0.39, 0.96, 0.23, 0.18, 0.67, 0)), lapply(1:8, function(i) rand_start())), J, omega)
+  fit_best(fix_starts(c(basins(c(0.012, 0.39, 0.96, 0.23, 0.18, 0.67, 0)), lapply(1:8, function(i) rand_start()))),
+           J, omega, free = FREE)
 }
 
 # ---- M1. Estimation ------------------------------------------------------------
@@ -161,19 +198,21 @@ f0 <- fits[[which(Js == J0)]]
 th <- f0$par; names(th) <- pn
 # Standard errors: classical minimum distance with diagonal weights,
 # V = (G'WG)^{-1}; ignores correlation across horizons, so approximate.
-G <- sapply(seq_along(th), function(j) {
+G <- sapply(FREE, function(j) {
   h <- 1e-5 * max(1, abs(th[j])); a <- th; b <- th
   a[j] <- min(hi[j], th[j] + h); b[j] <- max(lo[j], th[j] - h)
   (unlist(model_irf(a, J0)[c("p", "r", "c")]) - unlist(model_irf(b, J0)[c("p", "r", "c")])) / (a[j] - b[j])
 })
 V <- tryCatch(solve(t(G) %*% diag(W) %*% G), error = function(e) MASS::ginv(t(G) %*% diag(W) %*% G))
-se <- sqrt(pmax(diag(V), 0)); names(se) <- pn
+se <- rep(NA_real_, length(th)); se[FREE] <- sqrt(pmax(diag(V), 0)); names(se) <- pn
 at_bound <- th <= lo + 1e-6 | th >= hi - 1e-6
+at_bound[-FREE] <- NA                       # held fixed (FIX_CHI), not estimated
 est <- data.frame(param = pn, estimate = th, se = se, at_bound = at_bound)
 mf <- model_irf(th, J0)
 okh <- mf$r[2] / mf$p[1]
-chi2 <- f0$value; dfree <- length(m_data) - length(th)
-cat(sprintf("\n== M1 estimates (J = 8, omega = %.3f) ==\n", OMEGA)); print(est, digits = 3)
+chi2 <- f0$value; dfree <- length(m_data) - length(FREE)
+cat(sprintf("\n== M1 estimates (J = 8, omega = %.3f%s) ==\n", OMEGA,
+            if (is.na(FIX_CHI)) "" else sprintf(", chi fixed at %g", FIX_CHI))); print(est, digits = 3)
 cat(sprintf("Objective %.2f on %d moments, %d parameters; p(chi2_%d) = %.3f\n",
             chi2, length(m_data), length(th), dfree, 1 - pchisq(chi2, dfree)))
 cat(sprintf("Implied kappa*eta = %.3f; omega*kappa*eta = %.3f; model rent/price at h=12 = %.2f\n",
@@ -183,12 +222,12 @@ fitdat <- data.frame(h = c(0:H, 0:H, 1:H), outcome = c(rep(c("Price", "Rent"), e
 cat(sprintf("Model credit h4 %.3f h12 %.3f; data %.3f %.3f\n", mf$c[4], mf$c[12], tc$beta[4], tc$beta[12]))
 cat(sprintf("Moments inside the 90%% band of the projections: %d of %d\n",
             sum(abs(fitdat$model - fitdat$data) <= 1.645 * fitdat$se), nrow(fitdat)))
-write_csv(est, file.path(OUTDIR, "model_estimates.csv"))
-write_csv(prof, file.path(OUTDIR, "model_profile_J.csv"))
-write_csv(fitdat, file.path(OUTDIR, "model_fit.csv"))
+write_csv(est, outf("model_estimates.csv"))
+write_csv(prof, outf("model_profile_J.csv"))
+write_csv(fitdat, outf("model_fit.csv"))
 
 pal <- c(Price = "#c0392b", Rent = "#1b6f7a")
-ggsave(file.path(OUTDIR, "fig_model_fit.png"),
+ggsave(outf("fig_model_fit.png"),
   ggplot(fitdat |> filter(outcome != "Credit"), aes(h, colour = outcome, fill = outcome)) +
     geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey50") +
     geom_ribbon(aes(ymin = data - 1.645 * se, ymax = data + 1.645 * se), alpha = 0.18, colour = NA) +
@@ -218,11 +257,11 @@ cat(sprintf("Prices fully forward-looking (theta = 1): price h0 %.4f, h3 %.4f, h
             mt$p[1], mt$p[4], mt$p[13], mt$r[13]))
 # theta = 1 with the other six parameters re-estimated, from the same kinds of start.
 f_t1 <- {
-  free <- setdiff(1:7, 4)
-  fit_best(lapply(c(basins(th), lapply(1:8, function(i) rand_start())), replace, 4, 1), J0, free = free) }
+  free <- setdiff(FREE, 4)
+  fit_best(fix_starts(lapply(c(basins(th), lapply(1:8, function(i) rand_start())), replace, 4, 1)), J0, free = free) }
 cat(sprintf("Re-estimated with theta = 1: objective %.2f (against %.2f)\n", f_t1$value, f0$value))
 cat("\n== M2 decomposition (rent responses and wedge) ==\n"); print(M2, digits = 3)
-write_csv(M2, file.path(OUTDIR, "model_decomposition.csv"))
+write_csv(M2, outf("model_decomposition.csv"))
 
 # ---- M3. Counterfactual tightening ---------------------------------------------
 # Credit conditions fall by x for 16 quarters (2015:Q1-2018:Q4, the APRA period),
@@ -241,8 +280,8 @@ cat("\n== M3 counterfactual (selected quarters) ==\n")
 print(M3[M3$h %in% c(0, 4, 8, 12, 15, 16, 20, 24, 28), ], digits = 3, row.names = FALSE)
 cat(sprintf("Low points: price %.4f after %d quarters; rent %.4f after %d quarters\n",
             min(M3$price), M3$h[which.min(M3$price)], min(M3$rent), M3$h[which.min(M3$rent)]))
-write_csv(M3, file.path(OUTDIR, "model_counterfactual.csv"))
-ggsave(file.path(OUTDIR, "fig_model_counterfactual.png"),
+write_csv(M3, outf("model_counterfactual.csv"))
+ggsave(outf("fig_model_counterfactual.png"),
   ggplot(tidyr::pivot_longer(M3, -h, names_to = "outcome") |>
            mutate(outcome = factor(tools::toTitleCase(outcome), levels = c("Price", "Rent"))),
          aes(h, value, colour = outcome)) +
@@ -307,9 +346,9 @@ gap <- function(rho) {
 }
 rho_min <- uniroot(gap, c(0.05, 0.30), tol = 1e-8)$root
 cat(sprintf("Predicted interaction inside the 90%% CI once the annual discount rate exceeds %.3f\n", rho_min))
-write_csv(M4, file.path(OUTDIR, "model_state_dependence.csv"))
+write_csv(M4, outf("model_state_dependence.csv"))
 capture.output({print(est); print(prof); print(M2); print(M4); cat("rho_min", rho_min, "\n");
   cat("interaction", b4["di:cdev"], s4["di:cdev"], "slope", b4["di"], s4["di"], "cbar", cbar, "\n");
   cat("chi2", chi2, "df", dfree, "theta1", f_t1$value, "\n"); cat("x0", x0, "\n")},
-  file = file.path(OUTDIR, "model_summary.txt"))
+  file = outf("model_summary.txt"))
 cat("\nDone.\n")

@@ -1,0 +1,1816 @@
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+
+% Reduce margins
+\usepackage[a4paper, left=2.5cm, right=2.5cm, top=2cm, bottom=2.5cm]{geometry}
+
+% Core encoding and fonts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Mathematics
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{dsfont}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+% Graphics
+\usepackage{xcolor}
+
+% Tables
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{siunitx}
+
+\sisetup{
+  table-number-alignment = right,
+  input-symbols = {<},
+  table-align-text-post = false
+}
+\usepackage{array}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit,backgrounds,calc}
+\usepackage{accsupp}
+\usepackage{xurl}
+\usepackage[titletoc,title]{appendix}
+
+% Layout and formatting
+\usepackage{placeins}
+\pdfminorversion=5
+\usepackage[unicode=true,hidelinks]{hyperref}
+% Utility
+\newcommand{\sym}[1]{\ifmmode^{#1}\else\(^{#1}\)\fi}
+% Bibliography style
+\biboptions{sort}
+\renewcommand{\arraystretch}{0.85}
+\setlength{\tabcolsep}{4pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\tolerance=200
+\emergencystretch=3em
+\hyphenpenalty=1000
+\hbadness=3000
+
+% Float placement: reduce white space from deferred floats
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+
+\newcommand{\companionref}[1]{\csname companion@#1\endcsname}
+\input{main_crossrefs.tex}
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Who Pays First? Tenure Choice, Lease Repricing, and the Price--Rent
+Disconnect in Australia\tnoteref{jel}}
+\author[1]{Ainura Tursunalieva\fnref{orcid1}}
+\ead{ainura.tursunalieva@csiro.au}
+
+\author[2]{Ratbek Dzhumashev\corref{cor1}\fnref{orcid2}}
+\ead{ratbek.dzhumashev@monash.edu}
+
+\cortext[cor1]{Corresponding author.}
+\fntext[orcid1]{ORCID: 0000-0003-2784-9031.}
+\fntext[orcid2]{ORCID: 0000-0003-2428-2762.}
+
+\affiliation[1]{organization={CSIRO},
+addressline={Research Way},
+city={Clayton},
+postcode={3168},
+state={VIC},
+country={Australia}}
+
+\affiliation[2]{organization={Monash University},
+addressline={Wellington Road},
+city={Clayton},
+postcode={3168},
+state={VIC},
+country={Australia}}
+
+
+\begin{abstract}
+Households choose between renting and buying, and most tenants pay rents fixed in leases that reprice only occasionally. These two frictions shape where the gap opens when dwelling prices rise faster than rents in the consumer price index (CPI): between dwelling prices and new-lease rents, or between new-lease rents and rents across all leases. We construct new-lease rent indices from rental-bond records in four Australian cities and trace all three series after a lending innovation, when investor loan commitments grow faster than controls predict. In the first year after a one-standard-deviation innovation, the gap opens between dwelling prices and new-lease rents: prices rise by 3.7 percent, new-lease rents by 1.0 percent and CPI rents by 0.3 percent. By quarter 12, new-lease rents have nearly caught up with prices, and most of the remaining gap lies between new-lease and CPI rents. A model fitted to dwelling prices, CPI rents and lending, holding out the new-lease response, predicts a 1.2 percent rise after two years at the repricing rate implied by CPI rent persistence. That is half the 2.5 percent in the bond records. With a slower repricing rate informed by the bond data, the prediction rises to 2.2 percent. Because leases reprice slowly, CPI rents reveal only part of the increase facing households who move or enter the rental market.
+
+\end{abstract}
+
+\begin{keyword}
+Price--rent disconnect \sep New-lease rents \sep Tenure choice \sep Credit conditions
+\sep Staggered leases \sep Local projections \sep Impulse-response matching
+\end{keyword}
+
+\tnotetext[jel]{\textbf{JEL classification:} R21, R23, R28, R31, E44, C23}
+
+\journal{Journal of Economic Behavior \& Organization}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Between 2006 and 2025, dwelling prices in Australia's five largest capital
+cities rose by about 180 percent,\footnote{Price growth after 2021:Q4 comes from the ABS Total Value of Dwellings mean-price series for Melbourne, Brisbane, Adelaide and Perth, which is not adjusted for quality or composition, and from the Bank for International Settlements series for Sydney (Section~\ref{sec:data}).} more than twice the 77 percent rise in wages.
+Rents in the consumer price index (CPI) rose by 86 percent, only slightly faster
+than wages. Rents on new leases tell a different story. Since 2012, in the four
+cities with rental-bond data, they have risen by 73 percent, almost twice as
+fast as CPI rents, which rose by 38 percent.
+
+Investor lending is a policy lever. The Australian Prudential Regulation
+Authority (APRA) restricted it in 2014, with a benchmark for the growth of
+investor lending, and again in 2017, with a cap on interest-only loans. Rental
+pressure, in turn, is usually read from CPI rents. Because most leases reprice
+only occasionally, CPI rents lag new-lease rents
+\citep{adams2024disentangling, hanmer2023rental}. When rents are rising, CPI
+rents can therefore understate the costs facing households that move or enter
+the rental market.
+
+Two household frictions determine where this gap opens. The first is the tenure
+decision. When dwelling prices rise relative to incomes, some households who
+would have bought keep renting, and they do so gradually, because saving a
+deposit, searching and ending a lease take time. The second is lease repricing.
+Most tenants pay a rent fixed in a contract, so a higher market rent reaches CPI
+rents only as leases are renewed or re-let. As a result, when dwelling prices
+rise faster than CPI rents, the gap can open at two margins. Dwelling prices can pull ahead of new-lease rents, which changes the
+cost of buying relative to the rent facing someone who moves today. New-lease
+rents can in turn pull ahead of CPI rents, which cover all current leases.
+Rental-bond records let us observe the new-lease rent directly and so separate
+the two margins.
+
+\paragraph{Research questions}
+When investor loan commitments grow faster than expected, how much of the gap between dwelling prices and CPI rents opens between dwelling prices and new-lease rents, and how much opens between new-lease rents and CPI rents? How does this split change over the following three years? We then ask whether a model of tenure choice and staggered lease repricing, fitted to dwelling prices, CPI rents and investor lending, can predict the response of new-lease rents.
+
+\paragraph{Data and approach}
+We use quarterly data for Australia's five largest capital cities over 2006--2025. For Sydney, Melbourne, Brisbane and Adelaide, we construct indices of new-lease rents from rental-bond records. The Sydney and Melbourne indices cover the whole panel, while the Adelaide index starts in 2008 and the Brisbane index in 2012. We use local projections to trace dwelling prices, new-lease rents and CPI rents after investor loan commitments grow faster than their own past growth, past growth in prices and rents, rental tightness and the cash rate predict.\footnote{We use ``investor lending'' to mean these commitments unless we refer to outstanding credit or the investor share of new lending.} We call such an unexpected rise a lending innovation. The projections use the same city-quarters and the same controls for all three outcomes. Commitments also rise when purchase volumes or transaction prices rise, so a lending innovation is not a pure change in credit supply. We interpret the responses causally if, conditional on city fixed effects and lagged controls, the lending innovation is unrelated to other shocks that affect subsequent housing outcomes. Borrowing in anticipation of higher housing returns is one way this assumption could fail.
+
+Our theoretical model traces how easier credit raises dwelling prices, how higher prices change rental demand and supply, and how the resulting change in new-lease rents passes through to CPI rents as existing leases reprice.
+
+For the quantitative exercise, we fit the model to the responses of dwelling prices, CPI rents and investor loan commitments in all five cities. We then refit it to the same three responses on the four-city sample, reserving the observed new-lease response for a separate test.
+
+\paragraph{Main findings}
+In the four-city sample, dwelling prices move ahead of new-lease rents during the first year. Four quarters after a one-standard-deviation lending innovation, prices have risen by an estimated 3.7 percent, compared with 1.0 percent for new-lease rents and 0.3 percent for CPI rents. The early gap therefore opens between dwelling prices and new-lease rents. The same early gap appears in samples that end before 2020. By year three, new-lease rents (3.4 percent) have nearly caught up with prices (3.8 percent), while CPI rents have risen by 2.0 percent. This later gap between the two rent measures is imprecisely estimated and is concentrated in windows spanning the pandemic and reopening.
+
+Fitted only to dwelling prices, CPI rents and lending, the model predicts a 1.2 percent rise in new-lease rents two years after the innovation, against 2.5 percent in the bond records. The difference is significant from quarters eight to eleven. This prediction uses the repricing rate implied by the persistence of CPI rent growth. In the bond data, however, CPI rents follow new-lease rents with a lag of two to five quarters, which points to slower repricing. At a repricing rate informed by the bond data, the prediction rises to 2.2 percent. The model thus tracks CPI rents but, at the faster repricing rate, understates the increase facing households who sign a new lease. The fit also shows that transaction prices adjust gradually. In the five-city model, they move about 23 percent of the way each quarter towards the value implied by expected rents and credit conditions, so they close half of any gap within about two and a half quarters. This estimate changes little across rent targets.
+
+\paragraph{Contributions}
+The new-lease rent links credit-driven dwelling prices to slow-moving aggregate rents. Our model makes this link explicit through two household frictions. In the tenure rule, households respond gradually to dwelling prices relative to wages, so higher prices raise the number of renters and, with construction, change the new-lease rent. With Calvo-style repricing, only a fraction of leases reset each quarter, so the change in new-lease rents enters CPI rents with a delay. The model extends two strands that each analyse one link in this chain. \citet{greenwald2021credit} show how credit moves prices relative to rents in a segmented housing market, and \citet{adams2024disentangling} and \citet{hanmer2023rental} distinguish rents paid by new tenants from rents paid by all tenants. Our model combines both, so it can trace a lending innovation from prices to new-lease rents and then to CPI rents.
+
+Our empirical contribution has three parts. First, we build new-lease rent indices for Sydney, Melbourne, Brisbane and Adelaide from rental-bond records. Second, we use them to locate the gap between dwelling prices and CPI rents. After a lending innovation, the gap opens first between dwelling prices and new-lease rents, and later lies mostly between new-lease and CPI rents. Instrumenting investor lending with APRA's lending measures confirms the early price lead. Third, we hold the new-lease response out of the estimation and use it to test the model. This test shows how much of the adjustment facing new tenants a model fitted to aggregate data can explain.
+
+Section~\ref{sec:lit} reviews related work, and Section~\ref{sec:framework}
+sets out the conceptual framework and the model.
+Section~\ref{sec:materials_methods} describes the data and estimation.
+Section~\ref{sec:results} uses the four cities with rental-bond data to locate
+the gap between dwelling prices and CPI rents. Section~\ref{sec:quant}
+estimates the model and asks whether it can reproduce the timing observed in
+new leases. Section~\ref{sec:discussion} discusses the implications, and
+Section~\ref{sec:conclusion} concludes.
+
+\section{Related Literature}
+\label{sec:lit}
+
+The user-cost framework links a dwelling's price to its expected rents and
+the cost of holding the asset \citep{poterba1984tax,himmelberg2005assessing}.
+Credit constraints can change valuations directly
+\citep{kiyotaki1997credit,iacoviello2005house,kaplan2020housing}.
+\citet{greenwald2021credit} show that the response of the price--rent ratio
+to credit depends on how readily dwellings move between the rental and
+owner-occupied markets. The effect on rents depends in part on whose borrowing changes. \citet{getereher2018mortgage} find that tighter US mortgage standards shifted households towards renting and raised rents. In a model calibrated to Ireland, \citet{castellanos2026credit} likewise find that a credit contraction lowers house prices on impact and raises rents. Our Australian lending measure covers investors purchasing dwellings for rent. Using property transactions and listings, \citet{gillitzerprasad2025investor} find that Australian restrictions on investor lending reduced investors' share of purchases and lowered relative prices in segments where investors were active. We follow dwelling prices alongside new-lease rents and rents paid across all leases.
+
+\citet{adams2024disentangling} use US repeat-rent indices to show that
+differences between rents paid by new tenants and rents paid by all tenants
+explain much of the apparent disagreement across rent indices.
+\citet{ball2025market} distinguish lease duration and renewal pricing from
+index measurement as sources of the lag in US shelter inflation.
+\citet{hanmer2023rental} find that actual rents paid by new tenants lead
+Australian CPI rents during the period covered by their administrative data.
+This evidence is consistent with infrequent repricing and different
+treatment of new and continuing tenants
+\citep{genesove2003nominal,SHIN2025105151}. We add a comparison with
+dwelling prices around lending innovations using bond-based indices
+for four cities. We assess the timing over a longer quarterly sample,
+examine its dependence on the reopening episode and check whether changes in
+the observed composition of Sydney lettings account for the pooled result.
+
+The asset-price response also relates to the literature on house-price
+momentum. Search and strategic complementarity can generate gradual price
+adjustment \citep{case1989efficiency,head2014search,guren2018house}. A driver
+of valuations that builds gradually can produce a similar path
+\citep{feve2024frictionless}. We observe loan commitments and use the joint
+paths of commitments and prices to estimate the speed of transaction-price adjustment.
+The interpretation depends on how commitments map into lending conditions,
+prices and investor purchase volumes.
+
+Migration and construction affect the number of renter households relative to available dwellings \citep{nygaard2011international,sharpe2019reevaluating,moallemi2020impact}. Construction lags delay the supply response \citep{kydland1982time,saiz2010geographic,greenaway2023impact}, and regional mortgage institutions and supply conditions can shape responses to common financial conditions \citep{calza2013housing,koeniger2022transmission,graham2023house}.
+
+\section{Conceptual Framework and Quantitative Model}
+\label{sec:framework}
+
+Why might dwelling prices rise while CPI rents have barely moved?
+Dwelling prices may have risen ahead of the rents landlords and tenants
+agree on today, or new-lease rents may have risen while many
+tenants still pay rents agreed under earlier contracts. Both can follow
+the same change in credit conditions. The model traces these two stages
+of adjustment, and the new-lease rent connects them.
+
+Section~\ref{sec:optimising} describes the purchase, tenure and leasing
+decisions behind this sequence. Section~\ref{sec:model} expresses their
+timing in a quarterly model. Fitting the model to dwelling prices,
+investor lending and CPI rents yields a prediction for the new-lease rent, which we compare with the four-city bond records in
+Section~\ref{sec:heldout_new_lease}.
+
+\subsection{Decisions behind the model}
+\label{sec:optimising}\label{sec:opt_search}\label{sec:opt_households}\label{sec:opt_supply}\label{sec:opt_leases}
+
+Households and investors take incomes, migration, interest rates and
+lending standards as given. Buyers look for dwellings they can afford,
+and sellers weigh the proceeds from a sale against the chance of a
+match and the value of waiting \citep{head2014search,guren2018house}.
+The price-adjustment rate $\theta$ in equation~\eqref{eq:price_adjust}
+summarises this timing. Measured investor lending sums the loans on
+realised purchases, so its growth reflects prices, loan sizes and the
+number of purchases (equation~\eqref{eq:credit}).
+
+A household compares renting with owning, given its mortgage terms,
+deposit, expected housing costs and moving costs
+\citep{kaplan2020housing}. The number of renter households changes with tenure
+switches and migration. The rental stock changes with completions,
+losses and conversions between rental, owner-occupied and vacant use.
+Some purchases change both counts. A renter who buys the
+dwelling they rent removes one renter and one rental unit, while a
+renter who buys a new home leaves the rental stock intact. The effect
+of lending on rental tightness therefore depends on both flows.
+Equation~\eqref{eq:tenure} summarises tenure switching by a speed and a
+long-run response to prices relative to wages, and
+equation~\eqref{eq:stock} represents construction with a current-price
+investment rule and a completion lag.
+
+When offering a new lease, a landlord weighs the rent against the
+chance of finding a tenant. Existing contracts continue at rents agreed
+earlier. With stable composition, fixed weights and random repricing,
+the rent index for contracts in force follows equation~\eqref{eq:calvo}:
+each quarter a fraction $\omega$ of leases reprices to the market rent.
+When turnover or the composition of rentals changes, $\omega$ measures
+effective pass-through to CPI rents rather than the contractual expiry
+rate, which would require data on lease durations and renewals.
+
+\subsection{Quantitative model}
+\label{sec:model}
+
+We model one city at a quarterly frequency, taking wages, employment,
+migration, lending limits and the policy rate as given. The model
+links collateral-based valuation to transaction prices, market rents to
+rental demand and supply, and CPI rents to lease repricing. The tenure
+rule summarises the speed and long-run size of the household response
+described in Section~\ref{sec:opt_households}. Table~\ref{tab:mapping}
+links the model variables to the data, and Figure~\ref{fig:transmission}
+shows the transmission channels. We omit the city subscript $j$ where
+the context is clear.
+
+\subsubsection{Renters and the market rent}
+\label{sec:model_renters}
+
+A renter household chooses consumption $c_t$ and housing services $q_t$,
+with utility weight $\gamma$ on housing. Let $R^*_t$ be rent on a lease
+signed in quarter $t$, $W_t$ the wage and $e_t$ the number of employed
+persons per household. The household solves
+\begin{equation}
+\label{eq:renter}
+\max_{c_t,\,q_t}\; \ln c_t + \gamma \ln q_t
+\quad\text{s.t.}\quad c_t + R^*_t q_t \le W_t e_t ,
+\end{equation}
+and spends the share $\sigma \equiv \gamma/(1+\gamma)$ of its
+income on housing services. Let $H^R_t$ be the number of renter
+households and $K_t$ the rental stock, with one dwelling supplying one
+unit of services. Clearing the rental market, $H^R_t q_t = K_t$, gives
+the market rent
+\begin{equation}
+\label{eq:rstar}
+R^*_t = \sigma\, W_t e_t\, \frac{H^R_t}{K_t}.
+\end{equation}
+The market rent rises with renter income and with the number of renter
+households per rental dwelling. Neither dwelling prices nor credit
+enter equation~\eqref{eq:rstar}; they can move rents only by changing
+$H^R_t$ or $K_t$. Australian tax records provide some support for this emphasis on rental demand and supply: \citet{twohig2024interest} estimate that landlords pass only a small share of changes in their interest costs through to rental income, on average.
+
+Let $M_t$ be net migration and $\nu$ the number of renter households
+formed per migrant. Recent migrants are over-represented among renters
+\citep{nygaard2011international}. A hat denotes a log deviation from the steady-state path. For quantities already expressed in logs, such as log dwelling price $p_t$ and log wage $w_t$, it denotes the difference from the corresponding reference log value. Let $\hat s_t$ be the
+tenure-switching component of the log renter population. The number
+of renter households evolves according to
+\begin{equation}
+\label{eq:renters}
+\ln H^R_t - \ln H^R_{t-1} = \nu\,\frac{M_t}{H^R_{t-1}} + \Delta \hat s_t .
+\end{equation}
+The speed of tenure adjustment is $\kappa$ and its long-run
+sensitivity to prices relative to wages is $\eta$. Then
+\begin{equation}
+\label{eq:tenure}
+\hat s_t = (1-\kappa)\,\hat s_{t-1} + \kappa\,\eta\,(\hat p_{t-1} - \hat w_{t-1}).
+\end{equation}
+When prices rise relative to wages, more households who would
+have bought keep renting ($0<\eta\le 1$). They act on last quarter's prices
+and adjust gradually ($0<\kappa\le 1$), because saving a deposit,
+searching for a dwelling, and ending a lease all take time. We need
+$\eta\le 1$ because, with a larger $\eta$ and no supply response, the model
+has no unique bounded solution (Section~\ref{sec:matching}).
+
+Measured rents differ from the market rent. The CPI rent series we use
+covers rents paid on all current leases (Section~\ref{sec:data}). Each
+quarter a fraction $\omega$ of leases reprices to the market rent and
+the rest keep their rent, in the spirit of \citet{calvo1983staggered};
+rents on sitting tenancies are known to adjust infrequently
+\citep{genesove2003nominal, SHIN2025105151}. The log measured rent $r_t$ therefore
+follows
+\begin{equation}
+\label{eq:calvo}
+r_t = (1-\omega)\, r_{t-1} + \omega\, r^*_t ,
+\qquad 0<\omega\le 1,
+\end{equation}
+with $r^*_t = \ln R^*_t$.
+
+\subsubsection{Investors and the collateral channel}
+\label{sec:model_investors}
+
+We first derive a frictionless case in which investors own the rental
+stock and trade at a common price $V_t$, which also determines collateral
+values. They are risk neutral with discount
+factor $\Lambda$, and $\Lambda(1+i_t)<1$, so they are impatient relative
+to the policy rate $i_t$ and borrow as much as lenders allow. Let $R_t=\exp(r_t)$ be the rent collected on current leases, $\delta$
+the depreciation rate and $B_t$ outstanding debt. The dividend $d_t$ is
+\[
+d_t = R_t K_t - V_t\left[K_{t+1}-(1-\delta)K_t\right] + B_t - (1+i_{t-1})B_{t-1}.
+\]
+Lending standards and macroprudential policy determine the effective
+loan-to-value limit $\phi_t\in(0,1)$. Debt satisfies
+\begin{equation}
+\label{eq:collateral}
+B_t \le \phi_t V_t K_{t+1}.
+\end{equation}
+Investors maximise
+$\mathbb{E}_t\sum_{k\ge0}\Lambda^k d_{t+k}$ subject to
+\eqref{eq:collateral}. The first-order condition for debt gives the
+shadow value of the constraint,
+\begin{equation}
+\label{eq:lambda}
+\lambda_t = 1-\Lambda(1+i_t) > 0,
+\end{equation}
+so the constraint binds. The first-order condition for the stock gives
+the asset-pricing equation
+\begin{equation}
+\label{eq:euler}
+V_t\,(1-\lambda_t\phi_t) = \Lambda\,\mathbb{E}_t\!\left[R_{t+1} + (1-\delta)V_{t+1}\right].
+\end{equation}
+Each dwelling an investor buys also raises the amount the investor can
+borrow. Investors are willing to pay for this extra borrowing capacity,
+and the term $\lambda_t\phi_t$ measures its value. Iterating
+\eqref{eq:euler} forward gives
+\begin{equation}
+\label{eq:pv}
+V_t = \mathbb{E}_t \sum_{k=1}^{\infty} (1-\delta)^{k-1}
+\Bigg(\prod_{m=0}^{k-1}\chi_{t+m}\Bigg) R_{t+k},
+\qquad \chi_t \equiv \frac{\Lambda}{1-\lambda_t\phi_t},
+\end{equation}
+so the price capitalises expected rents and the current and expected
+path of credit conditions. In this frictionless case, investors are the marginal buyers and
+equation~\eqref{eq:euler} determines their common trading and collateral
+value. We use this valuation equation as the forward-looking block of the
+estimated system below.
+
+Two features of this pricing block deserve comment. First, investors account
+for about 36 percent of the value of new housing commitments in the five
+capitals over 2006:Q3--2025:Q4, and owner-occupiers also bid
+for dwellings. The empirical price equation supports focusing on investor
+finance: adding owner-occupier commitments leaves the investor-lending
+coefficient positive and significant, while the owner-occupier coefficient is
+small and insignificant (Online Appendix~\companionref{sec:robustness}). Second, investors discount at $\Lambda$ rather than at the policy rate, so the policy
+rate affects prices only through the shadow value of the collateral constraint,
+$\lambda_t$. With $\phi_t=0$ the policy rate would have no effect on prices.
+This differs from the user-cost framework, in which the interest rate is the
+opportunity cost of holding housing \citep{poterba1984tax}. We keep the simpler
+form because it isolates the collateral channel and delivers the state
+dependence in Proposition~\ref{prop:state}. The total response of rents also depends on how transaction prices affect tenure and construction. The assumption $\Lambda(1+i_t)<1$ must hold throughout,
+so that the constraint binds.
+
+The frictionless valuation $V_t$, which we call the asset value, capitalises
+expected rents and financing conditions.
+We distinguish it from the observed transaction price $P_t$,
+introduced below; in steady state the two coincide. We assume
+$(1-\delta)\Lambda<1-\bar\lambda\bar\phi$, so that $\varpi<1$ below and the
+present value in \eqref{eq:pv} is finite. Log-linearising the model
+valuation equation around a steady state gives
+
+\begin{equation}
+\label{eq:price_loglin}
+\hat v_t = \varepsilon\,(\hat\phi_t+\hat\lambda_t) + (1-\varpi)\,\mathbb{E}_t \hat r_{t+1} + \varpi\,\mathbb{E}_t\hat v_{t+1},
+\qquad
+\varepsilon\equiv\frac{\bar\lambda\bar\phi}{1-\bar\lambda\bar\phi},
+\qquad
+\varpi\equiv(1-\delta)\bar\chi\in(0,1),
+\end{equation}
+where $\hat\lambda_t = -(\Lambda/\bar\lambda)(i_t-\bar\imath)$ and bars
+denote steady-state values. The parameter $\varepsilon$ is the
+elasticity of the asset value with respect to credit conditions, holding
+expected rents and values fixed. The weight on next quarter's rent,
+$1-\varpi = \bar\chi\bar R/\bar P$, is small when the price--rent ratio
+is high.
+
+To capture the price dynamics associated with housing search (Section~\ref{sec:opt_search}), we let the transaction price move partway towards the asset value each quarter \citep{case1989efficiency,head2014search,guren2018house,glaeser2014housing},
+\begin{equation}
+\label{eq:price_adjust}
+\hat p_t = (1-\theta)\,\hat p_{t-1} + \theta\,\hat v_t ,
+\qquad 0<\theta\le 1,
+\end{equation}
+where $\theta$ is the share of the gap between the asset value and the
+transaction price that closes each quarter. With $\theta=1$, transaction prices
+equal the asset value and capitalise the whole expected path of credit
+conditions at once.
+
+The investor's Euler equation determines the frictionless value $V_t$. Transactions, construction and tenure decisions use the observed price $P_t$. We hold $\theta$ fixed across lending innovations and estimate it from the response path. Section~\ref{sec:theta} compares the fit with instantaneous adjustment.
+
+Investor lending in the data is the flow of new investor loan commitments. We assume
+that new loans finance investor purchases at an effective
+loan-to-value limit, so log
+investor loan commitments are
+\begin{equation}
+\label{eq:credit}
+\iota_t \equiv \ln(\phi_t P_t X_t) = \ln\phi_t + p_t + \ln X_t ,
+\qquad
+\Delta\iota_t = \Delta\ln\phi_t + \Delta p_t + \Delta\ln X_t ,
+\end{equation}
+where $X_t$ is the number of dwellings investors buy in quarter $t$.
+Growth in investor loan commitments therefore reflects changes in the effective loan-to-value limit, the transaction price and the number of financed purchases.
+
+\subsubsection{Builders and the construction lag}
+\label{sec:model_builders}
+
+Builders would ideally value a start at the expected price of the completed dwelling.
+The model simplifies this with a contemporaneous Tobin's-$q$ investment rule,
+which values starts at the current price and imposes a completion lag. Builders choose $I_t$ to maximise
+\[
+P_t I_t - I_t - \frac{\alpha}{2}\left(\frac{I_t}{K_t}-\delta\right)^2 K_t ,
+\]
+where the replacement cost of a dwelling is normalised to one and
+$\alpha>0$ scales adjustment costs \citep{hayashi1982tobin}. The
+first-order condition is
+\begin{equation}
+\label{eq:invest}
+\frac{I_t}{K_t} = \delta + \frac{1}{\alpha}\,(P_t-1).
+\end{equation}
+Investment starts as soon as prices rise, but dwellings started in
+quarter $t$ are completed only in quarter $t+J$, with $J\ge1$
+\citep{kydland1982time}. The quantitative model represents changes in rental demand through household tenure choices and changes in the rental stock through completions and depreciation. It sets net conversions of existing dwellings between rental and owner-occupied use to zero in the stock equation. A share $\psi$ of completions $C_t$ enters the
+rental stock:
+\begin{equation}
+\label{eq:stock}
+C_{t+J} = I_t,\qquad K_{t} = (1-\delta)K_{t-1} + \psi\,C_t .
+\end{equation}
+
+\subsubsection{Rental tightness and rent growth}
+\label{sec:model_tightness}
+
+Combining \eqref{eq:rstar}, \eqref{eq:renters}, and \eqref{eq:stock}
+links the growth of the market rent to the tightness measure we
+construct from the data, $\text{TIGHT}_t = M_t/C_t$.
+
+\begin{lemma}
+\label{lem:tight}
+Suppose each renter household occupies one rental dwelling, so that
+$K_{t-1}\approx H^R_{t-1}$, and the completion rate
+$g_t\equiv C_t/K_{t-1}$ moves slowly relative to tightness, so that
+$g_t\approx\bar g$. Then, to a first-order approximation,
+\begin{equation}
+\label{eq:rstar_growth}
+\Delta r^*_t \approx (\delta-\psi\bar g) + \nu\bar g\,\text{TIGHT}_t + \Delta w_t + \Delta\ln e_t + \Delta\hat s_t .
+\end{equation}
+\end{lemma}
+
+Rent growth thus depends on the level of tightness, not on its change.
+When migration is high relative to completions, renter households grow
+faster than the rental stock, and the market rent keeps rising for as
+long as that holds. This is why tightness enters the rent equation in levels, and why differencing it removes its explanatory power (Online Appendix~\companionref{sec:robustness}). The tightness coefficient,
+$\nu\bar g$, is the product of renter households formed per migrant and
+the quarterly completion rate, so the model predicts it to be small and
+positive. Without the assumption that the completion rate moves slowly, the
+tightness and supply terms in \eqref{eq:rstar_growth} read
+$g_t(\nu\,\text{TIGHT}_t-\psi)$. The effect of tightness then scales with the
+completion rate, which rose in the building boom of 2016--2018, so the
+coefficient we estimate is an average over the sample.
+
+\subsubsection{Predictions}
+\label{sec:predictions}
+
+The model yields four propositions and a corollary. Proofs are in
+Appendix~\ref{sec:model_appendix}.
+
+\begin{proposition}[Rents and fundamentals]
+\label{prop:rents}
+Measured rent growth satisfies
+\begin{equation}
+\label{eq:rent_model}
+\Delta r_t = \omega\left[\Delta r^*_t + (r^*_{t-1}-r_{t-1})\right],
+\end{equation}
+with $\Delta r^*_t$ given by \eqref{eq:rstar_growth}. Hence:
+(i)~rent growth rises with wage growth, with growth in employment per
+household, and with the level of tightness;
+(ii)~given tightness, prices affect rents only through tenure switching, with
+at least a one-quarter lag, and credit has no direct effect;
+(iii)~if $\Delta r^*_t$ moves one for one with a single regressor $x_t$
+that follows a first-order autoregression with coefficient $\rho_x\in[0,1)$,
+the coefficient
+from regressing $\Delta r_t$ on $x_t$ converges to
+$\omega/[1-(1-\omega)\rho_x]$, which lies between $\omega$ and one and
+rises with $\rho_x$;
+(iv)~equivalently,
+\begin{equation}
+\label{eq:rent_calvo}
+\Delta r_t = (1-\omega)\,\Delta r_{t-1} + \omega\,\Delta r^*_t ,
+\end{equation}
+so lagged measured rent growth has coefficient $1-\omega$ in the model. When the dynamic equation correctly specifies the drivers of market-rent growth and its disturbance is orthogonal to the regressors, the long-run coefficient on each driver recovers its coefficient in \eqref{eq:rstar_growth}.
+\end{proposition}
+
+Part~(iii) shows why persistence matters in a static regression. When a driver of market rent persists, its current value also contains information about earlier changes still passing through to CPI rents. Part~(iv) gives a dynamic specification that includes lagged rent growth. Under the repricing rule and the stated specification assumptions, we interpret one minus its estimated coefficient as the effective quarterly repricing rate. The empirical equation uses proxies for employment per household and the tenure margin. Its long-run wage coefficient can be compared with the unit response in \eqref{eq:rstar_growth}.
+
+\begin{proposition}[Prices and credit]
+\label{prop:prices}
+Solving \eqref{eq:price_loglin} forward,
+\begin{equation}
+\label{eq:price_solution}
+\hat v_t = \sum_{k=0}^{\infty}\varpi^k\,\mathbb{E}_t\!\left[\varepsilon\,(\hat\phi_{t+k}+\hat\lambda_{t+k}) + (1-\varpi)\,\hat r_{t+k+1}\right],
+\qquad
+\hat p_t = \theta\sum_{k=0}^{\infty}(1-\theta)^k\,\hat v_{t-k}.
+\end{equation}
+(i)~A loosening of credit raises the collateral component of asset value on impact. The total value rises if this gain exceeds any discounted fall in expected rents. With the previous transaction price predetermined, the impact price response equals $\theta$ times the change in value.
+(ii)~Holding expected rents and credit limits fixed, a higher current policy rate lowers value and price through $\partial\hat\lambda_t/\partial i_t=-\Lambda/\bar\lambda<0$.
+(iii)~Rental fundamentals, including tightness and wages, affect prices
+only through expected rents, with weight $(1-\varpi)\varpi^k$ on the rent $k+1$ quarters ahead.
+\end{proposition}
+
+\begin{corollary}[Measured credit]
+\label{cor:credit}
+By \eqref{eq:credit}, $\Delta\iota_t$ contains $\Delta p_t$, so a regression
+of $\Delta p_t$ on $\Delta\iota_t$ does not recover $\varepsilon$. Replacing
+$\Delta\iota_t$ with $\Delta\iota_{t-1}$ removes the current price change but
+not last quarter's, $\Delta p_{t-1}$, which predicts $\Delta p_t$ when price
+growth is persistent. Neither slope recovers $\varepsilon$, and the model does
+not determine which of the two is larger.
+\end{corollary}
+
+We therefore report both slopes and read them together. If both are positive
+and close, the price--lending association does not rest on the same-quarter
+term alone (Online Appendix~\companionref{sec:divergence}).
+
+\begin{proposition}[State dependence]
+\label{prop:state}
+The credit elasticity $\varepsilon = \bar\lambda\bar\phi/(1-\bar\lambda\bar\phi)$
+rises with the loan-to-value limit $\bar\phi$ and with the shadow value
+$\bar\lambda = 1-\Lambda(1+\bar\imath)$, which falls as the policy rate
+rises. For a given proportional rise in the loan-to-value limit, the direct collateral contribution to asset value is therefore larger when the initial limit is higher or the policy rate is lower, holding expected rents and continuation values fixed.
+\end{proposition}
+
+The policy rate and the loan-to-value limit are set nationally, although
+the effective limit can differ across cities with the mix of investors
+and interest-only loans. Proposition~\ref{prop:state} gives a reason to expect the price loading
+on investor lending to change over time without any change in local
+conditions. For much of the period after 2017, policy rates were lower
+than in the preceding decade, and APRA removed its investor-lending
+benchmark in 2018; both raise $\varepsilon$. APRA's cap on interest-only
+lending from 2017 and the 2022--23 tightening worked in the other
+direction, so the prediction concerns the level of interest rates and
+lending limits, not a break at 2017:Q1. The price equation gives no statistically detectable interaction between the cash-rate level and either current or lagged lending (Online Appendix~\companionref{sec:robustness}).
+
+\begin{proposition}[Timing]
+\label{prop:timing}
+Starting from the steady-state path, let credit conditions loosen persistently at date $t$
+($\hat\phi_t>0$), with wages, employment, and the policy rate unaffected,
+the migration term $\nu M_t/H^R_{t-1}$ of equation~\eqref{eq:renters} on its
+steady-state path, and $J\ge2$. Then:
+(i)~market and measured rents remain on their initial paths on impact, $\hat r^*_t=\hat r_t=0$, while
+the price rises, $\hat p_t=\theta\hat v_t>0$, provided the direct collateral
+effect $\varepsilon\sum_{k\ge0}\varpi^k\mathbb{E}_t\hat\phi_{t+k}$ exceeds any
+discounted fall in expected rents. If $\theta<1$, the price keeps rising in the
+following quarter as long as $\hat v_{t+1}>\theta\hat v_t$;
+(ii)~one quarter later, before additional dwellings are completed, higher transaction prices keep some would-be buyers renting. The market-rent and CPI-rent responses are
+\[
+\hat r^*_{t+1}=\kappa\eta\,\hat p_t,
+\qquad
+\hat r_{t+1}=\omega\,\hat r^*_{t+1}.
+\]
+Both respond in the same quarter. For $0<\omega<1$, the initial increase in CPI rents is smaller because only a fraction of leases reprice. For $1\le h<J$, both rent responses remain positive as long as the preceding price responses remain positive.\par
+(iii)~With a positive supply response, additional starts at $t$ first raise the rental stock at $t+J$. At a given level of renter demand, this stock increase lowers market rent. Following a transitory loosening, convergence of prices and rents to their initial paths requires a stable equilibrium around the original steady state.
+\end{proposition}
+
+
+With $\psi>0$, replacement investment pins down the steady-state price independently of credit conditions. By \eqref{eq:pv}, a permanently higher $\chi$ then corresponds to a lower rent at the new steady state. This comparison describes the endpoints. The twelve-quarter estimates put the effective supply response at zero and provide little information about the transition between steady states.
+
+Proposition~\ref{prop:timing} connects the model to the observed sequence. Before new dwellings are completed, higher prices can raise rental demand through tenure switching. Later completions can offset that increase. Past price growth predicts rent growth, and lagged lending adds predictive information even after those price changes are included (Online Appendix~\companionref{sec:divergence}).
+
+Table~\ref{tab:mapping} pairs each model object with its counterpart in the
+data.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{Model objects and their counterparts in the data}
+\label{tab:mapping}
+\begin{tabularx}{\textwidth}{@{}p{4.4cm}p{4.2cm}X@{}}
+\toprule
+Model object & Counterpart in the data & Note \\
+\midrule
+Measured rent $r_t$, Eq.~\eqref{eq:calvo}
+& CPI rent index (ABS 6401.0), $\Delta\ln$ rent
+& Tracks rents across the stock of leases, including new leases. Under the model's repricing rule, lagged CPI rent growth enters the dynamic rent equation (Proposition~\ref{prop:rents}) \\
+Market rent $r^*_t$, Eq.~\eqref{eq:rstar}
+& Rents on new bonds, four cities (Online Appendix~\companionref{sec:newlease})
+& The matching objective holds out the new-lease response. Lagged new-lease growth enters the common projection controls \\
+Renter income $W_t e_t$
+& Wage growth $\Delta w$ (WPI) and employment growth $\Delta n$
+& Employment growth proxies the growth of employment per household \\
+Growth of renter households relative to the rental stock
+(Lemma~\ref{lem:tight})
+& Tightness, $\text{TIGHT}_{t-1}$
+& 
+Model: single-quarter ratio $M_t/C_t$.
+Data: trailing four-quarter ratio of migration to
+completions, entered with a one-quarter lag.
+ \\
+Tenure switching $\hat s_t$, Eq.~\eqref{eq:tenure}
+& Lagged price--rent gap $(p-r)_{t-1}$; lagged price growth
+& 
+The price--rent gap is an imperfect proxy for the
+affordability term in the tenure rule; lagged price
+growth provides a complementary test of the
+transmission channel (Online Appendix~\companionref{sec:divergence}).
+ \\
+Credit conditions $\phi_t$
+& Investor loan commitments, $\Delta\iota$
+& Contain $\Delta p_t$ (Corollary~\ref{cor:credit}); the APRA measures lower
+$\phi_t$ (Online Appendix~\companionref{sec:lpiv}) \\
+Policy rate $i_t$, through $\lambda_t$
+& Cash rate, $\Delta\text{CASH}$
+& Enters in differences because the price equation is differenced \\
+Dwelling price $P_t$
+& Spliced capital-city price index
+& Measures the transaction price $P_t$, not the asset value $V_t$; outside
+Sydney, growth after 2021:Q4 comes from a mean-price series that is not
+quality-adjusted \\
+Completions $C_t$
+& Dwelling completions (ABS 8752.0)
+& Denominator of tightness \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+The data let us ask two questions about this sequence. How quickly do transaction prices adjust after lending rises? How much of the subsequent rental adjustment is visible in newly signed leases, and when does it appear in CPI rents?
+
+\section{Data and Methods}
+\label{sec:materials_methods}
+
+\subsection{Data sources and description}
+\label{sec:data}
+
+We use two samples because the outcomes have different coverage. In Sydney, Melbourne, Brisbane and Adelaide, rental-bond records let us compare dwelling prices, new-lease rents and CPI rents in the same city-quarters. Adding Perth gives us a five-city panel for estimating the model from prices, CPI rents and investor lending. To test the model's prediction for new leases, we fit it again on the four-city sample and compare its predicted rent response with the response in the bond records.
+
+The quarterly panel spans 2006:Q3 to 2025:Q4. Most series, including
+rents, prices, wages, employment, and investor loan commitments, run to 2025:Q4. Net
+migration is published with a lag and ends one quarter earlier, in 2025:Q3, and
+so does the rental-tightness measure built from it. Because tightness enters
+lagged one quarter, its 2025:Q3 value predicts the 2025:Q4 outcome, so 2025:Q4
+remains the last estimation quarter. Identification comes from variation over time
+within each city. Each city has up to 78 quarters of data. Differencing and the construction and
+lag of tightness drop the early quarters, so the estimation uses 74 quarters per
+city, from 2007:Q3 to 2025:Q4, 370 city-quarters in total. We estimate jointly
+across the five capitals. We take net migration, dwelling completions and the
+wage price index from their Australian Bureau of Statistics (ABS) releases by
+the quarter they describe. Below we also describe the continuous price index we build,
+because the ABS discontinued its capital-city series in 2021.
+
+Data availability sets the panel window. The ABS capital-city property price
+indices (Catalogue 6416.0) begin in 2003:Q3, and the ABS series of overseas migration by visa group
+(OMAD) begins in 2006:Q3. The total net overseas migration used for
+tightness (ABS 3101.0) runs from 1981:Q2. We chose the five cities on three criteria:
+population, since each has more than one million residents; complete data on
+all variables in the five-city equations; and variation in housing-market structure. They span investor-heavy,
+constrained markets (Sydney, Melbourne), fast-growing markets (Brisbane,
+Perth), and a less constrained market (Adelaide).
+\subsubsection{Variable construction and sources}
+
+Table~\ref{tab:data_sources} in the appendix gives full definitions, sources,
+and geographic coverage. In brief, the outcomes are the capital-city rent
+indices (ABS 6401.0) and residential property price indices (ABS 6416.0).
+Dwelling completions (ABS 8752.0, Building Activity)
+measure new housing supply and enter the denominator
+of the rental-tightness measure. Public and private gross
+fixed capital formation (GFCF; ABS State Final Demand)
+describe broader investment conditions across cities
+(Online Appendix Table~\companionref{tab:cross_city_summary}) but do not enter the estimating
+equations. Employment (ABS 6202.0) and the Wage Price
+Index (WPI; ABS 6345.0) measure labour-market conditions.
+
+
+The value of new investor housing loan commitments by state measures
+investor lending (ABS Lending Indicators, the dataflow that succeeded Catalogue
+5601.0 Table 14).
+We use the seasonally adjusted value of these commitments, as published by the
+ABS. The original series is strongly seasonal: regressed on quarter-of-year and
+city dummies, its quarterly log change has an $R^2$ of about 0.45, against 0.01
+for the adjusted series. As a second credit measure, we use the change in
+investors' share of new lending, the value of investor commitments over the
+value of investor and owner-occupier commitments, both seasonally adjusted.
+Because both values move with dwelling prices, the share does not rise
+mechanically when prices rise. The D2 series from the Reserve Bank of Australia
+(RBA) supplies national credit stocks and net loan-purpose switches.
+
+Net overseas and interstate migration
+(ABS 3101.0) measure migration, and the five-city rent results are similar when tightness uses overseas migration alone (Online Appendix~\companionref{sec:robustness}). The
+cash rate (RBA) measures monetary policy. We use state-level variables as proxies
+for the cities, because each capital accounts for
+65--79 percent of its state's economic activity.
+
+Two features of the outcome series need stating. The rent measure is the rent
+component of the ABS Consumer Price Index (Catalogue 6401.0). It is an index of rents actually
+paid, not a hedonic or repeat-lease rent index. It is the longest consistent
+capital-city rent series and is standard in Australian housing work. It
+tracks average rents paid across the stock, not new-lease asking rents, so we
+treat it as the measured rent $r_t$ of
+equation~\eqref{eq:calvo}, not the market rent $r^*_t$. The ABS measures CPI
+rents net of Commonwealth Rent Assistance, so increases in that assistance, such
+as those in 2023:Q3 and 2024:Q3, lower measured rent growth for reasons
+unrelated to the market. The 2020 eviction and rent moratoria had the same effect.
+Indicators for these quarters change the other estimates little
+(Online Appendix~\companionref{sec:robustness}). For dwelling prices, the ABS discontinued its
+established residential property price index, so we splice a single continuous
+capital-city series. For Sydney we use the Bank for International Settlements
+all-dwellings series. For the other four capitals we extend the ABS 6416.0 index
+with the ABS Total Value of Dwellings mean-price series, chain-linking at the
+splice point so that growth rates, not levels, are joined. Chain-linking leaves
+no break in levels at the splice, but it does change the growth rates after
+2021:Q4. For four capitals these come from a mean-price series that is not
+adjusted for quality or composition, and Sydney's come from a different source.
+The main results are similar on the sample ending in 2021:Q4
+(Online Appendix~\companionref{sec:robustness}).
+Table~\ref{tab:data_sources} lists each underlying series and its coverage.
+
+For four of the cities we also measure new-lease rents. When a tenancy
+starts, the landlord lodges the tenant's bond with a state authority. New
+South Wales, Victoria, Queensland and South Australia publish quarterly median
+rents of the bonds lodged, by dwelling type and number of bedrooms
+\citep{dcj2026rent, homesvic2026rents, rta2026median, sahousing2026rent};
+Western Australia publishes no comparable series. We chain changes in medians within fixed cells of dwelling type and
+bedrooms where available. For Sydney, the published medians allow cells by bedrooms only. Replacing our Sydney index with an index that also holds postcode and dwelling type fixed gives a similar four-city new-lease response. Changes in unobserved quality or composition within
+cells can still affect the medians. These series
+proxy the market rent $r^*_t$ of the model more closely than CPI rents do. Coverage begins in 2008 in Adelaide and in 2012 in Brisbane (Online Appendix~\companionref{sec:newlease}).
+
+
+\subsection{Empirical specification}
+\label{sec:spec}
+
+The empirical equations follow the model mapping in Table~\ref{tab:mapping}. The
+dynamic rent equation estimates the lease-repricing rate $\omega$, the share of
+the gap between market rents and CPI rents that closes each quarter. The response
+paths say less about tenure adjustment and construction costs (Online
+Appendix~\companionref{sec:ident}).
+
+In this mapping, the CPI rent index measures log rent across the stock of
+leases, $r_t$. Bond-based new-lease rents proxy the log market rent
+$r^*_t$ in four cities. Wage and employment growth proxy growth in renter
+income. Lagged tightness measures migration relative to completions.
+Investor loan commitments reflect lending conditions, current prices and
+purchase volumes (equation~\eqref{eq:credit}).
+
+The break indicator is $\text{POST}_{t}=\mathds{1}[t\geq 2017\mathrm{:}Q1]$ for
+all cities; in 2017:Q1 APRA announced its cap on interest-only lending. It marks a candidate structural break around which we test whether
+the drivers of prices and rents change; it is not a treatment whose causal
+effect we estimate. Outside Sydney it captures the post-2017 institutional
+environment broadly; in Sydney it also spans the NSW package of mid-2017. Online
+Appendix~\companionref{sec:divergence} interacts investor lending with
+$\text{POST}_t$ and also reports a separate Sydney interaction. The estimates give
+no significant common shift in the price--lending slope at that date across
+the five cities.
+
+\subsection{Econometric methods}
+\label{sec:methods}
+
+We estimate two reduced-form equations on the five-city quarterly panel, using
+variation over time within each city. Most series are trending index levels
+that are borderline or integrated of order one, so we work in first
+differences. Rental tightness is a ratio of flows, which we treat as stationary, so it
+enters in levels, lagged one quarter. All models include city fixed effects and
+use Driscoll--Kraay standard errors \citep{driscoll1998consistent}, which are
+robust to heteroskedasticity, autocorrelation, and correlation across cities.
+
+The four-city local projections trace dwelling prices, new-lease rents and CPI rents after the same lending innovation. The five-city equations summarise how local fundamentals and lending predict CPI rents and dwelling prices. 
+
+\paragraph{Stationarity and functional form}
+
+We use quarterly log changes in rents, dwelling prices, wages, employment and investor loan commitments. Unit-root tests generally favour differencing the trending series, although rent growth remains persistent, with a first-order autocorrelation of 0.83. Online Appendix Table~\companionref{tab:unit_root} reports the city and panel tests \citep{im2003testing}.
+
+Rental tightness is net migration relative to dwelling completions over the preceding four quarters. We enter this ratio in levels with a one-quarter lag. Using a single-quarter ratio gives a similar positive association with rent growth (Online Appendix~\companionref{sec:robustness}). We include the lagged log price--rent gap as an affordability control. The city-level tests give little evidence of cointegration, and the gap has little predictive power in the CPI-rent equations.
+
+Proposition~\ref{prop:rents} and Lemma~\ref{lem:tight} motivate the rent
+equation, and Proposition~\ref{prop:prices} motivates the price equation.
+Each keeps the terms that the within-city first-difference design can
+identify.
+
+\paragraph{Rent equation}
+
+Let $j$ index cities and $t$ quarters. Write $p_{jt}$ and $r_{jt}$ for
+log dwelling prices and log CPI rents, $w_{jt}$ for the log wage index,
+and $n_{jt}$ for log employment. Write $\text{TIGHT}_{jt}$ for market
+tightness. The rent equation includes a city fixed effect $f^R_j$, an
+error $u^R_{jt}$, and coefficients $a$ and $b_1$--$b_3$ on the
+price--rent gap, tightness, wages and employment, respectively.
+\begin{equation}
+\label{eq:rent}
+\Delta r_{jt} = f^R_j + a\,(p-r)_{j,t-1}
+ + b_1\,\text{TIGHT}_{j,t-1} + b_2\,\Delta w_{jt}
+  + b_3\,\Delta n_{jt} + u^R_{jt}.
+\end{equation}
+We estimate equation~\eqref{eq:rent} with a pooled within (fixed-effects) estimator
+and with a mean-group estimator \citep{pesaran1995estimating}, which averages
+city-specific regressions. The mean-group estimator checks that the
+relationship with fundamentals holds city by city, not only on average. The
+model predicts $b_1>0$ and, by Proposition~\ref{prop:rents}(iii), a
+coefficient $b_2$ between $\omega$ and one, if wages pass through one for one. It predicts a smaller $b_3$,
+because employment growth is less persistent than wage growth and only proxies
+the growth of employment per household. The tenure rule uses the lagged price relative to wages. The regression uses the lagged price relative to rent as an affordability proxy. Its coefficient $a$ measures the predictive content of that proxy. We lag tightness one quarter to limit feedback
+from rents to migration \citep{li2024internal}. Proposition~\ref{prop:rents}(iv)
+also gives a dynamic form in which $\varphi_r$ is the coefficient on
+last quarter's rent growth.
+\begin{equation}
+\label{eq:rent_dyn}
+\Delta r_{jt} = f^R_j + \varphi_r\,\Delta r_{j,t-1} + a\,(p-r)_{j,t-1}
+ + b_1\,\text{TIGHT}_{j,t-1} + b_2\,\Delta w_{jt}
+ + b_3\,\Delta n_{jt} + u^R_{jt}.
+\end{equation}
+
+Under the repricing rule and the specification assumptions in Proposition~\ref{prop:rents}(iv), $\varphi_r=1-\omega$,
+so the coefficient on lagged rent growth measures
+the persistence induced by staggered lease repricing.
+The implied lease-repricing rate is
+$\omega=1-\varphi_r$, and the long-run coefficients
+$b_k/(1-\varphi_r)$ correspond to the structural
+coefficients in equation~\eqref{eq:rstar_growth}.
+  With 74 quarters per city, the bias
+from combining fixed effects with a lagged dependent variable is small
+\citep{nickell1981biases}.
+
+\paragraph{Price equation}
+
+The price equation uses the cash rate $\text{CASH}_t$, log investor loan
+commitments $\iota_{jt}$ and lagged tightness. The coefficients $c_1$--$c_3$
+refer to those three regressors, respectively. The city fixed effect is
+$f^P_j$ and the error is $u^P_{jt}$.
+\begin{equation}
+\label{eq:price}
+\Delta p_{jt} = f^P_j + c_1\,\Delta \text{CASH}_t
+ + c_2\,\Delta \iota_{jt} + c_3\,\text{TIGHT}_{j,t-1}
+  + u^P_{jt}.
+\end{equation}
+Because we first-difference equation~\eqref{eq:price_loglin}, the cash rate enters as a change. In Proposition~\ref{prop:prices}, a looser loan-to-value limit raises investors' valuations and a higher policy rate lowers them, holding other valuation inputs fixed. Observed loan commitments also reflect purchase volumes and transaction prices. The lending coefficient therefore measures the association between price growth and commitment growth. We include lagged tightness to capture local rental conditions that enter valuations through expected rents. The baseline specification includes wage growth in the rent equation only.
+
+Following Corollary~\ref{cor:credit}, we estimate the equation twice, with investor lending
+and the cash rate in the current quarter and with both lagged one quarter.
+Because price growth is persistent, we also report each version with last
+quarter's price growth as a control, so that lagged credit cannot stand in for
+price momentum.
+
+\paragraph{Price and rent slopes on credit}
+
+The contrast between the two equations is the gap between the price and rent
+slopes on investor lending. We test whether the slopes are equal by stacking the
+two equations with the same controls, and whether either changes after a break
+by interacting credit with a break indicator. Before 2017, with common controls, the lending slope is larger for dwelling prices than for CPI rents, including when lending is lagged one quarter (Online Appendix~\companionref{sec:divergence}).
+
+\paragraph{Local projections}
+
+To recover the dynamics that the static slopes compress into a single
+coefficient, we estimate panel local projections \citep{jorda2005estimation} of
+the price and rent levels on a lending innovation at horizons
+$h=0,\dots,12$. Let $y$ denote a log outcome, $f_{j,h}$ the city fixed
+effect at horizon $h$, and $u_{j,t+h}$ the projection error. The
+coefficient $\pi_h$ measures the cumulative response to investor-lending
+growth. The lag coefficients are $\Gamma^\iota_{l,h}$ and
+$\Gamma^y_{l,h}$, with lag index $l$. The coefficients $\Xi_h$ and
+$\Upsilon_h$ apply to lagged tightness and the lagged cash-rate change.
+\begin{equation}
+\label{eq:lp}
+\begin{split}
+y_{j,t+h}-y_{j,t-1} = {} & f_{j,h} + \pi_h\,\Delta\iota_{jt}
+ + \sum_{l=1}^{4}\left(\Gamma^{\iota}_{l,h}\,\Delta\iota_{j,t-l} + \Gamma^{y}_{l,h}\,\Delta y_{j,t-l}\right)\\
+ & + \Xi_h\,\text{TIGHT}_{j,t-1}  + \Upsilon_h\,\Delta\text{CASH}_{t-1} + u_{j,t+h}.
+\end{split}
+\end{equation}
+The fixed effects and controls condition the response on the observed
+history. For the four-city
+comparison we replace the outcome-specific lags with four lags of each of the
+three outcomes' growth rates and use identical rows and covariates across
+equations at each horizon. This common-control design isolates the same residual
+variation in lending for all outcomes at that horizon. We obtain
+the gaps by differencing the corresponding response coefficients.
+In this design, differencing is algebraically equivalent to regressing
+each difference in cumulative growth on the same covariates. We construct 90 percent simultaneous (sup-$t$)
+bands over both gaps and all thirteen horizons from the distribution of the
+largest standardised deviation across 399 bootstrap draws of eight-quarter
+moving blocks. Each draw keeps all cities together within each origin quarter. Using each outcome's own lags gives the same early price lead (Online Appendix~\companionref{sec:newlease}). The five-city projections that serve as model targets use outcome-specific lags, as in equation~\eqref{eq:lp}. The four-city comparison in Section~\ref{sec:results} and the held-out test in Section~\ref{sec:heldout_new_lease} use the common-control design.
+
+Reading $\pi_h$ as a causal effect rests on the identifying assumption stated in the introduction: the lending innovation is unrelated to other shocks that affect subsequent housing outcomes after conditioning on city effects and lagged controls. Investors may borrow in anticipation of market developments omitted from the controls. \citet{gillitzerprasad2025investor} document that APRA's 2014 and 2017 measures reduced new investor lending relative to owner-occupier lending. We therefore instrument investor lending with three APRA measures: the 2015--18 benchmark for investor lending growth, the 2017--18 cap on interest-only loans, and the 2021 rise in the serviceability buffer. Section~\ref{sec:mechanism} reports the instrumented responses, and Online Appendix~\companionref{sec:lpiv} gives the details.
+
+We scale
+$\pi_h$ to a rise in investor-lending growth equal to one standard deviation of
+its observed growth in the five-city panel, 0.101 in the seasonally adjusted series, and call this a
+one-standard-deviation innovation. The four-city projections use the same scale. Responses are cumulative log changes, which
+we report in log points: 0.010 is about 1 percent. Horizon zero retains the
+within-quarter simultaneity caveat of Corollary~\ref{cor:credit}. Because the responses are cumulative, the
+impact response is part of every later horizon, but the change after impact is
+less exposed to reverse causality. In the five-city sample we compare dwelling prices and CPI rents. In the four-city sample we also observe how new-lease rents respond.
+
+We add two variants. Credit expands when incomes and employment are strong, and
+any such demand shock, combined with staggered leases, would move prices at once
+and rents slowly. The first variant therefore adds four lags each of wage growth
+and employment growth to equation~\eqref{eq:lp}. The second estimates post-impact
+responses, with $\pi^\dagger_h$ the coefficient on lending growth and
+$\zeta_h$ the coefficient on current dwelling-price growth.
+\begin{equation}
+\label{eq:lp_post}
+y_{j,t+h} - y_{j,t} = f_{j,h} + \pi^{\dagger}_h\,\Delta \iota_{jt}
+ + \zeta_h\,\Delta p_{jt} + \text{(controls)} + u_{j,t+h},
+ \qquad h=1,\dots,12,
+\end{equation}
+with the controls of the first variant. Holding the current price change fixed
+accounts for the contemporaneous price term in the model mapping
+(equation~\eqref{eq:credit}). Business-cycle and housing-demand information
+can remain in the residual. In the rent projections we also
+hold the current rent change and four lags of price growth fixed.
+
+\section{Four-City Results}
+\label{sec:results}
+\label{sec:newlease_main}
+
+Proposition~\ref{prop:timing} gives us two comparisons to take to the data. When easier credit raises investors' valuations, dwelling prices can move before new-lease rents as would-be buyers adjust their tenure decisions. Once new-lease rents rise, only part of the increase initially reaches CPI rents because only some leases reprice each quarter. Figure~\ref{fig:common_lp} traces both gaps after an observed lending innovation. It compares dwelling prices with new-lease rents, and new-lease rents with CPI rents, using the same city-quarters and controls for all three outcomes.
+
+After one year, the estimated responses to a lending innovation are 0.037
+log points for dwelling prices, 0.010 for new-lease rents and 0.003 for CPI
+rents. The early price--CPI gap therefore opens between dwelling prices and
+new-lease rents. The simultaneous 90 percent band for that
+difference excludes zero from impact through quarter four.
+
+By quarter twelve the responses are 0.038 for dwelling prices, 0.034 for
+new-lease rents and 0.020 for CPI rents. The price--CPI gap of 0.018 now
+lies mostly between new-lease and CPI rents (0.014), not between prices and
+new-lease rents (0.004). This later gap is imprecise: its simultaneous band
+excludes zero only at quarter nine.
+
+The two gaps also have different sources. The first-year price lead holds
+in windows ending before 2020, while the later gap between the rent
+measures comes from windows spanning the pandemic and reopening (Online
+Appendix~\companionref{sec:window}).
+
+\begin{figure}[!h]
+\centering
+\BeginAccSupp{method=pdfstringdef,unicode,Alt={Two panels. The left panel
+shows dwelling prices leading new-lease rents and CPI rents, then closing
+in on the new-lease path. The right panel shows the two gaps with
+simultaneous 90 percent bands. The price minus new-lease gap excludes zero
+from impact through quarter four. The new-lease minus CPI gap excludes zero
+at quarter nine.}}
+\includegraphics[width=\textwidth]{fig_common_control.pdf}
+\EndAccSupp{}
+\caption{Response paths and gaps in the common-control design, four cities.
+The shock is a rise of 0.101 in the quarterly growth of log investor
+loan commitments, one standard deviation of that growth.
+Shaded regions give 90 percent simultaneous bands over both gaps and all
+horizons, based on 399 eight-quarter bootstrap draws. Dots on each gap line
+mark horizons at which its band excludes zero.}
+\label{fig:common_lp}
+\end{figure}
+
+\FloatBarrier
+\section{Estimating the Quantitative Model}
+\label{sec:quant}
+
+The four-city estimates show that dwelling prices lead new-lease rents in the first year. By the third year, new-lease rents have moved closer to dwelling prices, while CPI rents have adjusted less. Can the search, tenure and lease-repricing mechanisms in Section~\ref{sec:model} account for that sequence?
+
+We begin with five cities because dwelling prices, CPI rents and investor lending are observed across the wider panel. Their responses discipline the baseline specification, and the rent equation provides an estimate of how quickly existing leases reprice. For the held-out test, we refit the model using those same outcomes in the four cities with bond data. We then compare the model's market rent with the new-lease response from Section~\ref{sec:results}, which the fit does not use.
+
+\subsection{Five-city evidence for the baseline specification}
+\subsubsection{Rental fundamentals and lease repricing}
+\label{sec:rent_eq}
+
+CPI rent growth is higher when migration is strong relative to completions
+and when wages or employment grow (Table~\ref{tab:rent_eq}). These
+associations appear in the pooled estimates and in the average of
+city-specific estimates. New-lease rents also move with these fundamentals.
+In the common sample, the two rent measures have the same estimated
+long-run tightness coefficient of 0.005
+(Online Appendix~\companionref{sec:newlease}).
+
+Under the model's repricing rule, CPI rents close about 35 percent of the gap to market rents each quarter. This estimate comes from the coefficient of 0.65 on lagged rent growth (Table~\ref{tab:rent_eq}, column~(3)). Panel~B gives the implied long-run responses. The long-run wage coefficient is 0.53 (s.e.\ 0.20), below the model's unit wage response ($p=0.02$). The long-run wage and employment coefficients sum to 0.91 (s.e.\ 0.29). Employment growth also reflects changes in the number of households, so it is an imperfect measure of employment growth per household.
+
+\begin{table}[!h]
+\centering
+\begin{threeparttable}
+\caption{CPI rent growth in five Australian capital cities, 2007:Q3--2025:Q4}
+\label{tab:rent_eq}
+\begin{tabular}{lccc}
+\toprule
+ & Static within & Mean group & Dynamic within \\
+ & (1) & (2) & (3) \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel A. Estimated coefficients}} \\
+Lagged CPI rent growth
+    & --- & --- & 0.647\sym{***} \\
+    &     &     & (0.100) \\
+Lagged price--rent gap
+    & 0.002 & 0.010 & 0.0020 \\
+    & (0.003) & (0.007) & (0.0020) \\
+Lagged rental tightness
+    & 0.006\sym{***} & 0.005\sym{***} & 0.0019\sym{***} \\
+    & (0.001) & (0.001) & (0.0007) \\
+Wage growth
+    & 0.726\sym{***} & 0.718\sym{***} & 0.187\sym{**} \\
+    & (0.169) & (0.143) & (0.072) \\
+Employment growth
+    & 0.144\sym{***} & 0.111\sym{***} & 0.135\sym{***} \\
+    & (0.031) & (0.023) & (0.023) \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel B. Long-run coefficients from equation~\eqref{eq:rent_dyn}}} \\
+Price--rent gap
+    & & & 0.0056 \\
+    & & & (0.0061) \\
+Rental tightness
+    & & & 0.0054 \\
+    & & & (0.0012) \\
+Wage growth
+    & & & 0.529 \\
+    & & & (0.202) \\
+Employment growth
+    & & & 0.383 \\
+    & & & (0.141) \\
+Sum of wage and employment coefficients
+    & & & 0.912 \\
+    & & & (0.288) \\
+\midrule
+Observations & 370 & 370 & 370 \\
+$R^2$        & 0.548 & 0.605 & 0.738 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} The dependent variable is quarterly log CPI rent growth.
+Wage growth is the quarterly log change in the wage price index.
+Standard errors appear in parentheses. Columns~(1) and~(3) include city
+fixed effects and use Driscoll--Kraay standard errors with four quarterly
+lags. Column~(2) reports mean-group estimates and standard errors based
+on variation in the coefficients across cities. Panel~B divides each
+slope in column~(3) by $1-\hat{\varphi}_r$, where $\hat{\varphi}_r$ is
+the coefficient on lagged rent growth. The delta-method standard errors
+use the full coefficient covariance matrix, including the covariances
+between the wage, employment and persistence estimates for the final row.
+$R^2$ is the within-city fit in columns~(1) and~(3) and the average
+city-specific fit in column~(2).
+\sym{*}$p<0.10$, \sym{**}$p<0.05$, \sym{***}$p<0.01$ (Panel~A).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsubsection{Prices respond to investor lending}
+\label{sec:price_eq}
+
+Investor loan commitments help predict dwelling-price growth
+(Table~\ref{tab:price_eq}). A one-standard-deviation rise in commitments
+growth, about 0.10 log points, is associated with roughly 1.4 percentage
+points higher price growth in the same quarter. The estimated slope is
+0.138 for current commitments and 0.133 for lagged commitments. When we
+also account for last quarter's price growth, the lagged commitments slope
+is 0.065 ($p<0.001$). Lagged borrowing therefore carries information about
+subsequent price growth beyond the persistence in prices themselves.
+
+\begin{table}[!h]
+\centering
+\begin{threeparttable}
+\caption{Price equation, 2007:Q3--2025:Q4}
+\label{tab:price_eq}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Current quarter, $x_t$} & \multicolumn{2}{c}{One-quarter lag, $x_{t-1}$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & (1) & (2) & (3) & (4) \\
+\midrule
+$\Delta\ln$ Investor loan commitments   & 0.138\sym{***} & 0.099\sym{***} & 0.133\sym{***} & 0.065\sym{***} \\
+                              & (0.025) & (0.012) & (0.021) & (0.012) \\
+$\Delta$ Cash rate            & 0.007 & 0.000 & $-0.003$ & $-0.006$ \\
+                              & (0.005) & (0.002) & (0.003) & (0.004) \\
+Tightness$_{t-1}$             & 0.002 & 0.002 & 0.004 & 0.003\sym{*} \\
+                              & (0.002) & (0.001) & (0.002) & (0.002) \\
+$\Delta\ln$ Price$_{t-1}$     &  & 0.524\sym{***} &  & 0.486\sym{***} \\
+                              &  & (0.048) &  & (0.057) \\
+\midrule
+Observations                  & 370 & 370 & 370 & 370 \\
+Within-$R^2$                  & 0.355 & 0.592 & 0.353 & 0.505 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Dependent variable: $\Delta\ln$ price. City fixed effects; Driscoll--Kraay
+standard errors in parentheses. The price equation excludes wage growth.
+Investor loan commitments are seasonally adjusted.
+Columns~(1) and~(2) enter investor lending and the cash rate in the current
+quarter ($x_{t}$), and columns~(3) and~(4) lagged one quarter ($x_{t-1}$).
+Columns~(2) and~(4) add last quarter's price growth. Rental tightness is lagged
+one quarter in every column.
+\sym{*}$p<0.10$, \sym{**}$p<0.05$, \sym{***}$p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+\paragraph{Comparing the price and rent slopes}
+A stacked regression with common controls shows a stronger association of
+lending with prices than with rents before 2017 ($p<0.01$). The difference also appears
+with lagged lending (Online Appendix~\companionref{sec:divergence}).
+
+\subsubsection{Price and CPI-rent response paths}
+\label{sec:mechanism}
+
+Figure~\ref{fig:lp} shows the five-city response paths used to fit the
+model. The dwelling-price response reaches 0.029 log points by
+quarter three. The CPI-rent response reaches 0.004 by quarter four and
+0.018 by quarter twelve. The rise in CPI rents in the third year is
+sensitive to the pandemic and reopening period
+(Online Appendix~\companionref{sec:window}).
+
+\begin{figure}[!ht]
+\centering
+\BeginAccSupp{method=pdfstringdef,unicode,Alt={Line chart of two cumulative
+responses over 0 to 12 quarters, with shaded 90 percent bands. Price: rises
+from 0.008 on impact to about 0.029 by three quarters, dips slightly in the
+second year and reaches 0.033 at twelve quarters. Rent: stays below 0.005
+through four quarters, then rises steadily to 0.018 at twelve quarters. The two
+bands overlap from seven quarters.}}
+\includegraphics[width=0.8\textwidth]{fig_lp_irf_adjusted.png}
+\EndAccSupp{}
+\caption{Five-city cumulative response of the dwelling-price level and the
+CPI rent level to a one-standard-deviation lending innovation, over twelve quarters, in log
+points (a response of 0.030 is about 3.0 percent). Panel local projections
+(equation~\eqref{eq:lp}) with city fixed effects and four control lags,
+seasonally adjusted credit series; 90 percent Driscoll--Kraay bands. Horizon
+zero carries the within-quarter simultaneity caveat, which the later cumulative
+responses include; the long-horizon estimates are less precise.}
+\label{fig:lp}
+\end{figure}
+
+We use these local projections as estimation targets. Under the identifying assumption of Section~\ref{sec:methods}, they measure the effect of an unexpected change in investor lending. With the three APRA measures as instruments, the price response is 0.11 to 0.13 per unit of cumulative lending growth at four to twelve quarters. That is about a third below OLS, but with the common controls of Figure~\ref{fig:common_lp} the instrumented price response is close to OLS. The instrumented new-lease and CPI rent responses build over time and stay close to OLS, so the three responses come in the same order as in the baseline: dwelling prices first, new-lease rents later and CPI rents last. These estimates are imprecise, so they support the early price lead more firmly than the size or timing of the rent responses (Online Appendix~\companionref{sec:lpiv}).
+
+\subsection{Estimation by impulse-response matching}
+\label{sec:matching}
+
+We choose the model's parameters to minimise the weighted distance between its
+impulse responses and the local projections of Figure~\ref{fig:lp}. The targets
+are the responses of the dwelling-price and CPI rent levels at horizons 0 to 12 and the
+response of investor lending itself at horizons 1 to 12, 38 moments in all. We
+weight each moment by the inverse of its squared standard error. We estimate the credit response
+with the same projection as the price response.
+
+The lending measure combines three components. Let $\iota_t$ be log
+investor loan commitments, $\phi_t$ the effective loan-to-value limit,
+$p_t$ the log transaction price, and $X_t$ the number of financed
+investor purchases. Equation~\eqref{eq:credit} gives
+\[
+\Delta\iota_t=\Delta\ln\phi_t+\Delta p_t+\Delta\ln X_t.
+\]
+The baseline holds investor purchase volumes fixed during the response.
+Under that restriction, the model assigns movements in commitments beyond
+price movements to lending conditions. When purchase volumes also respond, gradual price adjustment fits better than instantaneous adjustment in every scenario examined (Online Appendix~\companionref{sec:volume}).
+
+We estimate the valuation elasticity $\varepsilon$, the persistence of
+credit growth $\rho_g$ and of its level $\rho_d$, and the price-adjustment
+rate $\theta$. The rent and supply parameters are the speed of tenure
+adjustment $\kappa$, its long-run sensitivity to relative prices $\eta$,
+and the supply response $\psi/\alpha$, where $\psi$ is the share of
+completions entering the rental stock and $\alpha$ scales construction
+adjustment costs. We bound $\eta$ at one, as explained in Section~\ref{sec:model}.
+At $\eta=1$ with no supply response, rents eventually move one for one with
+prices, and the valuation equation no longer pins down the long-run asset value.
+We therefore solve the model with the terminal condition
+$\hat v_{200}=\varepsilon\hat\phi_{200}$. To check it, we move the terminal
+date to quarter 400 and take the largest change in the price, CPI-rent and
+lending responses over horizons 0 to 12, as a share of each response's peak.
+The change is below 0.5 percent at every point estimate we report. It exceeds
+1 percent in about a quarter of the five-city bootstrap draws, mostly those with
+$\rho_d$ near its upper bound. Re-estimating all 399 draws with the later
+date moves no bound of the intervals in Table~\ref{tab:model_est} by more
+than 0.001. The search bounds $\theta$ and $\kappa$ in $[0.02,1]$,
+$\eta$ in $[0,1]$ and $\psi/\alpha$ in $[0,0.05]$. After an innovation, credit conditions follow
+\[
+\hat\phi_h=\rho_d\,\hat\phi_{h-1}+\rho_g^{\,h},\qquad h\ge1,
+\qquad \hat\phi_0=1 \text{ before scaling},
+\]
+so $\rho_g$ sets how long credit conditions keep loosening after impact, and
+$\rho_d$ how slowly the accumulated loosening decays. The policy rate stays at
+its steady state. We scale the impact change in commitments to one
+standard deviation of observed growth.
+
+For the five-city baseline, the dynamic rent equation gives the
+quarterly repricing rate $\omega=0.35$. We calibrate the continuation
+weight in asset valuation at $\varpi=0.99$, the construction lag at
+$J=8$ quarters, and the quarterly decay of rental-stock deviations at
+1 percent. Specifically, the fitted model propagates the log rental-stock deviation $\hat k_t$ according to
+\[
+\hat k_t=0.99\,\hat k_{t-1}+(\psi/\alpha)\,\hat p_{t-J}.
+\]
+The coefficient 0.99 is a reduced-form persistence for deviations of the rental stock from its baseline path. It is not the depreciation rate $\delta$ in equation~\eqref{eq:stock}, which governs replacement of existing dwellings. Online Appendix~\companionref{sec:benchmark_calibration} varies this persistence and the construction lag. For each candidate parameter
+vector we solve the linear model, then minimise the weighted distance
+using a bounded Gauss--Newton search from multiple starting values.
+
+The minimum-distance formula for standard errors ignores the correlation
+between the responses at different horizons, which is strong because the
+projections share the same shocks. We therefore bootstrap the whole procedure.
+Each draw resamples moving blocks of eight quarters, keeping the five cities
+together. On each draw we re-estimate the price, rent and
+credit projections, re-estimate $\omega$ from the dynamic rent equation, and
+re-estimate the model with the full-sample weights. We report 90 percent percentile intervals from 399 draws. The intervals include sampling variation in the projections and in $\hat\omega$,
+but are conditional on the model, the commitments mapping and the fixed
+calibration. Simulations from the fitted model show that the estimator recovers the price-adjustment rate well and the tenure parameters less well (Online Appendix~\companionref{sec:ident}).
+
+\begin{table}[!h]
+\centering
+\begin{threeparttable}
+\caption{Model parameters estimated by impulse-response matching}
+\label{tab:model_est}
+\begin{tabular}{llcc}
+\toprule
+Parameter & Meaning & Estimate & 90\% interval \\
+\midrule
+$\varepsilon$ & Elasticity of value to credit conditions & 0.011 & [0.003, 0.060] \\
+$\rho_g$ & Persistence of credit growth & 0.381 & [0.156, 0.553] \\
+$\rho_d$ & Persistence of credit level & 0.964 & [0.826, 0.995] \\
+$\theta$ & Speed of price adjustment & 0.233 & [0.124, 0.383] \\
+$\kappa$ & Speed of tenure switching & 0.219 & [0.025, 1.000] \\
+$\eta$ & Tenure response to prices & 0.621 & [0.005, 1.000] \\
+$\psi/\alpha$ & Supply response & 0.000 & [0.000, 0.050] \\
+\midrule
+$\omega$ & Lease repricing rate (estimated separately) & 0.35 & [0.244, 0.658] \\
+\multicolumn{4}{l}{\emph{Also fixed}: $\varpi=0.99$, $J=8$, decay of a stock deviation 0.01} \\
+Distance, 38 moments & & \multicolumn{2}{c}{11.39} \\
+Distance with $\theta=1$ & & \multicolumn{2}{c}{93.53} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Parameters chosen to minimise the distance between the model's impulse
+responses and the local projections of the dwelling-price and CPI rent levels (horizons
+0--12) and of investor lending (horizons 1--12), with each moment weighted by
+its inverse squared standard error. Structural matching holds the
+response of investor purchase volumes fixed, attributing commitments not
+accounted for by prices to lending conditions; estimates and intervals are
+conditional on this restriction. 90 percent percentile intervals from 399
+draws of a moving block bootstrap over quarters (blocks of eight quarters,
+cities kept together); each draw re-estimates the projections, $\omega$ and the
+model. The intervals for $\kappa$ and $\eta$ reach their upper bound of 1, and
+the interval for $\psi/\alpha$ spans its whole range, $[0, 0.05]$. The interval for $\omega$ is that of the
+dynamic rent equation across draws; it is wider than the Driscoll--Kraay
+interval of Section~\ref{sec:rent_eq} (s.e.\ 0.10) because it resamples
+blocks of quarters. ``Distance with $\theta=1$'' re-estimates
+the other parameters with instantaneous adjustment to the asset value within the
+maintained structural specification.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Model fit and adjustment speeds}
+\label{sec:theta}
+
+The five-city model matches the responses of dwelling prices, CPI rents
+and lending used in estimation (Figure~\ref{fig:model_fit} and
+Table~\ref{tab:model_est}).
+
+In the baseline fit, transaction prices close about 23 percent of the gap
+to the asset value implied by the model each quarter (90 percent bootstrap interval
+$[0.12, 0.38]$). Imposing instantaneous price adjustment raises the
+matching distance from 11.4 to 93.5 because prices then peak on impact
+while their estimated response builds over three quarters. A quarterly
+rate of 0.23 means that a sustained change in asset value takes
+roughly two and a half quarters to pass halfway into transaction prices.
+The rate stays between 0.21 and 0.27 when investor purchase volumes also respond
+(Online Appendix~\companionref{sec:volume}).
+
+\begin{figure}[!ht]
+\centering
+\BeginAccSupp{method=pdfstringdef,unicode,Alt={Line chart over 0 to 12
+quarters comparing the local projections, solid lines with shaded bands, with
+the model's impulse responses, dashed lines with points and error bars. Price:
+the projection rises from 0.008 on impact to 0.029 by three quarters and 0.033
+at twelve; the model rises from 0.010 to about 0.031 and stays near it. Rent:
+the projection rises from near zero to 0.018 at twelve quarters, and the model
+follows it closely, reaching 0.016.}}
+\includegraphics[width=0.8\textwidth]{fig_model_fit.png}
+\EndAccSupp{}
+\caption{Model predictions and estimated responses. Solid lines: local projections of the dwelling-price
+and CPI rent levels on a one-standard-deviation lending innovation, with 90 percent
+Driscoll--Kraay bands (Figure~\ref{fig:lp}). Dashed lines with points: the
+estimated model's impulse responses (Table~\ref{tab:model_est}). The model is
+also matched to the response of investor lending, not shown. Error bars: 90
+percent bootstrap intervals for the model's responses, from re-estimating the
+projections and the model on 399 block-bootstrap draws.}
+\label{fig:model_fit}
+\end{figure}
+
+\paragraph{Sensitivity to the rent targets}
+Fitting the model to rent responses that control for tightness or migration over the projection window leaves the price-adjustment rate between 0.22 and 0.24 but pushes the speed of tenure switching to its upper bound (Online Appendix Table~\companionref{tab:window_model}).
+
+\subsection{Predicting four-city new-lease rents}
+\label{sec:heldout_new_lease}
+
+We fit the model to the responses of dwelling prices, CPI rents and loan
+commitments on the four-city observations of Figure~\ref{fig:common_lp} and
+hold out the new-lease response, although four lags of new-lease growth are
+among the common controls. The repricing rate, $\hat\omega=0.629$, comes from the dynamic CPI-rent
+equation on the 263 city-quarters that start the projections. The model's
+market rent gives the prediction. The fitted price-adjustment rate is 0.197 (90 percent bootstrap interval
+$[0.097,0.300]$). The long-run tenure response reaches its upper bound of one,
+and the supply response is zero. This is the boundary case of
+Section~\ref{sec:matching}; moving the terminal date to quarter 400 leaves the
+prediction unchanged to four decimals. A paired bootstrap re-estimates the
+projections, the repricing rate and the model together in each draw.
+
+Two years after the lending innovation, new-lease rents have risen by
+about 2.5 percent, against a predicted 1.2 percent
+(Table~\ref{tab:heldout_new_lease}). The simultaneous 90 percent band for the
+difference excludes zero from quarters eight to eleven. The shortfall
+coincides with a weaker fit to CPI rents at long horizons. At quarter twelve
+the model gives 0.016 for CPI rents against 0.020 observed, and its market
+rent, 0.017, sits above its own CPI-rent path, as gradual repricing implies.
+
+The prediction depends on the repricing rate. Because the model must match
+CPI rents, slower repricing requires a larger rise in market rents. The
+persistence of CPI rent growth points to fast repricing, while the lag of
+CPI rents behind new-lease rents points to slow repricing (Online
+Appendix~\companionref{sec:newlease}). As a sensitivity check, we set
+$\omega=0.16$, the growth-form estimate from the bond data, and hold it fixed in
+every bootstrap draw. The model then predicts 2.2 percent at two years, and the
+difference is no longer significant.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{threeparttable}
+\caption{Held-out test: new-lease rents and the model's market rent}
+\label{tab:heldout_new_lease}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+Quarters & Observed & Predicted & Difference & Pointwise 90\% & Simultaneous 90\% \\
+\midrule
+4 & 0.0098 & 0.0049 & 0.0050 & [$-$0.0014, 0.0071] & [$-$0.0025, 0.0125] \\
+8 & 0.0248 & 0.0117 & 0.0131 & [0.0004, 0.0171] & [0.0001, 0.0260] \\
+12 & 0.0341 & 0.0171 & 0.0170 & [0.0020, 0.0242] & [$-$0.0002, 0.0342] \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Log-point responses to a one-standard-deviation innovation in
+investor loan commitments. Intervals are for the observed minus predicted
+response. Pointwise intervals are the 5th and 95th percentiles of the
+bootstrap differences. The simultaneous band is centred on the point
+estimate and uses the 90th percentile of the largest standardised deviation
+across quarters 0--12 (sup-$t$). In 8 of 399 draws the predicted response stays within
+$10^{-8}$ of zero at every horizon. The paired bootstrap
+uses 399 fitted draws of eight-quarter blocks and re-estimates $\omega$ in
+each draw. The estimate is constrained to $(0,1]$ and reaches one in 16 draws.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+The rent relevant to a household depends on the decision it faces. A prospective buyer who postpones a purchase and takes out a lease pays the rent available on a new contract. A tenant several months into a lease may still pay the rent agreed when it began. In the first year after a lending innovation, dwelling prices rise considerably more than even new-lease rents. Repricing every existing lease at the prevailing new-lease rent would therefore still leave a substantial early gap between dwelling prices and rents. This is the part of the disconnect that staggered leases alone cannot explain.
+
+During reopening, a family whose lease ended faced the rent a landlord would agree to on a new lease, while a neighbouring family partway through its lease still paid the rent agreed months earlier. CPI rents average across both kinds of tenancy, so relying on them alone would have understated the increase facing the first family. Reading new-lease rents alongside CPI rents shows when entering or moving within the rental market becomes more expensive, even while the average rent paid across tenancies is still adjusting.
+
+New-lease rents also help in reading CPI rents. A modest increase in CPI rents can accompany either a modest increase in the new-lease rent or a larger increase that has so far reached only a fraction of contracts. Observing the new-lease rent helps distinguish those cases.
+
+The held-out test depends on how fast leases reprice. Data on lease renewals would pin down that rate and so sharpen the test. Gradual adjustment of transaction prices is a consistent feature of the fit, while the pace of tenure switching depends on the rent path used in estimation.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Where the price--rent gap opens depends on the horizon. Across four Australian cities, dwelling prices rise by an estimated 3.7 percent in the first year after a one-standard-deviation lending innovation, compared with 1.0 percent for new-lease rents and 0.3 percent for CPI rents. The early divergence therefore opens between two prices households face in the current market: the price of buying a dwelling and the new-lease rent.
+
+By the third year, dwelling prices and new-lease rents have moved much closer. By quarter 12, the point estimates put most of the remaining gap between new-lease rents and rents paid across all leases. This gap is imprecisely estimated and is concentrated in windows spanning the pandemic and reopening, when the rents facing movers rose and reached the broader stock of tenancies only gradually. The same aggregate price--rent comparison thus describes two different developments. In the model, the two frictions act in sequence for households: those who postpone buying add to rental demand, and those who must sign a new lease pay the higher rent well before it shows in CPI rents.
+
+Can a model fitted to aggregate housing data predict the increase facing new tenants? At the repricing rate implied by CPI rent persistence, it predicts a 1.2 percent rise after two years, half the 2.5 percent in the bond records. With a slower repricing rate informed by the bond data, the prediction rises to 2.2 percent, so the test is only as sharp as the evidence on how fast leases reprice. For researchers assessing housing-market models, the bond records provide an observable test of this kind. For those monitoring housing costs, the two rent series show how quickly rents paid across tenancies are rising and how much of an increase someone signing a lease faces now.
+
+These results matter for policy, because investor lending is a policy lever. On our estimates, a change in investor lending reaches dwelling prices within a year but reaches new-lease rents mostly in the second and third years. The APRA estimates support this early price lead, so limits on investor lending, such as APRA's measures in 2014 and 2017, are likely to act first on prices. The timing and size of the rent responses to specific restrictions remain uncertain. Rents are also a large component of the CPI, and CPI rents register a lending-driven rise in rents only gradually: in the bond data, annual CPI rent growth follows new-lease rent growth by two to five quarters. For central banks and others who track rent inflation, new-lease rents therefore give an earlier signal of pressure that will later appear in measured inflation. Any payment or benchmark tied to measured rents would likewise adjust more slowly than the rents facing households who move.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+Investor loan commitments mix borrowing conditions, purchase volumes and prices.
+The responses therefore measure causal effects only under the identifying
+assumption, which borrowing in anticipation of higher housing returns would violate.
+APRA tended to act after lending booms, so the APRA instruments are valid only if
+the lagged controls absorb those booms (Online Appendix~\companionref{sec:lpiv}). Conditioning on tightness over the window may
+absorb conditions that themselves respond to lending.
+
+The bond indices are medians within cells of dwelling type and bedrooms, so changes in quality or composition within cells can still move them. Differences in dwelling quality and in the tenancies covered can also affect their comparison with CPI rents. The observed rent responses show how quickly higher rents reach new tenants, but leave the speed at which households switch between owning and renting uncertain.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies.
+
+\section*{Data availability}
+The empirical analysis and quantitative model use the data and code
+described in the replication repository at
+\url{https://github.com/Ainura-tur/price-rent-disconnect}. The
+repository contains the full estimation pipeline and the raw input
+series from the Australian Bureau of Statistics (under CC BY 4.0), the
+Reserve Bank of Australia and the Bank for International Settlements.
+Each series is redistributed under its source's terms, with the
+attribution documented in the repository. New-lease rents are built from the rental bond reports that the
+governments of New South Wales, Victoria, Queensland and South Australia
+publish under Creative Commons Attribution licences. The repository
+includes the resulting indices, with the attribution each source
+requires, and its README lists where to download the reports
+(Online Appendix~\companionref{sec:newlease}). The check of Sydney's index uses
+individual rental bond lodgement records from NSW Fair Trading. Those from 2021
+onward are published under a Creative Commons Attribution licence
+\citep{nswft2026bonds}. Those for 2016 to 2020 were released to us under the
+Government Information (Public Access) Act 2009 \citep{nswft2026gipa}. The
+repository contains the code and the resulting indices but not these records,
+which are available from NSW Fair Trading.
+
+\section*{Declaration of competing interest}
+The authors report there are no competing interests to declare.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic)
+and ChatGPT (OpenAI) for language editing, model specification, code assistance,
+code review, and consistency checking. After using these
+tools, the authors reviewed and edited the content as needed and take full
+responsibility for the content of the published article.
+
+\bibliographystyle{chicago}
+\bibliography{rent_disconnect_references}
+\clearpage
+\begin{appendices}
+\counterwithin{equation}{section}
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+
+\section{Transmission Diagram and Model Proofs}
+\label{sec:model_appendix}
+
+\subsection{Transmission diagram}
+Figure~\ref{fig:transmission} summarises the channels. Credit
+conditions act directly on the asset value, and transaction prices follow it
+gradually. Prices reach rents through two slow routes that pull in opposite
+directions: tenure switching, which raises renter demand, and building, which
+eventually adds to the rental stock and so lowers rents. Migration and
+completions together determine tightness, which drives rents alongside renter
+incomes, and staggered leases delay the response of CPI rents to all of
+these forces.
+
+\begin{figure}[!h]
+\centering
+\BeginAccSupp{method=pdfstringdef,unicode,Alt={Diagram of the model in three
+dashed zones. Left, credit: credit conditions (the loan-to-value limit and the
+policy rate) feed a dashed node for measured investor lending, which also takes
+the current price. Middle, the transmission core: credit conditions raise the
+asset value through the collateral channel, and the asset value passes to
+prices, which adjust gradually. Prices raise tenure switching through
+affordability, wages lower it, and tenure switching raises rents through
+renter demand, which raises the market rent on new leases. Renter income also
+raises the market rent directly. The market rent passes to the CPI rent across
+current leases as leases reprice, at rate omega. Right, supply and migration: prices drive housing
+investment through Tobin's q, which passes through the construction pipeline to
+dwelling completions after a time-to-build lag. Completions lower and net
+migration raises rental tightness, which drives the market rent in levels. Dotted lines
+mark the links that act with a lag: affordability and wages into tenure
+switching, and time to build. The core feeds a box saying that
+prices move first, and both rents begin to respond the following quarter, with a smaller initial increase in CPI rents.
+A key distinguishes main, secondary, lagged and measurement-only links, and
+plus and minus signs give the direction of each effect.}}
+{%
+\definecolor{priceLine}{HTML}{8C2D3A}\definecolor{priceNode}{HTML}{E8B4BB}%
+\definecolor{priceFill}{HTML}{F3E3E5}\definecolor{rentLine}{HTML}{2A7F77}%
+\definecolor{rentFill}{HTML}{E2F0EE}\definecolor{rentNode}{HTML}{A8D5CE}%
+\definecolor{slate}{HTML}{5B6770}\definecolor{slateFill}{HTML}{EEF1F2}%
+\definecolor{termFill}{HTML}{2C3E50}\definecolor{figink}{HTML}{1F2A30}%
+\definecolor{meas}{HTML}{8A9095}%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=2.2mm]},
+  box/.style={rounded corners=3pt, draw=slate, fill=slateFill, line width=0.9pt,
+    align=center, inner sep=4pt, text=figink, minimum height=10mm, text width=30mm},
+  pbox/.style={box, draw=priceLine, fill=priceFill},
+  rbox/.style={box, draw=rentLine, fill=rentFill},
+  core/.style={rounded corners=4pt, line width=1.6pt, align=center, inner sep=5pt,
+    text=figink, text width=33mm, minimum height=13mm},
+  main/.style={->, line width=2.0pt},
+  sec/.style={->, line width=1.1pt},
+  lag/.style={->, line width=1.3pt, dash pattern=on 2pt off 2pt},
+  mea/.style={->, line width=1.1pt, dashed, draw=meas},
+  lbl/.style={font=\footnotesize, fill=white, inner sep=1.5pt, align=center},
+  zone/.style={rounded corners=5pt, dash pattern=on 3pt off 2pt, line width=0.8pt},
+]
+% credit
+\node[box, draw=priceLine, fill=priceFill, line width=1.4pt, text width=33mm] (cc) at (-0.7,0)
+  {\textbf{Credit conditions}\\[2pt]\footnotesize Loan-to-value limit\\ Policy rate};
+\node[box, draw=meas, dashed] (il) at (-0.7,3.2) {Investor lending\\\footnotesize(measured)};
+% core
+\node[pbox] (av) at (4.6,0) {Asset value\\\footnotesize(investors' valuation)};
+\node[core, draw=priceLine, fill=priceNode] (pr) at (9.0,0)
+  {\textbf{\large PRICES}\\\footnotesize(gradual adjustment, $\theta$)};
+\node[rbox] (ts) at (4.1,-3.0) {Tenure switching\\\footnotesize($\kappa$, $\eta$)};
+\node[core, draw=rentLine, fill=rentNode] (mr) at (9.0,-3.0)
+  {\textbf{Market rent}\\\footnotesize on new leases};
+\node[core, draw=rentLine, fill=rentNode] (cpi) at (9.0,-6.0)
+  {\textbf{CPI rent}\\\footnotesize across current leases};
+\node[rbox] (ri) at (4.1,-6.0) {Renter income\\\footnotesize(wages, employment)};
+% supply
+\node[box] (hi) at (14.2,0) {Housing\\investment};
+\node[box] (cp) at (14.2,-2.0) {Construction\\pipeline};
+\node[box] (dc) at (14.2,-4.0) {Dwelling\\completions};
+\node[rbox, text width=35mm] (rt) at (14.2,-6.0) {Rental tightness\\\footnotesize(migration/completions)};
+\node[box, text width=18mm] (nm) at (19.8,-6.0) {Net\\migration};
+% edges
+\draw[main, draw=priceLine] (cc) -- node[lbl, text=priceLine, above=2pt]{collateral\\channel} (av);
+\draw[main, draw=priceLine] (av) -- (pr);
+\draw[mea] (cc) -- (il);
+\draw[mea] (pr.north) to[out=110,in=0] node[lbl, text=meas, pos=0.55]{current price} (il.east);
+\draw[sec, draw=priceLine] (pr.east) -- node[lbl, text=priceLine, above=2pt]{Tobin's $q$} (hi.west);
+\draw[sec, draw=rentLine] (hi) -- (cp);
+\draw[lag, draw=rentLine] (cp) -- node[lbl, text=rentLine, right=2pt]{time to build} (dc);
+\draw[sec, draw=rentLine] (dc) -- node[lbl, text=rentLine, right=2pt]{denominator ($-$)} (rt);
+\draw[sec, draw=rentLine] (nm) -- node[lbl, text=rentLine, above=2pt]{numerator ($+$)} (rt);
+\draw[lag, draw=priceLine] (pr.south west) to[out=225,in=60] node[lbl, text=priceLine, pos=0.35]{affordability ($+$)} (ts.north);
+\draw[main, draw=rentLine] (ts) -- node[lbl, text=rentLine, above=2pt, pos=0.45]{renter\\demand ($+$)} (mr);
+\draw[lag, draw=rentLine] (ri.north) -- node[lbl, text=rentLine]{wages ($-$)} (ts.south);
+\draw[sec, draw=rentLine] (ri.north east) -- node[lbl, text=rentLine, pos=0.4]{income ($+$)} (mr.south west);
+\draw[main, draw=rentLine] (rt.north west) to[out=150,in=-10] node[lbl, text=rentLine, pos=0.3, right=2pt]{in levels ($+$)} (mr.east);
+\draw[main, draw=rentLine] (mr) -- node[lbl, text=rentLine, right=3pt]{leases reprice\\at rate $\omega$} (cpi);
+% zones
+\begin{scope}[on background layer]
+  \node[zone, draw=priceLine, fit=(cc)(il), inner sep=8pt,
+    label={[priceLine, font=\footnotesize]above:CREDIT}] {};
+  \node[zone, draw=rentLine, fit=(av)(pr)(ts)(mr)(cpi)(ri), inner sep=9pt,
+    label={[rentLine, font=\footnotesize]above:TRANSMISSION CORE}] (corez) {};
+  \node[zone, draw=slate, fit=(hi)(cp)(dc)(rt)(nm), inner sep=9pt,
+    label={[slate, font=\footnotesize]above:SUPPLY AND MIGRATION}] {};
+\end{scope}
+\node[rounded corners=4pt, draw=figink, fill=termFill, text=white, line width=1.4pt,
+  align=center, inner sep=6pt, text width=110mm, anchor=north] (disc)
+  at ($(corez.south)+(0,-8mm)$)
+  {\textbf{Price--rent disconnect}\\[1pt]\footnotesize Prices move first. Both rents begin to respond the following quarter,\\
+   with a smaller initial increase in CPI rents};
+\draw[->, line width=1.2pt, draw=figink] (corez.south) -- (disc.north);
+\node[anchor=north, font=\footnotesize, align=center] at ($(disc.south)+(0,-4mm)$)
+  {\textcolor{figink}{\rule[0.4ex]{7mm}{2pt}}~main channel \qquad
+   \textcolor{figink}{\rule[0.4ex]{7mm}{0.8pt}}~secondary \qquad
+   \tikz[baseline=-0.6ex]\draw[line width=1.3pt, dash pattern=on 2pt off 2pt] (0,0)--(7mm,0);~with a lag \qquad
+   \tikz[baseline=-0.6ex]\draw[line width=1.1pt, dashed, draw=meas] (0,0)--(7mm,0);~measurement only \qquad
+   ($+$)/($-$): direction of the effect};
+\end{tikzpicture}%
+}%
+}
+\EndAccSupp{}
+\caption{Transmission channels in the quantitative model. Credit conditions (the
+loan-to-value limit and the policy rate) act at once on the asset value through
+the collateral channel (Section~\ref{sec:model_investors}). Transaction prices
+close only part of the gap to the asset value each quarter ($\theta$ in
+equation~\eqref{eq:price_adjust}). Prices then reach rents along two slow
+routes that pull in opposite directions. Higher prices relative to wages keep
+would-be buyers renting (tenure switching), which raises renter demand. Higher
+prices also raise housing investment, which adds to completions after the
+construction lag; more completions lower rental tightness and so rents.
+Tightness, net migration over completions, drives rent growth in levels
+alongside renter income. The market rent on new leases reaches the CPI rent
+across current leases only as leases reprice, at rate $\omega$
+(equation~\eqref{eq:calvo}), which delays the response of CPI rents to every
+force. Measured investor lending reflects
+both credit conditions and the current price (equation~\eqref{eq:credit}).
+Expected rents also feed back into the asset value, with the small weight
+$1-\varpi$; the figure omits this link. Thick lines are main channels and thin
+lines secondary ones, dotted lines act with a lag, and dashed grey lines are
+measurement only; the signs give the direction of each effect.}
+\label{fig:transmission}
+\end{figure}
+
+\FloatBarrier
+\subsection{Derivations and proofs}
+
+\subsubsection{Renter demand}
+The first-order conditions of \eqref{eq:renter} give
+$1/c_t = \mu_t$ and $\gamma/q_t = \mu_t R^*_t$, where $\mu_t$ is the
+multiplier on the budget constraint. Hence $R^*_t q_t = \gamma c_t$,
+and the budget constraint gives $R^*_t q_t = \sigma W_t e_t$ with
+$\sigma=\gamma/(1+\gamma)$. Substituting $q_t = K_t/H^R_t$ gives
+\eqref{eq:rstar}.
+
+\subsubsection{Investor problem}
+With $\lambda_t$ the multiplier on \eqref{eq:collateral} in
+current-value terms, the investor's Lagrangian in the frictionless case is
+\[
+\mathcal{L} = \mathbb{E}_t\sum_{k\ge0}\Lambda^k\Big\{d_{t+k} + \lambda_{t+k}\big[\phi_{t+k}V_{t+k}K_{t+k+1} - B_{t+k}\big]\Big\}.
+\]
+The first-order condition for $B_t$ is
+$1 - \Lambda(1+i_t) - \lambda_t = 0$, which gives \eqref{eq:lambda}.
+Since $\Lambda(1+i_t)<1$, $\lambda_t>0$ and the constraint binds. The
+first-order condition for $K_{t+1}$ is
+\[
+-V_t + \lambda_t\phi_tV_t + \Lambda\,\mathbb{E}_t\big[R_{t+1} + (1-\delta)V_{t+1}\big] = 0,
+\]
+which rearranges to \eqref{eq:euler}. Dividing by $1-\lambda_t\phi_t$
+gives $V_t = \chi_t\,\mathbb{E}_t[R_{t+1} + (1-\delta)V_{t+1}]$.
+Substituting forward and imposing
+$\lim_{k\to\infty}\mathbb{E}_t[(1-\delta)^{k}\prod_{m=0}^{k}\chi_{t+m}V_{t+k+1}]=0$
+gives \eqref{eq:pv}.
+
+\subsubsection{Log-linearisation of the price equation}
+The asset value solves \eqref{eq:euler}. In the
+steady state $\bar V=\bar P$, and
+$\bar P(1-\bar\lambda\bar\phi) = \Lambda[\bar R + (1-\delta)\bar P]$,
+so $\bar R + (1-\delta)\bar P = \bar P/\bar\chi$ and
+$\bar P/\bar R = \bar\chi/(1-\varpi)$ with $\varpi=(1-\delta)\bar\chi$.
+Taking logs of the equation for $V_t$ and linearising,
+\[
+\hat v_t - \frac{\bar\lambda\bar\phi}{1-\bar\lambda\bar\phi}(\hat\lambda_t+\hat\phi_t)
+= \frac{\bar R}{\bar R+(1-\delta)\bar P}\,\mathbb{E}_t\hat r_{t+1}
++ \frac{(1-\delta)\bar P}{\bar R+(1-\delta)\bar P}\,\mathbb{E}_t\hat v_{t+1}.
+\]
+The two weights equal $\bar\chi\bar R/\bar P = 1-\varpi$ and
+$(1-\delta)\bar\chi = \varpi$, which gives \eqref{eq:price_loglin}. From
+\eqref{eq:lambda}, $\mathrm{d}\ln\lambda_t = -\Lambda\,\mathrm{d}i_t/\bar\lambda$.
+The steady state is positive and the forward solution converges because
+$\varpi=(1-\delta)\Lambda/(1-\bar\lambda\bar\phi)<1$ by assumption. For the calibration of Section~\ref{sec:matching}, the steady state gives
+$\bar\phi=[1-\Lambda(1-\delta)/\varpi]/\bar\lambda$. With $\varpi=0.99$,
+$\delta=0.002$ and the mean cash rate, this limit is 0.89 at an annual
+discount rate of 6 percent and 0.95 at 10 percent, so the calibration lies
+inside the restriction $\phi_t\in(0,1)$ of equation~\eqref{eq:collateral}. Solving
+forward gives the first part of
+\eqref{eq:price_solution}; iterating \eqref{eq:price_adjust} backward gives the
+second.
+
+\subsubsection{Proof of Lemma~\ref{lem:tight}}
+Taking log differences of \eqref{eq:rstar},
+$\Delta r^*_t = \Delta w_t + \Delta\ln e_t + \Delta\ln H^R_t - \Delta\ln K_t$.
+By \eqref{eq:stock}, $\Delta\ln K_t \approx -\delta + \psi C_t/K_{t-1}$.
+By \eqref{eq:renters}, $\Delta\ln H^R_t = \nu M_t/H^R_{t-1} + \Delta\hat s_t$.
+With $K_{t-1}\approx H^R_{t-1}$,
+$\nu M_t/H^R_{t-1} \approx \nu (M_t/C_t)(C_t/K_{t-1}) = \nu g_t\,\text{TIGHT}_t$
+and $\psi C_t/K_{t-1} = \psi g_t$. Setting $g_t=\bar g$ gives
+\eqref{eq:rstar_growth}. \qed
+
+\subsubsection{Proof of Proposition~\ref{prop:rents}}
+From \eqref{eq:calvo}, $\Delta r_t = \omega(r^*_t - r_{t-1})
+= \omega[\Delta r^*_t + (r^*_{t-1} - r_{t-1})]$, which is
+\eqref{eq:rent_model}. Parts~(i) and~(ii) follow from
+\eqref{eq:rstar_growth} and \eqref{eq:tenure}: prices enter only through
+$\Delta\hat s_t$, which depends on $\hat p_{t-1}$ and earlier values.
+
+For part~(iii), let $G_t \equiv r^*_t - r_t$. By \eqref{eq:calvo},
+$G_t = (1-\omega)(G_{t-1} + \Delta r^*_t)$, so in a stationary state
+$G_{t-1} = \sum_{k\ge1}(1-\omega)^k\Delta r^*_{t-k}$. With
+$\Delta r^*_t = x_t$ and $\operatorname{Cov}(x_t,x_{t-k}) = \rho_x^k\sigma_x^2$,
+\[
+\operatorname{Cov}(\Delta r_t, x_t)
+= \omega\sigma_x^2\Big[1 + \sum_{k\ge1}(1-\omega)^k\rho_x^k\Big]
+= \frac{\omega\,\sigma_x^2}{1-(1-\omega)\rho_x}.
+\]
+Dividing by $\sigma_x^2$ gives the probability limit
+$\omega/[1-(1-\omega)\rho_x]$. It equals $\omega$ when $\rho_x=0$, tends
+to one as $\rho_x\to1$, and is increasing in $\rho_x$. If $x_t$ enters
+$\Delta r^*_t$ with a coefficient $b$, as tightness does with
+$b=\nu\bar g$, the limit is multiplied by $b$.
+
+For part~(iv), difference \eqref{eq:calvo}:
+$r_t - r_{t-1} = (1-\omega)(r_{t-1}-r_{t-2}) + \omega(r^*_t - r^*_{t-1})$,
+which is \eqref{eq:rent_calvo}. If $\Delta r^*_t = \sum_k b_k x_{kt}$, the
+coefficient on $x_{kt}$ in \eqref{eq:rent_calvo} is $\omega b_k$, and dividing
+by $1-(1-\omega)=\omega$ recovers $b_k$. \qed
+
+\subsubsection{Proof of Propositions~\ref{prop:prices} and~\ref{prop:state} and Corollary~\ref{cor:credit}}
+Proposition~\ref{prop:prices} follows from \eqref{eq:price_solution}:
+the direct credit term has a positive loading $\varepsilon$. Adding the discounted rent response gives the sign condition in part~(i). With the previous price predetermined, \eqref{eq:price_adjust} transmits a share $\theta$ of the impact change in value. Holding the other terms in the forward sum fixed, $\partial\hat\lambda_t/\partial i_t<0$ gives part~(ii). Expected rents enter with weights $(1-\varpi)\varpi^k$, giving part~(iii).
+Corollary~\ref{cor:credit} follows from \eqref{eq:credit}, since
+$\Delta p_t$ appears on both sides of a regression of $\Delta p_t$ on
+$\Delta\iota_t$, while $\Delta\iota_{t-1}$ contains $\Delta\ln\phi_{t-1}$
+and $\Delta p_{t-1}$ but not $\Delta p_t$. The first slope can lie on either
+side of the price response to credit conditions. If only credit conditions
+move and $X_t$ is fixed, the price change is a multiple $m>0$ of
+$\Delta\ln\phi_t$ (for a one-quarter change, $m\approx\theta\varepsilon$, the
+approximation ignoring the small feedback from expected rents),
+$\Delta\iota_t=(1+m)\,\Delta\ln\phi_t$, and the slope is $m/(1+m)<m$. If
+other shocks dominate price growth, the slope can exceed $m$. For
+Proposition~\ref{prop:state},
+$\partial\varepsilon/\partial(\bar\lambda\bar\phi) = (1-\bar\lambda\bar\phi)^{-2}>0$,
+so $\varepsilon$ rises with $\bar\phi$ and with $\bar\lambda$, and
+$\partial\bar\lambda/\partial\bar\imath = -\Lambda<0$. \qed
+
+\subsubsection{Proof of Proposition~\ref{prop:timing}}
+Hold wages, employment, and the policy rate at their steady-state paths.
+For migration, we hold the migration term of equation~\eqref{eq:renters},
+$\nu M_t/H^R_{t-1}$, at its steady-state path, not only $M_t$. Because the
+renter population is its denominator, a tenure-driven rise in $H^R_{t-1}$
+would otherwise lower this term for given migration. The effect is small,
+because quarterly migrant inflows are a small share of renter households, and
+the quantitative model omits it in the same way. Then only $\hat s_t$ and
+$\hat k_t \equiv \ln K_t - \ln\bar K_t$ move the market rent:
+$\hat r^*_t = \hat s_t - \hat k_t$.
+
+(i)~At date $t$, $\hat s_t$ depends on $\hat p_{t-1}=0$, so $\hat s_t=0$.
+By \eqref{eq:stock}, $K_t$ depends on $C_t = I_{t-J}$, which is
+predetermined, so $\hat k_t=0$. Hence $\hat r^*_t=0$ and, by
+\eqref{eq:calvo}, $\hat r_t=0$. By \eqref{eq:price_solution},
+$\hat v_t = \varepsilon\sum_k\varpi^k\mathbb{E}_t\hat\phi_{t+k}
++ (1-\varpi)\sum_k\varpi^k\mathbb{E}_t\hat r_{t+k+1}$, which is positive
+under the stated condition, and since $\hat p_{t-1}=0$, $\hat p_t=\theta\hat v_t>0$.
+By \eqref{eq:price_adjust}, $\hat p_{t+1}-\hat p_t=\theta(\hat v_{t+1}-\hat p_t)
+=\theta(\hat v_{t+1}-\theta\hat v_t)$, which is positive when
+$\hat v_{t+1}>\theta\hat v_t$.
+
+(ii)~For $1\le h\le J-1$, $K_{t+h}$ depends on completions $C_{t+h} =
+I_{t+h-J}$ with $t+h-J<t$, so $\hat k_{t+h}=0$. By \eqref{eq:tenure},
+$\hat s_{t+h} = \kappa\eta\sum_{m=0}^{h-1}(1-\kappa)^{h-1-m}\hat p_{t+m}$,
+which is positive when $\hat p_{t+m}>0$ for $m<h$. By \eqref{eq:calvo},
+$\hat r_{t+h} = \omega\sum_{m=0}^{h}(1-\omega)^{h-m}\hat r^*_{t+m}$, which
+is then positive. At $h=1$, the stock deviation is zero, so $\hat r^*_{t+1}=\hat s_{t+1}=\kappa\eta\,\hat p_t$. Substituting $\hat r_t=0$ in \eqref{eq:calvo} gives $\hat r_{t+1}=\omega\hat r^*_{t+1}$.
+
+(iii)~By \eqref{eq:invest}, a positive impact price response raises starts at $t$. With $\psi>0$, the resulting completions at $t+J$ raise the rental stock for the first time. The identity $\hat r^*_{t+J}=\hat s_{t+J}-\hat k_{t+J}$ gives the direct rent effect holding renter demand fixed. Later stock responses depend on subsequent starts. Decay of the credit impulse removes the direct credit term in \eqref{eq:price_solution}. Return of the endogenous variables to their original paths follows when the equilibrium is locally asymptotically stable. \qed
+
+\section{Data Sources}
+\label{sec:data_appendix}
+
+Table~\ref{tab:data_sources} lists each variable in the analysis, with its
+source, geographic level, and time coverage.
+
+\begin{table}[!ht]
+\footnotesize
+\centering
+\caption{Data sources, variable definitions, and coverage}
+\label{tab:data_sources}
+\begin{threeparttable}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Variable} & \textbf{Source} & \textbf{Geography} & \textbf{Coverage} \\
+\midrule
+\multicolumn{4}{l}{\textit{Outcome and Price Variables}} \\[1pt]
+Rent Index & ABS 6401.0 (CPI rent component); monthly CPI indicator for recent quarters & Capital city & 1972:Q3--2026:Q1 \\
+New-Lease Rent, Sydney & NSW Department of Communities and Justice, Rent and Sales Report (median rents of new bonds, by bedrooms) & Greater Sydney & 1990:Q1--2026:Q1 \\
+New-Lease Rent, Melbourne & Homes Victoria, Rental Report (median rents of new lettings, by dwelling type and bedrooms) & Metropolitan Melbourne & 1999:Q2--2026:Q2 \\
+New-Lease Rent, Brisbane & Queensland Residential Tenancies Authority, median rents of new bonds (by dwelling type and bedrooms) & Five Greater Brisbane LGAs & 2012:Q1--2026:Q3 \\
+New-Lease Rent, Adelaide & South Australian Housing Trust, Private Rent Report (new bonds, by dwelling type and bedrooms) & Metropolitan Adelaide & 2008:Q2--2026:Q2 \\
+Bond Lodgements, Sydney (check of the new-lease index) & NSW Fair Trading, rental bond lodgement records (date, postcode, dwelling type, bedrooms and weekly rent of each bond); 2016--2020 released under the GIPA Act, decision 26/52455 & Greater Sydney (approximate postcode range) & 2016:Q1--2025:Q4 \\
+Dwelling Price Index & BIS (Sydney, all dwellings); ABS 6416.0 spliced to ABS mean dwelling price for other capitals & Capital city & 2003:Q3--2025:Q4 \\
+Mean Dwelling Price & ABS Total Value of Dwellings (continuation/splice input) & State & 2011:Q3--2026:Q1 \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Construction and Investment}} \\[1pt]
+GFCF Public & ABS State Final Demand (current prices, SA) & State & 2003:Q1--2026:Q1 \\
+GFCF Private & ABS State Final Demand (current prices, SA) & State & 2003:Q1--2026:Q1 \\
+Investor Loan Commitments & ABS Lending Indicators (seasonally adjusted investor housing commitments, dataflow successor to 5601.0 Table 14) & State & 2002:Q3--2026:Q1 \\
+National Housing Credit & RBA D2 (investor and owner-occupier credit; net loan-purpose switching) & National & 1990:Q1--2026:Q1 \\
+Dwelling Completions & ABS 8752.0 (Building Activity) & State & 1984:Q3--2025:Q4 \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Labour Market}} \\[1pt]
+Employment & ABS 6202.0 (Labour Force) & State & 1978:Q1--2026:Q1 \\
+Wages (WPI) & ABS 6345.0 (Wage Price Index, quarterly) & State & 1997:Q3--2026:Q1 \\
+%Housing Services & ABS State Final Demand (rent and dwelling services consumption) & State & 2003:Q1--2026:Q1 \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Monetary Policy}} \\[1pt]
+Cash Rate & Reserve Bank of Australia & National & 1990:Q1--2025:Q4 \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Demographic}} \\[1pt]
+Net Overseas Migration & ABS 3101.0; OMAD by visa group from 2006:Q3 & State & 1981:Q2--2025:Q3 \\
+Net Interstate Migration & ABS 3101.0 & State & 1981:Q2--2025:Q3 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} All series are quarterly. State-level variables proxy
+city-level measures where those are unavailable; capital cities account for
+65--79 percent of state economic activity. Coverage of the ABS series ends in
+the last complete quarter of the June 2026 vintage used here; the dwelling price
+index ends with the BIS series for Sydney, the cash rate is entered to 2025:Q4,
+and new-lease rents run to the latest quarter each state had published by
+November 2026. The data start in 2006:Q3, the first quarter of the OMAD visa-group
+series, and the estimation sample runs from 2007:Q3 to 2025:Q4. New-lease rents are chained
+indices of median rents of new bonds within cells of dwelling type and
+bedrooms (bedrooms only for Sydney); they enter the comparisons in Section~\ref{sec:newlease_main}
+and Online Appendix~\companionref{sec:newlease}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\FloatBarrier
+
+\end{appendices}
+\end{document}

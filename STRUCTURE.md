@@ -5,6 +5,11 @@ divergence pipeline. For *how* the pipeline works and what each test concludes,
 see `PIPELINE_README.md`; this file is the map of *what lives where* and *what
 depends on what*, so a data refresh shows exactly which files to touch.
 
+Table, figure and section numbers in this file and in the script headers are
+those of the November 2026 version of the paper. README.md maps every result
+to the December 2026 version, which also adds the Python scripts in
+`analysis/` (see `analysis/README.md`).
+
 ## Directory tree
 
 ```
@@ -54,6 +59,10 @@ project-root/
 ├── 06_paper_figures.R             STAGE 6  redraws eight paper figures in one style (last)
 │
 │   run by hand (NOT in run_all.R):
+├── analysis/                      Python: four-city projections, held-out test and
+│                                  window checks (December 2026 version); reads
+│                                  clean/, clean_rev/ and output/ from 01, 02c, 02f, 04
+├── results/                       the files analysis/ writes, as used in the paper
 ├── fetch_rent_reports.R           downloads the SA bond workbooks and NSW report PDFs
 ├── plot_migration_composition.R   NOM visa-share diagnostic figures
 ├── check_integration_plots.R      integrated-panel integrity figures
@@ -61,11 +70,11 @@ project-root/
 ├── PIPELINE_README.md
 ├── STRUCTURE.md                   (this file)
 │
-├── manuscript/ the paper (PDF of the current version; LaTeX source of June 2026)
+├── manuscript/ the paper (PDFs of the December 2026 version; LaTeX source of June 2026)
 ├── raw/        INPUTS  (committed; treated as read-only)
 ├── raw_rev/    INPUTS  state bond reports for 01b (you supply; NOT committed)
 ├── clean/      INTERMEDIATE  (written by stage 01, read by later stages)
-├── clean_rev/  INTERMEDIATE  (written by stage 01b, read by 02f; new_lease_rents.csv committed)
+├── clean_rev/  INTERMEDIATE  (written by stage 01b, read by 02f and analysis/; new_lease_rents.csv committed)
 ├── output/     RESULTS  (tables, series, figures)
 └── logs/       per-run logs
 ```

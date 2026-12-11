@@ -1,0 +1,1408 @@
+\documentclass[preprint,11pt,authoryear]{elsarticle}
+
+% Reduce margins
+\usepackage[a4paper, left=2.5cm, right=2.5cm, top=2cm, bottom=2.5cm]{geometry}
+
+% Core encoding and fonts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Mathematics
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{dsfont}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+% Graphics
+\usepackage{xcolor}
+
+% Tables
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{siunitx}
+
+\sisetup{
+  table-number-alignment = right,
+  input-symbols = {<},
+  table-align-text-post = false
+}
+\usepackage{array}
+
+\usepackage{graphicx}
+\usepackage{accsupp}
+\usepackage{url}
+\usepackage[titletoc,title]{appendix}
+
+% Layout and formatting
+\usepackage{placeins}
+\pdfminorversion=5
+\usepackage[unicode=true,hidelinks]{hyperref}
+% Utility
+\newcommand{\sym}[1]{\ifmmode^{#1}\else\(^{#1}\)\fi}
+% Bibliography style
+\biboptions{sort}
+\renewcommand{\arraystretch}{0.85}
+\setlength{\tabcolsep}{4pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\tolerance=200
+\emergencystretch=3em
+\hyphenpenalty=1000
+\hbadness=3000
+
+% Float placement: reduce white space from deferred floats
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+
+\newcommand{\companionref}[1]{\csname companion@#1\endcsname}
+\input{online_crossrefs.tex}
+\begin{document}
+\begin{center}
+{\Large\bfseries Online Appendix}\\[5pt]
+{\large Who Pays First? Tenure Choice, Lease Repricing, and the Price--Rent Disconnect in Australia}\\[4pt]
+Ainura Tursunalieva and Ratbek Dzhumashev
+\end{center}
+\begin{appendices}
+\counterwithin{equation}{section}
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\section{Cross-City Descriptive Evidence}
+\label{sec:online_descriptive}
+
+
+
+Table~\ref{tab:cross_city_summary} summarises each city over the panel period,
+2006:Q3--2025:Q4, and shows the range of housing-market conditions in the panel.
+
+\begin{table}[!h]
+\centering
+\footnotesize
+\caption{Cross-city summary statistics, 2006:Q3--2025:Q4}
+\label{tab:cross_city_summary}
+\begin{threeparttable}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+& \textbf{Sydney} & \textbf{Melbourne} & \textbf{Brisbane}
+& \textbf{Adelaide} & \textbf{Perth} \\
+\midrule
+\multicolumn{6}{l}{\textit{Price Dynamics}} \\
+Rent Index, mean & 108.6 & 106.8 & 106.0 & 107.5 & 98.9 \\
+Dwelling Price Index, mean & 148.3 & 131.0 & 128.5 & 125.2 & 113.7 \\
+Price--rent growth corr. (2016:Q4) & $-$0.16 & $-$0.35 & $-$0.21 & $-$0.14 & 0.70 \\
+Price--rent growth corr. (2025:Q4) & $-$0.29 & $-$0.71 & $-$0.38 & $-$0.48 & $-$0.16 \\
+Correlation change & $-$0.13 & $-$0.35 & $-$0.17 & $-$0.35 & $-$0.86 \\
+\addlinespace
+\multicolumn{6}{l}{\textit{Migration (thousands, quarterly mean)}} \\
+Net Overseas & 19.9 & 17.7 & 9.9 & 3.6 & 7.5 \\
+Net Interstate & $-$5.0 & $\approx$ 0.0 & 4.8 & $-$0.7 & 0.9 \\
+\addlinespace
+\multicolumn{6}{l}{\textit{Investment (AUD bn, quarterly mean)}} \\
+Public GFCF & 7.25 & 5.31 & 5.25 & 1.41 & 2.44 \\
+Private GFCF & 25.60 & 21.35 & 18.24 & 5.04 & 15.93 \\
+Public/Private ratio & 0.28 & 0.25 & 0.29 & 0.28 & 0.15 \\
+\addlinespace
+\multicolumn{6}{l}{\textit{Labour Market}} \\
+Employment (millions) & 3.81 & 3.10 & 2.45 & 0.84 & 1.34 \\
+WPI Index, mean & 123.0 & 123.7 & 123.4 & 123.4 & 123.4 \\
+\addlinespace
+\multicolumn{6}{l}{\textit{Market Structure}} \\
+Geographic constraint$^{a}$ & Severe & Moderate & Low
+& Low & Moderate \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Notes:} Up to $N = 78$ quarters per city, ending in 2025:Q4.
+The rent and dwelling price indices have a 2011--12 base, and the WPI a 2008--09 base. Correlations are between quarterly log
+changes in the dwelling price and rent indices, over a trailing 20-quarter
+(5-year) window, ending in the quarter shown; they are snapshots of the rolling
+series, not period averages. Correlations of the index levels are not reported,
+because both levels trend and their correlation mainly reflects the common
+trend. $^{a}$Following
+\citet{saiz2010geographic}: Severe = multiple natural barriers; Moderate =
+partial; Low = unconstrained.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The trailing correlation between dwelling-price and rent growth declined in every city between the two dates in Table~\ref{tab:cross_city_summary}, most sharply in Perth. The index means measure cumulative growth relative to each index's base period. Table~\ref{tab:est_summary} reports the pooled variables in the units used for estimation. Tightness occasionally turns negative when net migration is negative, particularly during the border closures.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{Summary statistics for estimation variables, 2006:Q3--2025:Q4}
+\label{tab:est_summary}
+\begin{threeparttable}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Variable & $N$ & Mean & SD & Min & Max \\
+\midrule
+$\Delta \ln$ Rent              & 385 & 0.008 & 0.009 & $-$0.025 & 0.033 \\
+$\Delta \ln$ Price             & 385 & 0.013 & 0.024 & $-$0.057 & 0.092 \\
+$\Delta \ln$ Investor loan commitments   & 385 & 0.013 & 0.101 & $-$0.349 & 0.466 \\
+$\Delta$ Investor share of new lending & 385 & 0.001 & 0.018 & $-$0.089 & 0.051 \\
+$\Delta \ln$ WPI (wages)       & 385 & 0.007 & 0.004 & $-$0.001 & 0.023 \\
+$\Delta \ln$ Employment        & 385 & 0.005 & 0.010 & $-$0.066 & 0.043 \\
+$\Delta$ Cash rate             & 385 & $-$0.030 & 0.409 & $-$1.887 & 1.393 \\
+Tightness (level)              & 370 & 1.430 & 0.931 & $-$1.354 & 5.497 \\
+Price--rent gap (log level)    & 390 & 0.172 & 0.169 & $-$0.132 & 0.669 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Notes:} Pooled across the five capitals. $\Delta \ln$ is the
+quarterly log difference (0.010 is about 1 percent growth); $\Delta$ Cash rate
+is the quarterly change in percentage points. Investor loan commitments are
+seasonally adjusted; the unadjusted series has a
+standard deviation of 0.148. The investor share of new lending is in share
+units, so 0.010 is one percentage point. Tightness is net migration over
+the trailing four quarters relative to dwelling completions over the same
+window; it enters in levels, lagged one quarter. Its negative minimum reflects
+the 2020--2021 border-closure quarters, when net migration was negative. The
+price--rent gap is the log of the dwelling price index over the rent index and
+enters as a lagged level control. $N$ is the number of city-quarters available
+for each variable after differencing and lagging. Each count reflects its
+binding constraint: the price--rent gap ($N=390$) is a level series observed in
+every quarter; the differenced series ($N=385$) lose one quarter per city to
+differencing; and tightness ($N=370$) loses the early quarters of its
+trailing-window construction and lag. The estimating sample is the common set
+of 370 city-quarters, since every reported specification includes lagged
+tightness.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+
+
+
+
+
+\FloatBarrier
+\clearpage
+\section{New-Lease Rents}
+\label{sec:newlease}
+
+This appendix describes our indices of new-lease rents and uses them to
+test the model's account of measured rents. In the model the market rent
+$r^*_t$ is the rent on a lease signed in quarter~$t$
+(equation~(\companionref{eq:rstar})), while the CPI rent index measures rents on all
+current leases, the measured rent $r_t$ of equation~(\companionref{eq:calvo}). Rents on
+new bonds come as close to $r^*_t$ as published data allow.
+
+\paragraph{Data}
+When a tenancy starts, the landlord lodges the tenant's bond with a state
+authority, and the bond records the weekly rent. Four states publish quarterly
+median rents of the bonds lodged, by dwelling type and number of bedrooms. For
+Sydney we use the Rent and Sales Report of the NSW Department of Communities
+and Justice. It gives median rents for Greater Sydney by number of bedrooms (one, two,
+three, and four or more), from its time series for March 1990 to June 2017 and
+from its quarterly rent tables after that \citep{dcj2026rent}. For Melbourne we
+use Homes Victoria's quarterly median rents for metropolitan Melbourne, for
+flats with one to three bedrooms and houses with two to four
+\citep{homesvic2026rents}. For Brisbane we use the median rents that
+Queensland's Residential Tenancies Authority publishes for the five local
+government areas of Greater Brisbane, by dwelling type and bedrooms, from 2012
+\citep{rta2026median}. For Adelaide we use the Private Rent Report of the South
+Australian Housing Trust for metropolitan Adelaide, for flats and houses with
+one to four or more bedrooms, from 2008 \citep{sahousing2026rent}. Western
+Australia publishes no comparable series, so Perth is excluded.
+
+Each index chains the quarterly change in the median rent of each cell of
+dwelling type and bedrooms, weighting the cells by their shares of new bonds
+over the sample. For Sydney the weights come from the bonds lodged from
+September 2017, the first quarter with counts by bedrooms. Fixed weights keep
+shifts in the mix of dwellings let from moving the index, but within a cell the
+median still moves with the quality and location of the dwellings let. We
+remove a fixed seasonal pattern by subtracting each quarter's average change
+and adding back the overall average. For Sydney we estimate this pattern
+separately before and from September 2017, because the rent tables used from
+then show a much stronger seasonal pattern than the earlier time series. Two
+checks support the indices. The annual
+change of the Melbourne index has a correlation of 0.98 with that of Homes
+Victoria's own metropolitan rent index. For Sydney, weighting the four cells
+equally changes annual growth by 0.4 percentage points on average. The tests
+below use the quarters in which both CPI rents and new-lease rents are
+available: from 2007:Q1 in Sydney and Melbourne, 2008:Q4 in Adelaide and
+2012:Q3 in Brisbane, to 2025:Q4. Standard errors are Driscoll--Kraay, as in the
+main text.
+
+\paragraph{New-lease rents follow their drivers faster}
+Table~\ref{tab:newlease_rent_eq} estimates the static and dynamic rent
+equations, (\companionref{eq:rent}) and~(\companionref{eq:rent_dyn}), on the same city-quarters
+for CPI rents and for new-lease rents. Both load on tightness, wage growth
+and employment growth. Their long-run coefficients on tightness are equal,
+0.005. The long-run wage coefficient is lower for new-lease rents and
+imprecise, 0.38 (s.e.\ 0.30) against 0.57, while the long-run employment
+coefficient is larger. The price--rent gap is not significant at the 5 percent
+level in either equation. It is significant at 10 percent only in the dynamic
+equation for new-lease rents. The clearest difference is persistence.
+Growth in CPI rents carries over from one quarter to the next with a
+coefficient of 0.39, and growth in new-lease rents with about half that,
+0.20 (s.e.\ 0.09). This is only partly the pattern the model predicts. The
+market rent responds to its drivers faster than measured rents, which
+follow it as leases reprice, but it does not respond at once.
+
+\paragraph{How fast CPI rents follow}
+Table~\ref{tab:newlease_omega} estimates the repricing rate $\omega$ in several
+ways. The first group imposes equation~(\companionref{eq:calvo}) exactly, so that CPI
+rents absorb new-lease rents one for one in the long run. The growth
+form~(\companionref{eq:rent_calvo}), with new-lease growth for $\Delta r^*_t$, gives 0.16
+(s.e.\ 0.04), and between 0.12 and 0.25 city by city. Four-quarter changes,
+which damp quarterly noise, give 0.12. Matching the response of CPI rents to a
+lending innovation with equation~(\companionref{eq:calvo}) applied to the response of
+new-lease rents (Figure~\ref{fig:newlease_lp}, panel~(b)) gives 0.12, with
+a 90 percent bootstrap interval of 0.04 to 0.21. With $\omega=0.35$, the predicted CPI
+response is too large from the second year on, and the fit is worse than
+$\omega=0.16$ in 96 percent of the bootstrap draws. The timing of the two series
+agrees. Annual CPI rent growth is most closely correlated with annual new-lease
+growth two to five quarters earlier (three in Sydney and Melbourne, two in
+Brisbane and five in Adelaide). Equation~(\companionref{eq:calvo}) implies a lag of one
+quarter at $\omega=0.35$ and three at $\omega=0.16$.
+
+Two features of the data qualify these estimates. First, quarterly medians are
+noisy, which biases the growth-form estimates towards zero. Instrumenting
+new-lease growth with lagged CPI rent growth, lagged tightness, and wage and
+employment growth, the drivers of the market rent in
+equation~(\companionref{eq:rstar_growth}), raises the estimate to 0.43 (s.e.\ 0.06). The
+instruments are only moderately strong, however (first-stage $F=10.7$), and the
+overidentifying restrictions are rejected at the 10 percent level ($p=0.098$).
+Second, CPI rents absorb only part of the movement in new-lease rents.
+Without the restriction, the instrumented coefficients on lagged CPI rent growth
+and on new-lease growth sum to 0.78 (s.e.\ 0.07), and a sum of one is rejected
+($p=0.002$). In log levels, CPI rents outside Sydney move about 0.77 times as
+much as the repricing path of new-lease rents. Medians of new bonds can move
+more than the rents in the CPI sample, because the dwellings let in a tight
+market differ from those let in a slack one. The CPI also covers public
+housing, whose rents the ABS estimates from the records of state housing
+authorities \citep{rba2019housingcpi}, and it is measured net of Rent
+Assistance (Section~\companionref{sec:data}).
+
+Once the absorbed share is estimated as well, the evidence on $\omega$ divides.
+The fit in log levels, whose slope is free, is still best at 0.10: at 0.10 in
+Sydney, 0.11 in Melbourne, 0.23 in Brisbane and 0.08 in Adelaide, with slopes of
+1.13, 0.79, 0.76 and 0.77. But the coefficient on lagged CPI rent growth in the
+unrestricted instrumented regression, which identifies $1-\omega$ whatever the
+absorbed share, implies 0.58 (s.e.\ 0.08). The responses to a lending innovation
+fit almost equally well for any $\omega$ between 0.12 and 0.35, with the
+absorbed share falling from about one at 0.12 to 0.58 at 0.35. The bootstrap
+interval for the best-fitting value runs from 0.02 to 0.97. On the 263 city-quarters
+that start the four-city projections, the dynamic rent equation itself gives 0.63
+(90 percent bootstrap interval 0.35 to 0.99), against 0.35 on the five-city panel. The timing of CPI rents behind new-lease rents points
+to slower repricing than in Table~\companionref{tab:model_est}, while the persistence of
+CPI rent growth points to faster repricing. The data on new leases therefore
+confirm that leases delay measured rents, but they do not narrow the interval
+for $\omega$.
+
+\begin{figure}[!ht]
+\centering
+\BeginAccSupp{method=pdfstringdef,unicode,Alt={Two panels of cumulative
+responses over 0 to 12 quarters. Panel (a), with shaded 90 percent bands:
+prices rise from 0.010 on impact to 0.035 by three quarters and stay between
+0.029 and 0.035; new-lease rents rise steadily to 0.024 at eight quarters
+and 0.030 at twelve; CPI rents stay below 0.004 for five quarters and reach
+0.017 at twelve. Panel (b): CPI rents, with their band, beside the CPI rents
+predicted from the response of new-lease rents; the prediction with omega
+equal to 0.35 lies above the CPI response from the second year and reaches
+0.028 at twelve quarters, while the prediction with omega equal to 0.16 stays
+close to it and reaches 0.021.}}
+\includegraphics[width=\textwidth]{fig_new_lease_lp.png}
+\EndAccSupp{}
+\caption{Cumulative responses to a one-standard-deviation lending innovation in Sydney, Melbourne, Brisbane and Adelaide, in log points, from
+equation~(\companionref{eq:lp}) estimated for each outcome on the same city-quarters with outcome-specific lags.
+Panel~(a): prices, new-lease rents and CPI rents, with 90 percent
+Driscoll--Kraay bands. Panel~(b): CPI rents beside the CPI response that
+equation~(\companionref{eq:calvo}) predicts from the response of new-lease rents,
+with $\omega=0.35$ (Table~\companionref{tab:model_est}) and with $\omega=0.16$, the
+growth-form estimate (Table~\ref{tab:newlease_omega}).}
+\label{fig:newlease_lp}
+\end{figure}
+
+Panel~(a) of Figure~\ref{fig:newlease_lp} uses the same city-quarters and allows each outcome its own lagged growth controls. At eight quarters the estimated new-lease response is 0.024 log points, compared with 0.029 for dwelling prices. Section~\companionref{sec:newlease_main} compares both response gaps using common controls and simultaneous confidence bands.
+
+\paragraph{The held-out test and the repricing rate}
+The held-out test in the main text fits the model to the four-city
+common-control responses of prices, CPI rents and lending, with $\omega$ from
+the dynamic CPI-rent equation on the projection sample, 0.63.
+Figure~\ref{fig:heldout_omega}, panel~(a), shows that fit. The model tracks
+prices and CPI rents within their bands, but at twelve quarters it gives 0.016
+for CPI rents against 0.020 in the projection. Because the evidence above does
+not pin down $\omega$, Table~\ref{tab:heldout_omega} and panel~(b) repeat the
+test with $\omega$ held at 0.35, the five-city estimate, and at 0.16, the
+growth-form estimate. Each version uses the same 399 resampled quarter
+sequences. The baseline re-estimates $\omega$ in each draw, while the two
+alternatives hold it fixed, so their bands omit uncertainty about $\omega$. A lower $\omega$ requires a larger market-rent response to produce
+the same CPI-rent path. At 0.35 the prediction at eight quarters rises from
+0.012 to 0.015, and the simultaneous band for the difference still excludes
+zero at quarters nine to eleven. At 0.16 the prediction rises to 0.022, close
+to the observed 0.025, and the band includes zero at every horizon. The other
+parameters change little: the price-adjustment rate stays between 0.197 and
+0.201, and the long-run tenure response stays at its upper bound of one.
+
+\begin{figure}[!ht]
+\centering
+\BeginAccSupp{method=pdfstringdef,unicode,Alt={Two panels of cumulative
+responses over 0 to 12 quarters. Panel (a): four-city projections of prices and
+CPI rents with 90 percent bands, and the fitted model; the model follows both
+within their bands and reaches 0.016 for CPI rents at twelve quarters against
+0.020 in the projection. Panel (b): the new-lease response with its band, which
+reaches 0.025 at eight quarters and 0.034 at twelve, beside the model's market
+rent with omega equal to 0.63, 0.35 and 0.16; the three predictions reach 0.017,
+0.020 and 0.028 at twelve quarters.}}
+\includegraphics[width=\textwidth]{fig_heldout_omega.png}
+\EndAccSupp{}
+\caption{Four-city fit and held-out prediction under three repricing rates.
+Panel~(a): common-control projections of prices and CPI rents, with 90 percent
+Driscoll--Kraay bands, and the model fitted with $\omega=0.63$. Panel~(b): the
+new-lease response with its 90 percent band, and the model's market rent when
+the model is fitted with each value of $\omega$. The new-lease response is not
+a fitting target.}
+\label{fig:heldout_omega}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{threeparttable}
+\caption{Held-out test under alternative repricing rates}
+\label{tab:heldout_omega}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Predicted new-lease response} & Difference at & Band excludes \\
+\cmidrule(lr){2-4}
+$\omega$ & 4 quarters & 8 quarters & 12 quarters & 8 quarters & zero at \\
+\midrule
+Observed & 0.0098 & 0.0248 & 0.0341 & & \\
+0.63 (estimated) & 0.0049 & 0.0117 & 0.0171 & 0.0131 & 8--11 \\
+0.35 & 0.0062 & 0.0145 & 0.0205 & 0.0102 & 9--11 \\
+0.16 & 0.0105 & 0.0222 & 0.0275 & 0.0025 & none \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Log-point responses to a one-standard-deviation innovation
+in investor loan commitments, four cities, common-control projections. Each row
+fits the model to the price, CPI-rent and lending responses with $\omega$ as
+shown and predicts the market rent. Band: horizons at which the simultaneous
+90 percent band for the observed minus predicted response excludes zero, from
+399 paired draws of eight-quarter blocks. In the estimated-$\omega$ row each draw
+re-estimates $\omega$ from the dynamic CPI-rent equation; in the other rows
+$\omega$ is held at the value shown.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Sydney's index and the mix of dwellings let}
+Our Sydney index holds the mix of bedrooms fixed but not the mix of locations
+or dwelling types. That matters most around the pandemic, when inner-city flats
+lost tenants in 2020 and 2021 and regained them after the borders reopened. We
+therefore check the index against individual bond lodgement records for Greater
+Sydney from 2016 to 2025 \citep{nswft2026gipa, nswft2026bonds}. Each record
+gives the lodgement date, postcode, dwelling type, number of bedrooms and
+weekly rent. Table~\ref{tab:syd_bonds} compares our index with three indices
+built from the records: medians by bedrooms, as in our index; stratified
+medians, which also hold postcode and dwelling type fixed; and a hedonic index
+with fixed effects for cells of postcode, dwelling type and bedrooms.
+
+The records reproduce our index. Medians by bedrooms move with it almost
+exactly, with a correlation of 0.99 over 39 quarterly changes. The indices that
+also hold location and dwelling type fixed differ more from quarter to quarter,
+with correlations of 0.72 and 0.74, because the mix of dwellings let changed.
+Flats rose from 54 to 66 percent of new bonds between early 2016 and late 2020,
+and inner-city postcodes (2000 to 2050) from 26 to 31 percent. The gap between
+our index and the hedonic index moves with the change in the inner-city share
+(correlation 0.82). Over the whole period the four indices agree: rents on new
+bonds rose by 0.38 to 0.39 log points from 2016:Q1 to 2025:Q4. Across
+postcodes, rents rose most from 2021 to 2023 where they had fallen most from
+2019 to 2021 (correlation $-0.90$, weighted by bonds, over 232 of the 326 postcodes). Most of that
+rise was common to all postcodes, however: the fitted rise where rents had not
+fallen is about 0.22 log points, against about 0.26 on average. This comparison uses rents with dwelling type and bedrooms held fixed within each postcode. It keeps a cell only if it has at least 10 bonds in each of 2019, 2021 and 2023, and a postcode only if its cells hold at least 100 bonds over the three years.
+
+Replacing Sydney's quarterly changes from 2016:Q2 with those of the
+hedonic index raises the twelve-quarter new-lease estimate from 0.030 to
+0.032 in the outcome-specific comparison (Table~\ref{tab:syd_bonds}).
+The common-control comparison changes similarly
+(Section~\companionref{sec:newlease_main}). The records hold observed dwelling
+characteristics fixed within Sydney and leave changes in quality within
+cells and composition in the other cities open.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{threeparttable}
+\caption{Rent equations for CPI rents and new-lease rents, four cities}
+\label{tab:newlease_rent_eq}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Static, equation~(\companionref{eq:rent})} & \multicolumn{2}{c}{Dynamic, equation~(\companionref{eq:rent_dyn})} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & CPI rents & New leases & CPI rents & New leases \\
+ & (1) & (2) & (3) & (4) \\
+\midrule
+Lagged rent growth & & & 0.386\sym{**} & 0.196\sym{**} \\
+ & & & (0.167) & (0.088) \\
+Price--rent gap$_{t-1}$ & 0.000 & 0.019 & 0.000 & 0.015\sym{*} \\
+ & (0.003) & (0.012) & (0.002) & (0.009) \\
+Tightness$_{t-1}$ & 0.0055\sym{***} & 0.0056\sym{***} & 0.0032\sym{***} & 0.0042\sym{**} \\
+ & (0.0007) & (0.0019) & (0.0012) & (0.0019) \\
+$\Delta\ln$ WPI & 0.547\sym{***} & 0.525\sym{*} & 0.350\sym{***} & 0.302 \\
+ & (0.125) & (0.274) & (0.070) & (0.236) \\
+$\Delta\ln$ Employment & 0.123\sym{***} & 0.422\sym{***} & 0.124\sym{***} & 0.411\sym{***} \\
+ & (0.036) & (0.079) & (0.034) & (0.088) \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Long run, $b_k/(1-\varphi_r)$}} \\
+Tightness$_{t-1}$ & & & 0.005 & 0.005 \\
+ & & & (0.001) & (0.002) \\
+$\Delta\ln$ WPI & & & 0.570 & 0.376 \\
+ & & & (0.194) & (0.295) \\
+$\Delta\ln$ Employment & & & 0.202 & 0.511 \\
+ & & & (0.092) & (0.118) \\
+\midrule
+Observations & 273 & 273 & 271 & 271 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Dependent variable: quarterly growth of log CPI rents,
+columns~(1) and~(3), or of log new-lease rents, columns~(2) and~(4).
+Sydney, Melbourne, Brisbane and Adelaide, quarters in which both series exist,
+to 2025:Q4. City fixed effects; Driscoll--Kraay standard errors in parentheses.
+Lagged rent growth is that of the dependent variable. Long-run coefficients are
+$b_k/(1-\varphi_r)$, with delta-method standard errors. Tightness coefficients are
+shown to four decimals in the upper panel. \sym{*}$p<0.10$, \sym{**}$p<0.05$,
+\sym{***}$p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{threeparttable}
+\caption{The lease-repricing rate estimated from new-lease rents}
+\label{tab:newlease_omega}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Method & $\omega$ & Uncertainty & City-quarters \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{CPI rents absorb new-lease rents one for one}} \\
+Growth form, OLS & 0.156 & (0.038) & 275 \\
+\quad Sydney & 0.147 & (0.034) & 76 \\
+\quad Melbourne & 0.158 & (0.039) & 76 \\
+\quad Brisbane & 0.254 & (0.088) & 54 \\
+\quad Adelaide & 0.116 & (0.043) & 69 \\
+Four-quarter changes, OLS & 0.116 & (0.009) & 263 \\
+Growth form, 2SLS & 0.429 & (0.061) & 271 \\
+Responses to a lending innovation & 0.12 & [0.04, 0.21] & 215--263 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Share absorbed estimated}} \\
+Log levels & 0.10 & & 267 \\
+Growth form, 2SLS & 0.581 & (0.076) & 271 \\
+Responses to a lending innovation & 0.18 & [0.02, 0.97] & 215--263 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Dynamic rent equation~(\companionref{eq:rent_dyn}), CPI rents only}} \\
+Five cities (Table~\companionref{tab:model_est}) & 0.35 & [0.244, 0.658] & \\
+These four cities, all quarters & 0.614 & (0.167) & 271 \\
+These four cities, projection sample & 0.629 & [0.355, 0.990] & 263 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Sydney, Melbourne, Brisbane and Adelaide, quarters in
+which both CPI rents and new-lease rents exist, to 2025:Q4; city fixed
+effects in pooled regressions. Parentheses: Driscoll--Kraay standard errors
+(four lags; six for four-quarter changes) or, city by city, Newey--West
+standard errors (four lags). Brackets: 90 percent intervals, from 399 draws of
+a moving block bootstrap over quarters (blocks of eight, cities kept together)
+for the responses, the bootstrap interval of Table~\companionref{tab:model_est}, and,
+for the projection sample, the paired bootstrap of the held-out test in the main text.
+The projection sample is the 263 city-quarters that start the four-city
+common-control projections; the main text uses its estimate.
+Growth form: equation~(\companionref{eq:rent_calvo}) with new-lease growth for
+$\Delta r^*_t$, with the two coefficients restricted to sum to one or, in the
+second group, unrestricted, when $\omega$ is one minus the coefficient on
+lagged CPI rent growth. 2SLS instruments new-lease growth with lagged tightness,
+wage growth and employment growth, and in the restricted form also with lagged
+CPI rent growth; first-stage $F$ is 10.7 and 10.3, and Hansen's $J$ \citep{hansen1982large} has $p=0.098$
+and $p=0.049$, in the restricted and unrestricted forms. Four-quarter changes:
+the restricted growth form in four-quarter changes. Log levels: log CPI rents
+regressed on the path of equation~(\companionref{eq:calvo}) computed from the new-lease
+index, with a city constant and trend and a free slope, for $\omega$ on a grid;
+the first eight quarters of each path are discarded. Responses to a lending innovation: the $\omega$ at which equation~(\companionref{eq:calvo}), applied to the
+response of new-lease rents, best reproduces the response of CPI rents at
+horizons 0--12 (Figure~\ref{fig:newlease_lp}); in the second group the
+prediction is scaled by a free factor.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{threeparttable}
+\caption{Sydney's index of new-lease rents and individual bond records,
+2016--2025}
+\label{tab:syd_bonds}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Quarterly changes against our index} & Change, \\
+\cmidrule(lr){2-3}
+Index & Correlation & Mean absolute difference & 2016:Q1--2025:Q4 \\
+\midrule
+Our index (DCJ medians by bedrooms) & & & 0.380 \\
+Medians by bedrooms, from the records & 0.986 & 0.003 & 0.384 \\
+Stratified medians & 0.719 & 0.014 & 0.387 \\
+Hedonic index & 0.735 & 0.014 & 0.382 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Response of new-lease rents to a lending innovation, four cities}} \\
+ & 4 quarters & 8 quarters & 12 quarters \\
+\cmidrule(lr){2-4}
+With our Sydney index & 0.010 & 0.024 & 0.030 \\
+With the hedonic Sydney index & 0.012 & 0.027 & 0.032 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Bonds lodged in Greater Sydney from 2016:Q1 to 2025:Q4
+with a known number of bedrooms and a weekly rent between \$50 and \$5,000,
+2.23 million records, in an approximate postcode range for Greater Sydney
+(326 postcodes) \citep{nswft2026gipa, nswft2026bonds}. Quarterly changes: log
+changes over the 39 pairs of consecutive quarters from 2016:Q1 to 2025:Q4.
+Change: cumulative log change. Medians by bedrooms: our method applied to the
+records, medians for one, two, three and four or more bedrooms with fixed
+weights. Stratified medians: log changes of medians within cells of postcode,
+dwelling type and bedrooms with at least 20 bonds in both quarters, weighted
+by each cell's share of all bonds. Hedonic index: regressions of log rent on a
+quarter indicator and cell fixed effects, estimated on each pair of
+consecutive quarters and chained, with rents trimmed at the 0.5th and 99.5th
+percentiles within quarter and bedrooms. Responses: log points after a
+one-standard-deviation lending innovation, from
+equation~(\companionref{eq:lp}) as in Figure~\ref{fig:newlease_lp}, with Sydney's
+quarterly changes from 2016:Q2 replaced by those of the hedonic index.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\FloatBarrier
+\clearpage
+\section{Rent Responses and the Pandemic Years}
+\label{sec:window}
+
+The first-year price lead over new-lease rents is also evident in windows ending before 2020. The later separation between new-lease and CPI rents is concentrated in windows spanning the pandemic and reopening. Each projection follows an innovation for twelve quarters, so the windows of
+innovations from 2017 onward overlap the pandemic. Investor lending grew fastest
+in 2021, while the borders were closed and net migration was negative. That
+year its quarterly growth averaged 1.7 times the standard deviation of a lending innovation. The windows of those innovations
+cover the reopening of the borders and the rise in the cash rate from May 2022.
+After reopening, net migration recovered and new-lease rents grew by about
+3 percent a quarter in 2022 and 2023. This appendix asks how much of the rent responses
+comes from that episode. Unless stated otherwise, the projections use the
+four-city sample of Figure~\ref{fig:newlease_lp}, with prices, new-lease rents and CPI rents on the same city-quarters and outcome-specific lags.
+
+\paragraph{The common-control rent gap}
+The bands in this paragraph refer to the common-control specification in
+Figure~\companionref{fig:common_lp}. With eight-quarter bootstrap blocks, the joint band for the new-lease--CPI
+gap excludes zero at quarter nine. With twelve-quarter blocks, it excludes
+zero at quarters four and nine. When tightness over the projection window
+is added, the eight-quarter-block band excludes zero at quarters two and
+four. In that specification the twelve-quarter responses fall from 0.034 to
+0.018 for new-lease rents, from 0.020 to 0.010 for CPI rents and from 0.038
+to 0.027 for dwelling prices. In the common-control design with windows
+ending by 2019, the price minus new-lease gap is 0.034 at quarter four, with a
+simultaneous band of $[0.006, 0.062]$. That band excludes zero from impact
+through quarter four and at quarter twelve, while the band for the new-lease
+minus CPI gap includes zero at every horizon. Four of the 399 resamples of this
+subsample are rank deficient, so its bands use the other 395. The tables in
+this appendix report the outcome-specific projections.
+
+\paragraph{Which innovations carry the rent responses}
+Table~\ref{tab:window_splits} re-estimates the projections on subsets of the
+innovations. Prices respond in every subset. With outcome windows that end by
+2019, or that avoid 2020 and 2021 altogether, the twelve-quarter price response
+is 0.031 and 0.038, against 0.035 in the full sample. The rent responses depend
+on the pandemic years. When the windows end by 2019, neither rent measure rises
+significantly at four, eight or twelve quarters, and at twelve quarters both
+responses are negative. When the windows end by 2021, the twelve-quarter
+responses are 0.008 for new-lease rents and 0.002 for CPI rents. Dropping
+the innovations of 2021 lowers the full-sample responses from 0.030 and 0.017
+to 0.016 and 0.011, although it also lowers the price response, to 0.020.
+Dropping those of 2020 lowers the CPI response to 0.010, and dropping any other
+single year changes either rent response by at most 0.005. The gap between
+new-lease and CPI rents shrinks with the rent responses. Its simultaneous band
+excludes zero at quarters four to seven and nine in the full sample, at
+three and four quarters when the windows end by 2021, and at no horizon in the
+other subsets.
+
+\begin{table}[!h]
+\centering
+\small
+\begin{threeparttable}
+\caption{Responses at twelve quarters for subsets of the lending innovations,
+four cities, outcome-specific lags}
+\label{tab:window_splits}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Innovations kept & Rows & Prices & New leases & CPI rents & Gap & Band \\
+\midrule
+All, 2007:Q4--2022:Q4 & 215 & 0.0350 & 0.0301 & 0.0171 & 0.0130 & 4--7, 9 \\
+Windows ending by 2019 & 119 & 0.0306 & $-$0.0080 & $-$0.0054 & $-$0.0026 & none \\
+Windows ending by 2021 & 151 & 0.0250 & 0.0077 & 0.0023 & 0.0055 & 3, 4 \\
+Windows avoiding 2020--21 & 131 & 0.0376 & $-$0.0180 & $-$0.0177 & $-$0.0004 & none \\
+Innovations outside 2020--21 & 183 & 0.0142 & 0.0091 & 0.0026 & 0.0064 & none \\
+Innovations before 2020 & 167 & 0.0198 & 0.0078 & 0.0027 & 0.0051 & none \\
+All but those of 2021 & 199 & 0.0200 & 0.0161 & 0.0107 & 0.0054 & none \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Cumulative responses at twelve quarters, in log points,
+to a one-standard-deviation lending innovation, from
+equation~(\companionref{eq:lp}) estimated for each outcome on the same city-quarters in
+Sydney, Melbourne, Brisbane and Adelaide, as in Figure~\ref{fig:newlease_lp}.
+The window of an innovation in quarter $t$ runs from $t-1$ to $t+12$. Rows:
+city-quarters at twelve quarters. Gap: new-lease rents minus CPI rents.
+Band: horizons from 0 to 12 at which a simultaneous 90 percent band for the gap
+excludes zero, from sup-$t$ bands over 399 draws of a moving block bootstrap
+over each subset's quarters (blocks of eight quarters, cities kept together).
+One draw is rank deficient for windows ending by 2019 and one for windows
+avoiding 2020--21, so those bands use 398 draws.
+The windows of innovations before 2020 can reach into 2020--2022.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Controlling for conditions over the window}
+A second check keeps every innovation and adds a control for conditions after
+it. The baseline projections hold rental tightness fixed only in the quarter
+before the innovation. We add its sum over the rest of the window; the same sum
+with each city's completions held at their mean, so that only migration
+varies; or the tightness sum together with the change in the cash rate over
+the window. Completions may respond to investor lending, and the cash rate to
+inflation, which makes those two controls harder to interpret than migration.
+Table~\ref{tab:window_controls} reports the results. In the first two years,
+tightness or migration on its own changes little. At eight quarters, new-lease
+rents respond by 0.022 with tightness and 0.024 with migration, against 0.024,
+and CPI rents by 0.009 and 0.010, against 0.010. Tightness and the cash rate
+together have a larger effect: at eight quarters they lower the new-lease
+response from 0.024 to 0.014 and the CPI-rent response from 0.010 to 0.006. At twelve quarters, tightness more than halves both
+rent responses, to 0.013 and 0.008, while the price response falls from 0.035
+to 0.030. Migration lowers the rent responses by a fifth to a quarter, to 0.024
+and 0.013. Tightness and the cash rate together leave rent responses of only
+0.005 and 0.004. At the horizons in Table~\ref{tab:window_controls}, the
+bootstrap interval for the change in a response excludes zero only for
+new-lease rents with tightness at twelve quarters, $-0.0167$
+$[-0.0244, -0.0011]$. With every control, the gap between new-lease and CPI
+rents is clearer in the first two years than in the baseline. Its simultaneous
+band excludes zero at quarters two to seven with tightness, at quarters
+two to seven and nine with migration, and at quarters one to seven
+with tightness and the cash rate.
+
+The five-city projections that serve as the model's targets behave the same
+way (lower panel). With tightness over the window, the twelve-quarter response
+of CPI rents falls from 0.018 to 0.006, and that of prices from 0.033 to 0.023.
+With migration they fall to 0.011 and 0.027. The responses at four and eight
+quarters change less.
+
+\begin{table}[!h]
+\centering
+\small
+\begin{threeparttable}
+\caption{Responses with controls for conditions over the projection window,
+outcome-specific lags}
+\label{tab:window_controls}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Control over the window} \\
+\cmidrule(lr){4-6}
+Outcome & Quarters & Baseline & Tightness & Migration & Tightness, cash rate \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Four cities, the same city-quarters for all outcomes}} \\
+Prices & 4 & 0.0335 & 0.0317 & 0.0304 & 0.0317 \\
+ & 8 & 0.0286 & 0.0286 & 0.0285 & 0.0279 \\
+ & 12 & 0.0350 & 0.0300 & 0.0324 & 0.0253 \\
+New leases & 4 & 0.0098 & 0.0120 & 0.0120 & 0.0111 \\
+ & 8 & 0.0243 & 0.0216 & 0.0239 & 0.0135 \\
+ & 12 & 0.0301 & 0.0134 & 0.0238 & 0.0051 \\
+CPI rents & 4 & 0.0024 & 0.0035 & 0.0034 & 0.0033 \\
+ & 8 & 0.0100 & 0.0086 & 0.0098 & 0.0057 \\
+ & 12 & 0.0171 & 0.0079 & 0.0130 & 0.0038 \\
+\multicolumn{2}{@{}l}{Gap band excludes zero at} & 4--7, 9 & 2--7 & 2--7, 9 & 1--7 \\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{Five cities, the model's targets}} \\
+Prices & 4 & 0.0288 & 0.0282 & 0.0268 & 0.0282 \\
+ & 8 & 0.0262 & 0.0249 & 0.0261 & 0.0252 \\
+ & 12 & 0.0335 & 0.0231 & 0.0275 & 0.0172 \\
+CPI rents & 4 & 0.0041 & 0.0048 & 0.0053 & 0.0047 \\
+ & 8 & 0.0112 & 0.0089 & 0.0108 & 0.0084 \\
+ & 12 & 0.0182 & 0.0060 & 0.0111 & 0.0042 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Cumulative responses in log points to a
+one-standard-deviation lending innovation. Upper panel:
+equation~(\companionref{eq:lp}) for each outcome on the same city-quarters in Sydney,
+Melbourne, Brisbane and Adelaide, as in Figure~\ref{fig:newlease_lp}. Lower
+panel: the five-city projections of Figure~\companionref{fig:lp}, each outcome on its
+own city-quarters. Baseline: the projections in those figures, which include
+rental tightness in the quarter before the innovation. Controls, added one at a
+time for the projection from quarter $t$ at horizon $h$: the sum of market
+tightness from $t$ to $t+h-1$; the same sum with each city's four-quarter
+completions fixed at their sample mean, so that only migration varies; and the
+tightness sum with the change in the cash rate from $t-1$ to $t+h-1$. Gap band:
+horizons at which a simultaneous 90 percent band for the gap between new-lease
+and CPI rents excludes zero, as in Table~\ref{tab:window_splits}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{The model re-estimated}
+We re-estimate the model on the five-city targets with tightness or
+migration over the window. Each target is weighted by the inverse of its own
+squared standard error, and $\omega$ and the other fixed parameters are as in
+Table~\companionref{tab:model_est}. With the tightness targets, the supply response
+$\psi/\alpha$ rises to 0.044, near its upper bound of 0.05. A deviation of the
+rental stock decays by only 1 percent a quarter, so a supply response of that
+size dominates the long run, an implication that the twelve-quarter targets
+cannot discipline. For these
+targets we therefore hold $\psi/\alpha$ at zero, its baseline estimate, which
+raises the distance only from 7.8 to 8.5. With the migration targets the
+estimate is 0.002, and we leave it free. Table~\ref{tab:window_model} compares
+the estimates.
+
+\begin{table}[!h]
+\centering
+\small
+\begin{threeparttable}
+\caption{The model estimated on targets with controls over the window}
+\label{tab:window_model}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+ & Baseline & \multicolumn{2}{c}{Targets with a control over the window} \\
+\cmidrule(lr){3-4}
+ & targets & Tightness & Migration \\
+\midrule
+$\theta$, speed of price adjustment & 0.233 & 0.222 & 0.243 \\
+$\kappa$, speed of tenure switching & 0.219 & 1.000 & 1.000 \\
+$\eta$, tenure response to prices & 0.621 & 0.312 & 0.373 \\
+$\psi/\alpha$, supply response & 0.000 & 0 (fixed) & 0.002 \\
+$\varepsilon$ & 0.011 & 0.020 & 0.011 \\
+$\rho_g$ & 0.381 & 0.434 & 0.317 \\
+$\rho_d$ & 0.964 & 0.932 & 0.969 \\
+Distance, 38 moments & 11.39 & 8.52 & 7.19 \\
+Distance with $\theta=1$ & 93.53 & 87.11 & 84.10 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Responses to a lending innovation}} \\
+Price, twelve quarters & 0.0304 & 0.0241 & 0.0285 \\
+CPI rent, twelve quarters & 0.0163 & 0.0082 & 0.0107 \\
+Peak of annual rent inflation (quarter) & 7 & 5 & 5 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Baseline: Table~\companionref{tab:model_est}. Other
+columns: the model re-estimated on the five-city targets of
+Table~\ref{tab:window_controls}, lower panel, with the supply response held at
+zero for the tightness targets. Annual rent inflation: four-quarter log change
+of the measured rent; in all three columns house-price inflation peaks three
+quarters after the innovation. No bootstrap intervals are computed for these
+columns.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+
+Three results stand out. First, the speed of price adjustment barely changes:
+$\theta$ is 0.22 with the tightness targets and 0.24 with the migration
+targets, and $\theta=1$ still raises the distance about tenfold. Second, the
+rent side moves to the fast end of the ridge in Figure~\ref{fig:model_profile}.
+Tenure switching reaches its upper bound, so tenure adjusts fully to last quarter's price--wage gap,
+and the long-run tenure response falls to 0.31 and 0.37. The gap between prices
+and rents at twelve quarters then mostly reflects incomplete rent pass-through
+rather than delay. Third, rents adjust sooner. After a lending innovation,
+annual rent inflation peaks after five quarters rather than seven, while
+house-price inflation keeps its timing, so the lag of rent inflation behind it
+roughly halves.
+
+Taken together, these checks separate the evidence on prices from the evidence
+on rents. Prices respond in every subset and with every control, and the speed
+of price adjustment barely changes. The rent responses come mainly from
+innovations whose windows include the years 2020 to 2023: neither rent measure
+rises in windows that end before 2020. Within the full sample, controlling
+for tightness over the window more than halves the rent responses at three
+years but leaves the early response of new-lease rents and its lead over
+CPI rents. The size of the rent responses at three years, and the slow tenure
+switching that the baseline specification infers from it, therefore rest largely on
+one episode.
+
+\FloatBarrier
+\clearpage
+\section{Price and Rent Slopes: Divergence, Break and Predictive Tests}
+\label{sec:divergence}
+
+Table~\ref{tab:divergence} compares the association of investor lending with dwelling prices and CPI rents before and after 2017:Q1. Across the five cities the pre-2017 price slope is 0.106 with current lending and 0.140 with lagged lending. Both rent slopes are close to zero. A stacked comparison using common controls rejects equal pre-2017 slopes ($p<0.01$). The estimated post-2017 change in the price slope is 0.048 with current lending ($p=0.28$) and $-0.011$ with lagged lending ($p=0.79$). Neither specification detects a common break at that date.
+
+\begin{table}[!h]
+\centering
+\begin{threeparttable}
+\caption{Investor lending before and after 2017, price versus rent}
+\label{tab:divergence}
+\begin{tabular}{lcc}
+\toprule
+ & \multicolumn{1}{c}{Price equation} & \multicolumn{1}{c}{Rent equation} \\
+\midrule
+\multicolumn{3}{l}{\emph{Panel A. Current-quarter credit}} \\
+$\Delta\ln$ Investor loan commitments                & 0.106\sym{***} & $-$0.011 \\
+                                           & (0.029) & (0.016) \\
+$\Delta\ln$ Investor loan commitments $\times$ post  & 0.048 & 0.021 \\
+                                           & (0.044) & (0.017) \\
+\addlinespace
+\multicolumn{3}{l}{\emph{Panel B. One-quarter-lagged credit}} \\
+$\Delta\ln$ Investor loan commitments                & 0.140\sym{***} & $-$0.006 \\
+                                           & (0.029) & (0.013) \\
+$\Delta\ln$ Investor loan commitments $\times$ post  & $-$0.011 & 0.027\sym{*} \\
+                                           & (0.039) & (0.014) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Panel A enters investor lending in the current quarter; Panel B lags it and
+the cash rate one quarter. In each panel, the first row is the slope on investor
+lending before 2017, and the second its change after 2017 (the interaction with
+the post-2017 indicator). Both equations also include the post-2017 indicator,
+the cash-rate change, lagged tightness, wage growth and city fixed effects; the
+rent equation adds employment growth. Investor loan commitments are seasonally adjusted.
+Driscoll--Kraay standard errors in parentheses.
+\sym{*}$p<0.10$, \sym{**}$p<0.05$, \sym{***}$p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{City differences and prediction}
+The price--lending slope rose most clearly in Sydney and Adelaide. In a specification allowing a separate Sydney interaction, Sydney's additional post-2017 change was 0.136 ($p<0.001$) and the common change for the other capitals was 0.030 ($p=0.48$). The pooled estimates therefore conceal local differences.
+
+In the dynamic CPI-rent equation, four lags of dwelling-price growth jointly predict rent growth ($\chi^2_4=20.9$, $p<0.001$). Four lags of investor-lending growth add predictive information after those price lags enter ($\chi^2_4=10.2$, $p=0.04$). Feedback also runs from prices to lending. In a regression with city effects and quarter-of-year indicators, four lags of price growth jointly predict credit growth at $p=0.095$.
+
+
+\FloatBarrier
+\clearpage
+\section{Instrumenting Credit with the APRA Measures}
+\label{sec:lpiv}
+
+We first instrument investor lending with three APRA lending measures and then
+test restrictions implied by instrument validity.
+
+\subsection{Instrumented responses}
+\label{sec:lpiv_responses}
+
+The local projections in Section~\companionref{sec:mechanism} use lending innovations
+residualised against observed controls. Residualisation does not make these
+innovations predetermined or exogenous. Investors may
+borrow ahead of price or rent rises that they expect and that the controls do
+not capture. We therefore instrument credit with three measures by which APRA
+restrained lending. From the first quarter of 2015, APRA asked lenders
+to keep growth in investor lending below 10 percent a year, a benchmark it
+removed in mid-2018. From the second quarter of 2017, it asked them to limit
+interest-only loans to 30 percent of new mortgage lending, a cap it removed at
+the end of 2018. In October 2021, it raised the interest-rate buffer that
+lenders use to assess whether borrowers can service a loan from 2.5 to 3
+percentage points.\footnote{APRA announced the benchmark on 9 December 2014, the
+cap on 31 March 2017 and the buffer rise on 6 October 2021. We code the
+benchmark as in force from 2015:Q1 to 2018:Q2, the cap from 2017:Q2 to 2018:Q4
+and the higher buffer from 2021:Q4 to the end of the sample.} The first two
+measures targeted the risks in investor lending rather than housing demand. The
+buffer applies to all borrowers, so it also restrains owner-occupier demand.
+In the model, all three lower the effective loan-to-value limit
+$\phi_t$ in (\companionref{eq:collateral}). Online Appendix~\ref{sec:cr_test} tests whether the measures are valid instruments.
+
+Our main instrument set enters the three measures as separate indicators, each
+equal to one while that measure was in force, in projections with city fixed
+effects. Because tightening and loosening both occur in the sample, the
+instruments use the removal of the 2015--18 measures as well as their
+introduction. They rely on timing alone, so any other national change at those
+dates that moved prices or rents would bias them. For comparison, we also report
+two single instruments. The national-timing instrument is one indicator equal
+to one while either of the 2015--18 measures was in force. The exposure
+instrument interacts the interest-only cap with each city's investor
+share of new lending in 2014, the year before the benchmark, in projections with
+city and quarter fixed effects. Quarter effects absorb national shocks, so this
+instrument works through credit falling more in the more exposed cities while
+the cap was in force. We pair exposure with the cap because interest-only loans
+went disproportionately to investors. Paired with the benchmark, or with either
+measure, the exposure instrument has a first-stage $F$ below 7 at every horizon.
+Sydney's investor share, 0.52 against 0.35 to 0.41 in the other capitals,
+carries much of the variation in exposure.
+
+Because the instruments stay on for years, they move credit in many quarters
+after $t$, not only in quarter $t$. Following \citet{ramey2018government}, we
+therefore relate the cumulative change in each outcome to the cumulative change
+in credit over the same quarters,
+\begin{equation}
+\label{eq:lpiv}
+y_{j,t+h}-y_{j,t-1} \;=\; \beta_h \sum_{s=0}^{h} \Delta\iota_{j,t+s}
+ \;+\; \mathbf{w}_{jt}'\boldsymbol{\tau}_h \;+\; f_{j,h} \;+\; v_{j,t+h},
+\end{equation}
+and instrument the cumulative credit change with the APRA instruments. Here $y$
+is the log price or log rent, $\iota$ is log investor loan commitments, and
+$\mathbf{w}_{jt}$ holds four lags of credit growth and of the outcome's growth,
+lagged tightness, and, in the projections without quarter effects, the lagged
+change in the cash rate. The exposure projections add quarter effects. The coefficient
+$\beta_h$ is the change in the outcome per unit of cumulative credit growth. A
+value of 0.10 means that a 10 percent rise in investor lending over the horizon
+goes with a rise of about 1 percent in the price or rent level. These
+multipliers therefore differ in scale from the responses to a
+one-standard-deviation innovation in Figure~\companionref{fig:lp}. For comparison, we
+estimate OLS in the same form, and we report Driscoll--Kraay first-stage $F$
+statistics. To test for no response, we use the Anderson--Rubin test
+\citep{anderson1949estimation}, which remains valid when instruments are weak.
+With three instruments, we also test the overidentifying restrictions with
+Hansen's $J$ statistic \citep{hansen1982large}, which asks whether the three measures imply the same
+response.
+
+Table~\ref{tab:cr_apra} reports the main results. The three measures
+lower credit, with a first-stage $F$ of 6 to 9 at four quarters, 16 to 21 at
+eight and above 70 at twelve. The price response is 0.11 (s.e.\ 0.06) at four quarters,
+0.13 (0.05) at eight and 0.13 (0.03) at twelve, and the Anderson--Rubin test
+rejects no response at each horizon. In this outcome-specific specification the
+response is about a third smaller than OLS, which gives 0.17 to 0.19. The new-lease rent response builds from 0.04 at
+four quarters to 0.13 at twelve, and the CPI rent response from 0.04 to 0.10.
+Both lie close to OLS. The three responses therefore come in the order of
+Section~\companionref{sec:mechanism}: prices first, new-lease rents later and CPI rents
+last. The overidentification test does not reject for prices or CPI rents
+($p$ of 0.11 to 0.57). For new-lease rents it rejects weakly at eight and twelve
+quarters ($p$ of 0.03 and 0.05), so the three measures imply somewhat different
+long-horizon new-lease responses.
+
+To test the gap between prices and new-lease rents directly, we instrument all
+three outcomes on the same four-city rows with the controls of the
+common-control design. At four quarters, the price lead over new-lease rents is
+0.13 (s.e.\ 0.04, Anderson--Rubin $p<0.01$). It narrows to 0.07 (0.04) at eight
+quarters and is gone by twelve, as in Figure~\companionref{fig:common_lp}. The gap between
+new-lease and CPI rents is positive and significant from four quarters. On
+these four-city rows the instrumented price response, 0.19 at four quarters, is
+close to OLS. The instruments therefore support the early price lead, while the
+size of the price response depends on the specification.
+
+Four checks bear on these results. First, most of the gain over the
+national-timing instrument comes from separating the benchmark from the
+interest-only cap. Without the 2021 buffer, the price response is 0.11 to 0.13,
+and the buffer on its own is a weak instrument, with an $F$ below 9. Second,
+the results do not rest on Sydney. Without it, the price response is 0.06
+(s.e.\ 0.06) at four quarters, 0.11 (0.05) at eight and 0.13 (0.03) at twelve,
+and the four-city price lead over new-lease rents at four quarters is 0.09
+(0.05). Third, APRA acted after booms. Changes in the three measures
+predict the growth of investor lending and prices over the previous year
+(joint $p<0.01$), most strongly for the 2021 buffer. The instruments are
+therefore valid only if the four lags of credit and outcome growth absorb these
+booms. Fourth, the two single instruments give the same order but disagree on
+the size of the price response. With national timing, it builds slowly to about
+0.11 by eight quarters and is imprecise, with Anderson--Rubin $p$-values of 0.13
+to 0.44 (Table~\ref{tab:cr_single}, Panel A). With the exposure instrument, it is about 0.45 to 0.50
+through the first year and falls to 0.20 by twelve quarters (Panel B). Without
+Sydney, the exposure instrument becomes weak, with an $F$ of 6 to 9 for prices,
+so that instrument rests on Sydney.
+
+An event-study comparison of more and less exposed cities around the 2014 and 2017 announcements does not provide a cleaner test. Lending and prices were already rising faster in the more exposed cities, mainly Sydney, before both dates, so the comparison cannot separate the APRA measures from Sydney's own housing cycle.
+
+ 
+\begin{table}[!ht]
+\small
+\centering
+\begin{threeparttable}
+\caption{Instrumented responses with the three APRA measures as instruments}
+\label{tab:cr_apra}
+\begin{tabular}{llccc}
+\toprule
+ & & \multicolumn{3}{c}{Horizon $h$ (quarters)} \\
+\cmidrule(lr){3-5}
+ & & 4 & 8 & 12 \\
+\midrule
+Prices & IV response & 0.106 & 0.130 & 0.125 \\
+ & (s.e.) & (0.058) & (0.048) & (0.034) \\
+ & OLS response & 0.174 & 0.193 & 0.194 \\
+ & First-stage $F$ & 9.2 & 16.1 & 127.0 \\
+ & Anderson--Rubin $p$ & $<$0.01 & $<$0.01 & $<$0.01 \\
+ & Overidentification $p$ & 0.19 & 0.17 & 0.57 \\
+\addlinespace
+CPI rents & IV response & 0.035 & 0.061 & 0.099 \\
+ & (s.e.) & (0.013) & (0.018) & (0.021) \\
+ & OLS response & 0.019 & 0.057 & 0.105 \\
+ & First-stage $F$ & 5.9 & 17.2 & 72.3 \\
+ & Anderson--Rubin $p$ & $<$0.01 & $<$0.01 & $<$0.01 \\
+ & Overidentification $p$ & 0.17 & 0.11 & 0.16 \\
+\addlinespace
+New-lease rents & IV response & 0.043 & 0.091 & 0.131 \\
+ & (s.e.) & (0.018) & (0.028) & (0.039) \\
+ & OLS response & 0.038 & 0.093 & 0.144 \\
+ & First-stage $F$ & 9.0 & 21.3 & 87.5 \\
+ & Anderson--Rubin $p$ & 0.02 & $<$0.01 & $<$0.01 \\
+ & Overidentification $p$ & 0.17 & 0.03 & 0.05 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Instrumented local projections (equation~\eqref{eq:lpiv}), main credit measure, full sample. Instruments: indicators for the investor-lending benchmark (2015:Q1--2018:Q2), the interest-only cap (2017:Q2--2018:Q4) and the higher serviceability buffer (2021:Q4 on), with city fixed effects. IV response: change in the log price or rent level from $t-1$ to $t+h$ per unit of cumulative credit growth over the same quarters; OLS response: the same projection estimated by OLS; first-stage $F$: Driscoll--Kraay Wald statistic of the instruments, divided by their number. New-lease rents: Sydney, Melbourne, Brisbane and Adelaide from the start of each bond index, with lags of new-lease growth as the outcome's own lags. Standard errors are Driscoll--Kraay. Overidentification $p$: Hansen's $J$ test with two degrees of freedom.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!ht]
+\small
+\centering
+\begin{threeparttable}
+\caption{Single APRA instruments and the correlation-restriction test}
+\label{tab:cr_single}
+\begin{tabular}{llccc}
+\toprule
+ & & \multicolumn{3}{c}{Horizon $h$ (quarters)} \\
+\cmidrule(lr){3-5}
+ & & 4 & 8 & 12 \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel A. National timing: either 2015--18 measure in force}} \\
+Prices & IV response & 0.072 & 0.114 & 0.103 \\
+ & OLS response & 0.174 & 0.193 & 0.194 \\
+ & First-stage $F$ & 9.6 & 19.1 & 14.9 \\
+ & MCUB interval & [$-$0.46, 0.39] & [$-$0.48, 0.56] & [$-$0.44, 0.43] \\
+ & $p^{\mathrm{adm}}_0$ & $\ge$0.50 & $\ge$0.50 & $\ge$0.50 \\
+\addlinespace
+CPI rents & IV response & 0.043 & 0.066 & 0.110 \\
+ & OLS response & 0.019 & 0.057 & 0.105 \\
+ & First-stage $F$ & 9.2 & 22.2 & 29.7 \\
+ & MCUB interval & [$-$0.02, 0.60] & [$-$0.14, 0.72] & [$-$0.23, 0.66] \\
+ & $p^{\mathrm{adm}}_0$ & 0.08 & 0.38 & $\ge$0.50 \\
+\addlinespace
+New-lease rents & IV response & 0.034 & 0.077 & 0.155 \\
+ & OLS response & 0.038 & 0.093 & 0.144 \\
+ & First-stage $F$ & 11.1 & 29.3 & 29.8 \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Panel B. Exposure: 2014 investor share $\times$ interest-only cap}} \\
+Prices & IV response & 0.454 & 0.307 & 0.200 \\
+ & OLS response & 0.174 & 0.233 & 0.253 \\
+ & First-stage $F$ & 50.5 & 29.6 & 35.2 \\
+ & MCUB interval & [0.09, 0.58] & [$-$0.05, 0.39] & [$-$0.24, 0.28] \\
+ & $p^{\mathrm{adm}}_0$ & $\le$0.01 & 0.17 & $\ge$0.50 \\
+\addlinespace
+CPI rents & IV response & 0.021 & 0.097 & 0.192 \\
+ & OLS response & 0.033 & 0.093 & 0.136 \\
+ & First-stage $F$ & 21.8 & 10.4 & 9.1 \\
+ & MCUB interval & [$-$0.16, 0.33] & [$-$0.16, 0.36] & [$-$0.11, 0.40] \\
+ & $p^{\mathrm{adm}}_0$ & $\ge$0.50 & $\ge$0.50 & 0.34 \\
+\addlinespace
+New-lease rents & IV response & 0.201 & 0.307 & 0.386 \\
+ & OLS response & 0.070 & 0.145 & 0.211 \\
+ & First-stage $F$ & 41.0 & 21.1 & 29.5 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Instrumented local projections (equation~\eqref{eq:lpiv}) with a single instrument, and the correlation-restriction test of \citet{dzhumashev2026test}, main credit measure, full sample. IV response: change in the log price or rent level from $t-1$ to $t+h$ per unit of cumulative credit growth over the same quarters; OLS response: the same projection estimated by OLS; first-stage $F$: Driscoll--Kraay Wald statistic of the instruments, divided by their number. New-lease rents: Sydney, Melbourne, Brisbane and Adelaide from the start of each bond index, with lags of new-lease growth as the outcome's own lags. MCUB interval: 95 percent modified conditional union-bound interval \citep{bei2024inference} for the instrument's correlation with the error, $\rho_{zu}$, when credit's correlation with the error, $\rho_{xu}$, lies in $[0, 0.8]$; validity is rejected when the interval excludes zero. $p^{\mathrm{adm}}_0$: smallest level in $(0.01, 0.5)$ at which zero leaves the interval, censored at both ends. Outcome, credit and instrument are residualised on the fixed effects and controls of each projection, and the instrument is signed so that it raises credit. The covariance of the three sample correlations comes from a moving block bootstrap over blocks of eight quarters, with the five cities in each quarter kept together \citep{kunsch1989jackknife}. Imbens--Manski/Stoye and naive endpoint intervals \citep{imbens2004confidence, stoye2009more} agree with the MCUB intervals on zero inclusion in every cell. The test is not run for new-lease rents.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Testing restrictions on APRA instrument validity}
+\label{sec:cr_test}
+
+Table~\ref{tab:cr_single} applies the correlation-restriction test of \citet{dzhumashev2026test}. We allow the correlation between credit and the projection error to range from zero to 0.8. Under those bounds, a 95 percent interval for the instrument--error correlation that excludes zero rejects instrument validity. The intervals use eight-quarter bootstrap blocks that keep all five cities together.
+
+For dwelling prices at four quarters, the exposure instrument gives a response of 0.454 against 0.174 under OLS. Its instrument--error interval, $[0.09,0.58]$, excludes zero. The national-timing instrument passes this check, but its Anderson--Rubin tests admit a zero price response at four, eight and twelve quarters. For CPI rents, the responses build over time under both instruments and all six intervals include zero. These results are consistent with a delayed rent response. The test applies to one instrument at a time, so it does not cover the three-measure set of Table~\ref{tab:cr_apra}, which relies instead on the overidentification and pre-period checks of Online Appendix~\ref{sec:lpiv_responses}.
+
+
+\FloatBarrier
+\clearpage
+\section{Supporting Checks for the Five-City Estimates}
+\label{sec:robustness}
+
+\paragraph{Credit measurement and slope comparisons}
+Adding owner-occupier commitments gives a current investor-lending slope of
+0.144 (s.e.\ 0.035), compared with $-0.013$ (s.e.\ 0.045) for owner-occupier credit.
+
+
+
+\paragraph{Interest rates and the price--lending slope}
+To test Proposition~\companionref{prop:state}, we interact investor-lending growth
+with the lagged cash-rate level centred at its sample mean of 2.9 percent.
+The estimated interaction in the price equation is $-0.005$ ($p=0.70$)
+for current credit and 0.004 ($p=0.68$) for lagged credit. At the mean cash rate, the price--lending slope with current credit is 0.130. The corresponding
+rent-equation interactions are $-0.009$ ($p=0.004$) and $-0.010$
+($p<0.001$). Online Appendix~\ref{sec:state} compares the predicted and estimated
+price interactions.
+
+
+
+\paragraph{Rent measurement and tightness}
+Adding indicators for the 2020 rent moratoria and the 2023 and 2024
+Commonwealth Rent Assistance increases moves $\hat\omega$ from 0.35
+to 0.36. In the rent equation, replacing total net migration with net
+overseas migration gives a tightness coefficient of 0.0054 against
+0.0058 in the baseline. The unsmoothed ratio gives 0.0043. Only the differenced ratio gives an insignificant coefficient (0.0018, $t=0.63$), because differencing removes the slow-moving variation in tightness that the levels specification uses.
+
+
+\paragraph{Price-index splice}
+Stopping the sample at 2021:Q4, before the splice, gives a current
+price--lending slope of 0.126 and a lagged slope of 0.063 with price momentum.
+The twelve-quarter projections are 0.033 for prices and 0.021 for CPI rents.
+
+\paragraph{Timing of the price and CPI-rent responses}
+Figure~\ref{fig:lp_post} compares projections with lagged wage and employment
+growth and post-impact projections holding the current price change fixed.
+Investor lending continues to predict subsequent price and CPI-rent
+changes. Across two, four and six control lags, the twelve-quarter CPI-rent
+response is about 0.018--0.020 log points. Online Appendix~\ref{sec:newlease} tests the new-lease
+response, and Online Appendix~\ref{sec:window} the pandemic windows.
+
+\paragraph{Unit-root tests}
+Table~\ref{tab:unit_root} reports the panel and city-level unit-root tests
+behind the choice between levels and differences in
+Section~\companionref{sec:methods}.
+
+\begin{figure}[!ht]
+\centering
+\BeginAccSupp{method=pdfstringdef,unicode,Alt={Two panels of
+cumulative responses over 0 to 12 quarters with shaded 90 percent bands. Panel
+(a), with labour-market controls: prices rise from 0.008 on impact to about
+0.027 by three quarters and 0.033 at twelve; rents rise steadily to about 0.021
+at twelve. Panel (b), after impact with the current price change held fixed:
+prices rise from 0.005 at one quarter to 0.014 by three quarters and 0.030 at
+twelve; rents rise from 0.001 to 0.015.}}
+\includegraphics[width=0.85\textwidth]{fig_lp_postimpact.png}
+\EndAccSupp{}
+\caption{Local projections with labour-market controls and after impact.
+Panel~(a): cumulative response $y_{t+h}-y_{t-1}$ from equation~(\companionref{eq:lp}) with
+four added lags each of wage growth and employment growth. Panel~(b):
+post-impact response $y_{t+h}-y_t$ from equation~(\companionref{eq:lp_post}), which also
+holds the current price change fixed (for rents, also the current rent change
+and four lags of price growth). One-standard-deviation innovation in seasonally
+adjusted investor-lending growth; city fixed effects; 90 percent
+Driscoll--Kraay bands.}
+\label{fig:lp_post}
+\end{figure}
+
+\begin{table}[!h]
+\footnotesize
+\centering
+\caption{Unit-root tests for the estimation variables}
+\label{tab:unit_root}
+\begin{threeparttable}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcS[table-format=-2.2, table-space-text-post = {\sym{***}}]cS[table-format=-2.2, table-space-text-post = {\sym{***}}]cS[table-format=-2.2, table-space-text-post = {\sym{***}}]cS[table-format=-2.2, table-space-text-post = {\sym{***}}]c@{}}
+\toprule
+ & & \multicolumn{4}{c}{Lags chosen by AIC} & \multicolumn{4}{c}{Lags chosen by SIC} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+ & & \multicolumn{2}{c}{Level} & \multicolumn{2}{c}{Difference} & \multicolumn{2}{c}{Level} & \multicolumn{2}{c}{Difference} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Variable & Trend & {$W$} & Cities & {$W$} & Cities & {$W$} & Cities & {$W$} & Cities \\
+\midrule
+Log rent & Yes & -3.77\sym{***} & 3 & -0.90 & 0 & -3.28\sym{***} & 2 & -1.19 & 0 \\
+Log dwelling price & Yes & 3.43 & 0 & -6.02\sym{***} & 4 & 3.40 & 0 & -8.71\sym{***} & 4 \\
+Log wages (WPI) & Yes & -0.80 & 0 & -1.85\sym{**} & 0 & -0.80 & 0 & -1.75\sym{**} & 0 \\
+Log employment & Yes & 1.02 & 0 & -17.07\sym{***} & 5 & 0.87 & 0 & -19.90\sym{***} & 5 \\
+Log investor loan commitments & Yes & 0.30 & 0 & -9.11\sym{***} & 5 & 0.02 & 1 & -10.83\sym{***} & 5 \\
+Investor share & No & -1.29\sym{*} & 0 & -11.56\sym{***} & 5 & -1.84\sym{**} & 0 & -11.54\sym{***} & 5 \\
+Cash rate$^{a}$ & No & -2.11 & -- & -5.06\sym{***} & -- & -2.11 & -- & -5.06\sym{***} & -- \\
+Tightness & No & -1.09 & 0 & -10.38\sym{***} & 5 & -3.89\sym{***} & 3 & -10.38\sym{***} & 5 \\
+Tightness, one quarter$^{b}$ & No & -4.53\sym{***} & 3 & -5.04\sym{***} & 4 & -4.53\sym{***} & 3 & -5.52\sym{***} & 5 \\
+Price--rent gap & No & 3.78 & 0 & -8.30\sym{***} & 5 & 3.50 & 0 & -9.87\sym{***} & 5 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} $W$ is the panel statistic of \citet{im2003testing}. It is standard normal under the null that every city's series has a unit root, and large negative values reject. Cities is the number of the five cities whose own ADF test rejects a unit root at the 5 percent level. Every test includes a constant, and the level tests of the five log series also include a linear trend, as the Trend column shows. Lag orders run from 0 to 4 and are chosen city by city, by the Akaike (AIC) or the Schwarz (SIC) criterion. The series run from 2006:Q3 to 2025:Q4, except tightness, from 2007:Q2 to 2025:Q3, and the one-quarter ratio, from 2006:Q3 to 2025:Q3. Investor loan commitments and the investor share are seasonally adjusted. The $W$ test assumes that the cities are independent. National shocks correlate the five series, which makes the test reject too often, so the city counts are the safer guide. $^{a}$One national series: the row reports its ADF $t$ statistic. $^{b}$Net migration over dwelling completions within the quarter, the unsmoothed ratio used in the tightness checks of this appendix. \sym{*}$p<0.10$, \sym{**}$p<0.05$, \sym{***}$p<0.01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\FloatBarrier
+\clearpage
+\section{Additional Model Results}
+\label{sec:benchmark_supp}
+
+\subsection{Calibration of valuation and construction}
+\label{sec:benchmark_calibration}
+
+The continuation weight in the valuation equation is set at
+$\varpi=0.99$, which corresponds to a gross rental yield of approximately
+4 percent a year. Depreciation of about 0.2 percent a quarter for a
+dwelling including land is consistent with estimates of depreciation
+for structures and the structures' share of Australian dwelling values
+\citep{harding2007depreciation,abs2006valuing}.
+Appendix~\companionref{sec:model_appendix} of the main paper derives the
+collateral limit implied by this valuation weight. It is relatively high compared with typical
+investor loan-to-value ratios. The state-dependence exercise in
+Online Appendix~\ref{sec:state} uses an effective limit of 0.8.
+
+With construction lags of four, eight and twelve quarters, the estimated
+price-adjustment rate is about 0.23, 0.23 and 0.21, respectively. The
+estimated supply response is zero with the first two lags and reaches
+its upper bound with the twelve-quarter lag, when completions first
+arrive at the end of the matching window. The projections thus give
+limited information about the magnitude of the supply response. Replacing
+the baseline 1 percent quarterly decay of rental-stock deviations with
+0.2 percent gives a supply response of 0.003 and a price-adjustment rate
+of about 0.23, with a matching distance of 11.39.
+
+\subsection{Allowing investor purchase volumes to respond}
+\label{sec:volume}
+
+Measured commitments combine lending conditions, transaction prices and the
+volume of investor purchases. To test whether the baseline estimate of
+$\theta$ relies on fixing purchases, we retain the same 38 targets, weights,
+calibration and parameter bounds, but allow purchase volumes to respond to
+the innovation. Each scenario re-estimates all seven parameters, and then
+re-estimates the other six with $\theta=1$.
+
+Write the unscaled lending-condition path as $\widetilde\phi_h$, normalised
+to $\widetilde\phi_0=1$, and let $s$ denote the share of the non-price
+commitments response on impact assigned to purchases. In proportional
+scenarios, $\widetilde X_h=[s/(1-s)]\widetilde\phi_h$. In separate-decay scenarios,
+\[
+\widetilde X_h=\frac{s}{1-s}\rho_X^h,
+\qquad s\in\{0.25,0.50,0.75\},\quad
+\rho_X\in\{0.25,0.75,0.95\}.
+\]
+The latter allow purchases to decay at a different rate from lending
+conditions, which can initially build after the innovation. We scale each
+joint path so that measured credit on impact remains 0.1006 log points, the
+standard deviation of credit growth over the 370 estimation city-quarters
+(0.1013 over all 385):
+$\hat\iota_h=\hat\phi_h+\hat p_h+\hat X_h$. The scenarios span smaller and
+larger purchase responses with short and persistent adjustment; they are
+sensitivity assumptions, not estimates of purchase volumes.
+
+% Generated by 04d_purchase_volumes.R (output/table_purchase_volumes.tex).
+\begin{table}[!ht]
+\centering
+\begin{threeparttable}
+\caption{Price adjustment with alternative investor purchase responses}
+\label{tab:purchase_sensitivity}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccrrr@{}}
+\toprule
+Purchase response & $s$ & $\rho_X$ & $\hat\theta$ & Distance & Distance with $\theta=1$ \\
+\midrule
+Fixed purchases & 0.00 & --- & 0.233 & 11.39 & 93.53 \\
+Proportional & 0.25 & --- & 0.233 & 11.39 & 93.53 \\
+Proportional & 0.50 & --- & 0.233 & 11.39 & 93.53 \\
+Proportional & 0.75 & --- & 0.233 & 11.39 & 93.53 \\
+Separate decay & 0.25 & 0.25 & 0.213 & 12.60 & 96.79 \\
+Separate decay & 0.50 & 0.25 & 0.209 & 22.14 & 110.60 \\
+Separate decay & 0.75 & 0.25 & 0.268 & 59.82 & 150.41 \\
+Separate decay & 0.25 & 0.75 & 0.234 & 11.51 & 93.70 \\
+Separate decay & 0.50 & 0.75 & 0.221 & 12.98 & 96.65 \\
+Separate decay & 0.75 & 0.75 & 0.259 & 23.10 & 109.60 \\
+Separate decay & 0.25 & 0.95 & 0.229 & 11.46 & 93.60 \\
+Separate decay & 0.50 & 0.95 & 0.221 & 12.00 & 94.63 \\
+Separate decay & 0.75 & 0.95 & 0.223 & 14.81 & 98.91 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} The baseline fixes investor purchases. $s$ is purchases' share of the
+non-price commitments response on impact, not their share of total credit.
+Proportional scenarios assign the same fraction at every horizon; separate-decay
+scenarios impose the displayed persistence. Each fit uses multiple
+starting values and the original weighted least-squares criterion. The last
+column re-estimates the remaining parameters under instantaneous adjustment.
+Distances are descriptive and are not $\chi^2$ statistics. The baseline
+bootstrap interval is not a confidence interval for these scenarios.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:purchase_sensitivity} distinguishes scale from timing. A
+proportional purchase response leaves the fitted paths, distance and
+$\hat\theta=0.233$ unchanged. It rescales $\varepsilon$ by $1/(1-s)$:
+the elasticity rises from 0.011 to 0.015, 0.022 and 0.044. Investor loan
+numbers suggest that $s$ is close to one: from 2019:Q4 to 2025:Q4, they
+account for nearly all of the movement in the non-price part of
+commitments.\footnote{The ABS Lending Indicators report the number of new
+investor loans by state from 2019:Q3; we use the seasonally adjusted series
+excluding refinancing. With city fixed effects, we regress quarterly growth
+in loan numbers on growth in the non-price part of commitments, that is,
+commitment growth minus price growth. Over 125 city-quarters, the slope is
+1.07 and the within $R^2$ is 0.94; city by city, the slope ranges from 1.04
+to 1.19.} The baseline estimate $\varepsilon=0.011$ is then best read as
+the elasticity of the asset value with respect to the non-price part of
+commitments, not with respect to the loan-to-value limit. With these
+targets, a proportional purchase response therefore cannot be told apart
+from a larger credit elasticity; the separate-decay scenarios are the
+informative check. 
+
+In the separate-decay scenarios, $\hat\theta$ ranges from 0.209 to
+0.268. Where the fit stays close to the baseline (distance below 15),
+$\hat\theta$ lies between 0.213 and 0.234; it leaves that range only in
+the three scenarios with distances of 22 to 60.
+Instantaneous adjustment fits worse in every scenario, with a
+minimum increase in distance of 82.1. The grid therefore supports gradual
+adjustment beyond the fixed-purchase baseline. The result shows robustness
+to the specified positive purchase responses. It does not identify purchase
+dynamics or test all alternative expectations processes. The baseline bootstrap
+continues to describe sampling precision conditional on its mapping; the
+scenario comparison shows how the point estimate changes when that mapping
+is relaxed.
+
+\subsection{Identification of price and rent adjustment}
+\label{sec:ident}
+
+Figure~\ref{fig:model_profile} varies one parameter at a time, re-estimating
+the others. Price adjustment has a well-defined minimum within the
+model. The tenure profiles are flatter. As the quarterly tenure speed
+$\kappa$ rises from 0.10 to 0.40 along the profile, the fitted long-run
+tenure response $\eta$ falls from 1.00 to 0.46. Both parameters raise
+rents within the twelve-quarter window, so the projections permit faster
+switching with a smaller long-run response and slower switching with a
+larger one. The bootstrap intervals for both parameters reach one
+(Table~\companionref{tab:model_est}).
+
+The CPI-rent adjustment rate $\omega$ is estimated from the dynamic rent
+equation. The impulse-response fit changes little when $\omega$ is varied
+between 0.075 and 1, and the fitted $\theta$ ranges from 0.22 to 0.24. In
+200 simulated samples calibrated to the fitted model and the sampling
+variation in the projections, the median estimate of $\theta$ is 0.228
+against a true value of 0.233. For $\kappa$, the 90 percent range of the
+estimates is 0.03 to 0.66 around a true value of 0.22.
+
+\begin{figure}[!ht]
+\centering
+\BeginAccSupp{method=pdfstringdef,unicode,Alt={Three panels showing the increase
+in the matching distance when one parameter is held fixed and the other six are
+re-estimated. Left, theta: a sharp V-shaped minimum near 0.23, rising to about
+13 at 0.05, 16 at 0.5 and 82 at 1. Middle, kappa: nearly flat between 0.1 and
+1, rising to 32 at 0.02. Right, eta: steep for values below 0.3, rising to 39 at
+0.05, and flat from 0.5 to 1.}}
+\includegraphics[width=\textwidth]{fig_model_profile.png}
+\EndAccSupp{}
+\caption{Profiles of the matching distance. Each panel holds one parameter fixed
+at the values shown, re-estimates the other six, and plots the increase in the
+distance over its minimum of 11.39. Dashed lines: the estimates in
+Table~\companionref{tab:model_est}. The distance weights each moment by its inverse
+squared standard error and ignores the correlation across horizons, so the
+increases are descriptive, not $\chi^2$ statistics.}
+\label{fig:model_profile}
+\end{figure}
+
+
+
+
+
+
+
+\subsection{How large should the state dependence be?}
+\label{sec:state}
+
+Proposition~\companionref{prop:state} predicts a larger price response to credit at lower interest rates. With an effective loan-to-value limit of 0.8 and the slope normalised to 0.130 at the mean cash rate, the implied interaction is $-0.042$ per percentage point at a 6 percent annual discount rate and $-0.019$ at a 10 percent rate. The estimated interaction is $-0.005$, with a 90 percent interval of $[-0.025,0.015]$. Of these two calibrations, the higher discount rate gives a prediction inside the interval.
+
+
+\FloatBarrier
+\clearpage
+\end{appendices}
+
+\clearpage
+\bibliographystyle{chicago}
+\bibliography{rent_disconnect_references}
+\end{document}

@@ -9,10 +9,18 @@ output_old/
 logs/
 
 # --- committed exception: the index of rents on new leases --------------------
-# 01b builds it from the bond reports in raw_rev/ (not committed), and 02f
-# reads it. clean_rev/README.md gives its sources, licences and attribution.
+# 01b builds it from the bond reports in raw_rev/ (not committed), and 02f and
+# analysis/ read it. clean_rev/README.md gives its sources, licences and
+# attribution. The Sydney hedonic index (from NSW Fair Trading's bond records,
+# which are not committed) is read by analysis/run_sensitivity.py.
 !clean_rev/new_lease_rents.csv
+!clean_rev/new_lease_rents_syd_hedonic.csv
 !clean_rev/README.md
+
+# --- Python cache --------------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
 
 # --- R session cruft ---------------------------------------------------------
 .Rhistory
@@ -53,3 +61,4 @@ raw/560114.xlsx
 raw_rev/
 
 # If you add a source whose terms forbid redistribution, ignore that file here too.
+
