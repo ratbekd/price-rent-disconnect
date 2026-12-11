@@ -1,3 +1,5 @@
+"""Do changes in the APRA measures predict lending and price growth over the previous year?
+(Online Appendix S5, third check.) Prints the results."""
 import numpy as np, pandas as pd
 from paths import OUT_SEARCH as OUT
 from data import load, CFG as cfg, C4, C5

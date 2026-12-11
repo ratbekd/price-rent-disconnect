@@ -91,7 +91,8 @@ November numbering; the tables here use the December numbering.
 | Python | `analysis/plot_matched_validation.py` | Figure 1 |
 | Python | `analysis/run_omega_variants.py`, `analysis/plot_omega_variants.py` | The held-out test with ω estimated or fixed at 0.35 or 0.16: Table S2.1, Figure S2.2, the bootstrap interval for ω in Online Appendix S2 |
 | Python | `analysis/intro_growth_figures.py` | Growth of prices, CPI rents, wages and new-lease rents in the Introduction (printed) |
-| Python | `analysis/apra/` | APRA-instrumented projections with new-lease rents, the three-episode instruments, event studies and placebos: Tables S5.1–S5.2, Online Appendix S5, Section 4.3 |
+| Python | `analysis/apra/` | APRA-instrumented projections for the three reported instrument sets (three measures, national timing, exposure), with new-lease rents, the checks of the main set, the exposure event study and the pre-trend placebo: Tables S5.1–S5.2, Online Appendix S5, Section 4.3 |
+| Python | `analysis/terminal_date_check.py` | The terminal-date check in Sections 6.2 and 6.4: responses with the model solved to quarter 400 instead of 200, at the point estimates and in the 399 five-city bootstrap draws, and all 399 draws re-estimated with each date |
 
 These R scripts are not in `run_all.R`. Run each from the repository root after
 `run_all.R --bootstrap`, in this order; each header lists what it reads and
@@ -142,9 +143,11 @@ holds the files the paper uses.
 | Online Appendix S3, common-control paragraph | `results/full_block8.csv`, `results/full_block12.csv`, `results/pre2020_block8.csv`, `results/common_window.csv` |
 | Table S3.3 | `output/window_matching_summary.txt`, `output/window_matching_comparison.csv`, `output/window_chi_check.csv` (04e) |
 | Table S4.1 and the tests in Online Appendix S4 | `output/est_price_divergence*.txt`, `output/est_rent_divergence*.txt`; stacked test in `output/sa2_S1_stacked.txt`; predictive tests in `output/sa_D_channel.txt` |
-| Table S5.1, three APRA measures as instruments | `results/instrument_search/ext_lpiv.csv` (specification C) |
+| Table S5.1, three APRA measures as instruments | `results/instrument_search/ext_lpiv.csv` (`Three APRA measures`) |
 | Table S5.2, single instruments and the correlation-restriction test | `output/lpiv_apra.csv`, `output/cr_valid_ranges.csv`, `output/cr_mcub_endpoints.csv`; new-lease rows in `results/apra/lpiv_results.csv` |
-| Online Appendix S5, instrumented gaps, event studies, placebos | `results/apra/common_results.csv`, `results/apra/event_results.csv`, `results/instrument_search/` (`common3.csv`, `ext_variants.csv`, `event_signed.csv`, `postcode_event.csv`) |
+| Online Appendix S5, exposure paired with the other measures | `results/instrument_search/ext_lpiv.csv` (specs starting `Exposure x`, except the interest-only cap) |
+| Online Appendix S5, instrumented gap, checks, event study | `results/instrument_search/common3.csv`, `results/instrument_search/ext_variants.csv`, `results/apra/event_results.csv`; the pre-trend placebo is printed by `analysis/apra/placebo.py` |
+| Sections 6.2 and 6.4, terminal-date check | `results/terminal_date_check.csv`, `results/terminal_date_intervals.csv` |
 | Online Appendix S6 | `output/sa2_S4`–`sa2_S7`, `output/sa_F_oo.txt`, `output/sa_H_presplice.txt`, `output/robust_*.txt`, `output/alt_price_spline.txt`, `output/mech_*.txt`, `output/nlin_*.txt` |
 | Figure S6.1 | `output/sa_C_lp.csv`, `output/fig_lp_postimpact.png` |
 | Table S6.1, and the autocorrelations in Section 4.3 | `output/sa2_S9_unitroot.txt` |
@@ -165,7 +168,7 @@ October 2026 pipeline drew the APRA table with `03e_cr_table_figure.R` (branch
 R (≥ 4.1) with `dplyr`, `tidyr`, `readr`, `readxl`, `zoo`, `purrr`, `plm`,
 `lmtest`, `sandwich`, `car`, `splines`, `ggplot2` and `parallel` (base R).
 Python 3.10 or later with NumPy, SciPy, pandas and Matplotlib for `analysis/`,
-and `pyreadr` for `analysis/apra/pc_event.py` (`analysis/requirements.txt`).
+and `pyreadr` for `analysis/terminal_date_check.py` (`analysis/requirements.txt`).
 
 The November 2026 results came from R 4.5.2 on Windows 11. A full run with
 R 4.5.3 on Linux (6 November 2026), bootstrap included, reproduced every table

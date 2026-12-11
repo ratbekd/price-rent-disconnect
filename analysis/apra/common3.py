@@ -1,3 +1,6 @@
+"""The three-measure instrument set on the four-city common-control rows (Online Appendix S5):
+prices, new-lease and CPI rents and their gaps, all four cities and without Sydney.
+Writes results/instrument_search/common3.csv."""
 import numpy as np, pandas as pd
 from paths import OUT_SEARCH as OUT
 from data import load, CFG as cfg, C4, C5

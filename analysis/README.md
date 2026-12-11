@@ -7,7 +7,7 @@ panel, the index of rents on new leases and outputs of the R stages, so run
 the R pipeline first, at least stages 01, 02c, 02f and 04.
 
 Requirements: Python 3.10 or later with NumPy, SciPy, pandas and Matplotlib,
-and `pyreadr` for `apra/pc_event.py` (`pip install -r analysis/requirements.txt`).
+and `pyreadr` for `terminal_date_check.py` (`pip install -r analysis/requirements.txt`).
 
 `sh analysis/run_all.sh` runs every script below in order, in about five
 minutes on four cores. It writes over the files in `results/`, so `git diff`
@@ -126,15 +126,50 @@ panel from `output/panel_combined.csv`, `raw/ABS_LEND_HOUSING*.csv` and
 | `lpiv.py` | `results/apra/lpiv_results.csv` | A port of `03f_missing_figures.R` that reproduces `output/lpiv_apra.csv` exactly and adds new-lease rents (Table S5.2) |
 | `common.py` | `results/apra/common_results.csv` | Instrumented four-city common-control responses and gaps (Online Appendix S5) |
 | `event.py` | `results/apra/event_results.csv` | Exposure event study around 2014Q4 and 2017Q1; strong pre-trends |
-| `ext.py` | `results/instrument_search/ext_lpiv.csv` | Specifications A–G; specification C, the investor limit, interest-only cap and 2021 buffer as three instruments, is Table S5.1 |
-| `ext2.py` | `results/instrument_search/ext_variants.csv` | Variants of specification C (without Sydney, without the buffer) and pre-period placebos |
+| `ext.py` | `results/instrument_search/ext_lpiv.csv` | The three reported instrument sets: the investor benchmark, interest-only cap and 2021 buffer as three instruments (Table S5.1), national timing (Table S5.2, Panel A) and exposure × interest-only cap (Panel B); also the exploratory exposure pairings cited in S5 |
+| `ext2.py` | `results/instrument_search/ext_variants.csv` | Checks of the three-measure set: without the 2021 buffer, without Sydney, the buffer alone |
 | `common3.py` | `results/instrument_search/common3.csv` | Specification C in the four-city common-control design, with Hansen's J |
-| `placebo.py` | printed | Do policy switches predict the pre-period change? |
-| `event2.py` | `results/instrument_search/event_signed.csv` | Stacked signed event study over four episodes |
-| `pc_event.py` | `results/instrument_search/postcode_event.csv` | Sydney postcodes by 2016 flat share, a reduced form. Reads `output/sydney_bond/bonds_clean.rds` from `01c_sydney_bond_index.R`, which needs the NSW bond records |
+| `placebo.py` | printed | Do changes in the measures predict lending and price growth over the previous year? |
 
 On 11 December 2026 a full run of `run_all.sh` (Python 3.13, NumPy 2.5,
 SciPy 1.18, pandas 3.1) reproduced every file in `results/` to rounding error.
 The exception is 12 to 18 of the 399 bootstrap refits in
 `benchmark_bootstrap*.csv`, which stop at different points on the κ–η ridge;
 the percentiles do not change.
+
+`ext.py` also runs three exploratory exposure pairings: the 2014 investor share
+interacted with the summed index of all three measures, with the three measures
+as separate instruments, and with the summed 2015–18 measures (benchmark plus
+interest-only cap). No table reports them. Online Appendix S5 cites their
+first-stage F and price responses when it explains why exposure is paired with
+the interest-only cap. For prices, F is 1.8–7.6 at h0 and h4 (19.8 for the
+separate measures at h4) and 11.7–20.8 at h12, against 11.6–50.5 with the cap.
+The price IVs are 0.32–0.72 at h4–h12, against OLS of 0.17–0.25.
+
+The instrument search also tried a stacked signed event study and a Sydney
+postcode design. The paper does not report them, so they are not in the
+repository.
+
+## Terminal-date check (Sections 6.2 and 6.4)
+
+`terminal_date_check.py` solves the model to quarter 400 instead of 200 and
+reports three things. First, at each point estimate the paper reports, it gives
+the largest change in the price, CPI-rent and lending responses (and the market
+rent for the four-city fits) over horizons 0–12, as a share of each response's
+peak, and the held-out prediction at eight quarters under both dates. Second,
+it gives the same change in each of the 399 five-city bootstrap draws in
+`output/boot_b8_*.rds`. Third, it re-estimates all 399 draws with each terminal
+date and compares the 5th and 95th percentiles (the intervals of Table 4).
+`--skip-refit` runs the first two parts only, in about ten seconds.
+
+| Paper | Result (11 December 2026 run) |
+|---|---|
+| Change below 0.5 percent at every reported point estimate | Largest: 0.31 percent (four-city fit with ω = 0.16); five-city estimates 0.04 percent |
+| Held-out prediction unchanged to four decimals | 0.011679 (quarter 200) and 0.011680 (quarter 400) at eight quarters |
+| Change above 1 percent in about a quarter of the draws, mostly with ρ_d near its bound | 24.1 percent of draws; 86 percent of those have ρ_d ≥ 0.98 |
+| Re-estimation moves no interval bound by more than 0.001 | Largest shift 0.0011, the lower bound of κ (0.0273 to 0.0284); next, the lower bound of ε (0.0028 to 0.0024). All other bounds move by less than 0.0002 |
+
+With the terminal date at 200, the Python refits match the archived R
+intervals except the lower bound of κ (0.0273 against 0.0253), where draws
+stop at different points on the κ–η ridge.
+

@@ -1,11 +1,13 @@
+"""Checks of the three-measure instrument set (Online Appendix S5): without the 2021 buffer,
+without Sydney, the buffer alone. Writes results/instrument_search/ext_variants.csv and prints
+a placebo of the policy indicators on pre-period changes."""
 import numpy as np, pandas as pd
 from paths import OUT_SEARCH as OUT
 from data import load, CFG as cfg, C4, C5
 d=load()
 from scipy import stats
 from est2 import fit2
-# robustness of design C
-variants=[('C  3 episodes',['lim','ioc','buf'],C5),('C2 2015-18 episodes only',['lim','ioc'],C5),('C3 3 episodes, no Sydney',['lim','ioc','buf'],C5[1:]),('C4 3 episodes, 2021 buffer alone',['buf'],C5)]
+variants=[('Three measures',['lim','ioc','buf'],C5),('Without the 2021 buffer',['lim','ioc'],C5),('Three measures, no Sydney',['lim','ioc','buf'],C5[1:]),('2021 buffer alone',['buf'],C5)]
 rows=[]
 for lab,zs,cs0 in variants:
     for name,yv,own,cs in cfg[1:]:
