@@ -1,14 +1,16 @@
+"""APRA-instrumented projections for the three instrument sets in Online Appendix S5.
+Writes results/instrument_search/ext_lpiv.csv; also prints the first stage for investor commitments."""
 import numpy as np, pandas as pd
 from paths import OUT_SEARCH as OUT
 from data import load, CFG as cfg; from est2 import fit2
 d=load()
-specs=[('A national 2015-18 dummy (current)',['nat'],False),
-       ('B national stance, all episodes',['stance'],False),
-       ('C national, 3 separate episodes',['lim','ioc','buf'],False),
-       ('D exposure x 2017 IO cap (current)',['zexp'],True),
-       ('E exposure x stance, all episodes',['x_stance'],True),
-       ('F exposure x 3 separate episodes',['x_lim','x_ioc','x_buf'],True),
-       ('G exposure x investor-only stance',['x_stance_inv'],True)]
+# The three instrument sets the paper reports (Online Appendix S5):
+#   three APRA measures as separate national indicators (Table S5.1),
+#   national timing: either 2015-18 measure in force (Table S5.2, Panel A),
+#   exposure: 2014 investor share x interest-only cap (Table S5.2, Panel B).
+specs=[('Three APRA measures',['lim','ioc','buf'],False),
+       ('National timing',['nat'],False),
+       ('Exposure x interest-only cap',['zexp'],True)]
 rows=[]
 for lab,zs,tw in specs:
     for name,yv,own,cs in cfg:

@@ -41,9 +41,6 @@ def load():
     d['lim']=((qi>=P('2015Q1'))&(qi<=P('2018Q2'))).astype(int)   # investor 10% growth limit
     d['ioc']=((qi>=P('2017Q2'))&(qi<=P('2018Q4'))).astype(int)   # interest-only 30% cap
     d['buf']=(qi>=P('2021Q4')).astype(int)                       # serviceability buffer 2.5->3 pp
-    d['stance']=d.lim+d.ioc+d.buf
-    d['stance_inv']=d.lim+d.ioc
-    for v in ['lim','ioc','buf','stance','stance_inv','nat']: d['x_'+v]=d.s14*d[v]
     return d.sort_values(['city','q']).reset_index(drop=True)
 
 C5=['Sydney','Melbourne','Brisbane','Adelaide','Perth']; C4=C5[:4]

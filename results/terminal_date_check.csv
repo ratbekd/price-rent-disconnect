@@ -1,0 +1,19 @@
+check,statistic,value
+point,"five-city: max relative change (price, CPI rent, lending)",0.00037235850553508644
+point,"four-city, omega estimated: max relative change (price, market rent, CPI rent, lending)",7.591564116232222e-05
+point,"four-city, omega estimated: predicted market rent at h = 8, terminal date 200",0.01167895252107331
+point,"four-city, omega estimated: predicted market rent at h = 8, terminal date 400",0.011679602529245202
+point,"four-city, omega 0.35: max relative change (price, market rent, CPI rent, lending)",8.052869136092706e-06
+point,"four-city, omega 0.35: predicted market rent at h = 8, terminal date 200",0.014530740323613456
+point,"four-city, omega 0.35: predicted market rent at h = 8, terminal date 400",0.014530826674157156
+point,"four-city, omega 0.16: max relative change (price, market rent, CPI rent, lending)",0.003102746507885154
+point,"four-city, omega 0.16: predicted market rent at h = 8, terminal date 200",0.022221534662598883
+point,"four-city, omega 0.16: predicted market rent at h = 8, terminal date 400",0.022170854770273255
+draws,number of draws,399.0
+draws,share with change > 1 percent,0.24060150375939848
+draws,share with change > 5 percent,0.13533834586466165
+draws,share with rho_d >= 0.98 among those > 1 percent,0.8645833333333334
+refit,"failed fits, terminal date 200",0.0
+refit,"failed fits, terminal date 400",0.0
+refit,"largest shift in any interval bound, 200 to 400",0.001101132601863234
+refit,largest gap between a terminal-date-200 bound and the archived R bound,0.002039827049605838
