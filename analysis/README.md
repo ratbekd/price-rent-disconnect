@@ -214,3 +214,12 @@ With the terminal date at 200, the Python refits match the archived R
 intervals except the lower bound of κ (0.0273 against 0.0253), where draws
 stop at different points on the κ–η ridge.
 
+
+## Added for v59 (22 December 2026)
+
+v59 fixes the model's repricing rate at ω = 0.14 (tenancy data). `five_city_omega.py`
+fits the five-city model at a fixed ω, re-estimates it with θ = 1, refits the 399
+stored bootstrap targets and draws Figure 4. `s9_checks.py` re-runs the checks of
+Online Appendix S9 (construction lag, stock decay, purchase volumes, profiles,
+Monte Carlo) at a given ω and draws Figure S9.1. Outputs are in `results/omega014/`;
+the main README lists them.

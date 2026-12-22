@@ -14,6 +14,38 @@ construction lags and staggered leases, by matching its impulse responses to
 five-city projections. It then refits the model on the four cities and tests
 its prediction for new-lease rents, which the fit does not use.
 
+## v59 (22 December 2026): baseline repricing rate 0.14
+
+The paper submitted to Real Estate Economics (v59, "New-Lease Rent Indices and
+the Price–Rent Gap in Australia") fixes the model's lease-repricing rate at
+ω = 0.14, the midpoint of the 12 to 15 percent a quarter implied by tenancy
+data. The R pipeline still fits the model at ω = 0.35, the rate from the
+dynamic CPI-rent equation, which the paper reports for comparison. The v59
+results at 0.14 come from three Python scripts, run after
+`Rscript run_all.R --bootstrap`:
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python analysis/five_city_omega.py . results/omega014 --omega 0.14 --workers 4   # Table 4, Figure 4
+python analysis/run_omega_variants.py . results/omega014 --omega 0.14 --draws 399 --workers 4  # Table 6, 0.14 row
+python analysis/s9_checks.py . results/omega014 --omega 0.14 --workers 4         # Online Appendix S9, Figure S9.1
+```
+
+| v59 | File in `results/omega014/` |
+|---|---|
+| Table 4 (estimates, distances) | `five_city_fit_omega_0.14.csv`; intervals from `five_city_bootstrap_omega014.csv` (the 399 stored bootstrap targets refitted at 0.14) |
+| Figure 4 | `fig_model_fit.png` |
+| Table 6, row 0.14 | `matched_prediction_omega_0.14.csv`, `fit_four_city_omega_0.14.csv`, `benchmark_bootstrap_omega_0.14.csv` |
+| Online Appendix S9.1, construction lag and stock decay | `construction_omega_0.14.csv` |
+| Online Appendix S9.2, purchase volumes | `purchase_sensitivity_omega_0.14.csv` |
+| Online Appendix S9.3, Figure S9.1 | `model_profile_omega_0.14.csv`, `model_profile_over_omega.csv`, `fig_model_profile.png`; Monte Carlo in `small_sample_omega_0.14.csv` |
+
+`s9_checks.py` ports the checks of `04_model_matching.R`, `04d_purchase_volumes.R`,
+`04b_identification.R` and `05c_small_sample.R` to Python. Run with
+`--omega 0.35258101181179535`, it reproduces the R results at the old baseline;
+its Monte Carlo holds ω fixed rather than using each draw's estimate. The rest
+of this README describes the v47 layout and its table numbers.
+
 ## Quick start
 
 From the repository root:
